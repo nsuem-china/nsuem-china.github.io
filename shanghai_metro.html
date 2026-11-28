@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Карта инновационного метро Шанхая v3.0 (Safe-by-Design)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --card: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --cyan: #0284c7;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --purple: #7c3aed;
+    }
+
+    [data-theme="light"] body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    [data-theme="light"] .topbar {
+      background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .map-stage {
+      background: radial-gradient(circle at 52% 48%, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    [data-theme="light"] .z-btn,
+    [data-theme="light"] .route-banner,
+    [data-theme="light"] .map-legend {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    [data-theme="light"] .pill-btn {
+      background: var(--panel);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    [data-theme="light"] .pill-btn.active {
+      background: rgba(2, 132, 199, 0.15);
+      border-color: var(--cyan);
+      color: #0284c7;
+    }
+
+    [data-theme="light"] .pill-btn.route-active {
+      background: rgba(124, 58, 237, 0.15);
+      border-color: var(--purple);
+      color: #7c3aed;
+    }
+
+    [data-theme="light"] .passport-pill {
+      background: rgba(5, 150, 105, 0.12);
+      border-color: var(--green);
+      color: #047857;
+    }
+
+    [data-theme="light"] .drawer {
+      background: var(--panel);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="light"] .alert-red {
+      background: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.3);
+      color: #991b1b;
+    }
+
+    [data-theme="light"] .access-restricted {
+      background: rgba(220, 38, 38, 0.08);
+      border-color: rgba(220, 38, 38, 0.35);
+      border-left-color: var(--red);
+      color: #7f1d1d;
+    }
+
+    [data-theme="light"] .access-mixed {
+      background: rgba(217, 119, 6, 0.08);
+      border-color: rgba(217, 119, 6, 0.35);
+      border-left-color: var(--amber);
+      color: #78350f;
+    }
+
+    [data-theme="light"] .access-open {
+      background: rgba(5, 150, 105, 0.08);
+      border-color: rgba(5, 150, 105, 0.35);
+      border-left-color: var(--green);
+      color: #064e3b;
+    }
+
+    [data-theme="light"] .access-phrase {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--border);
+    }
+
+    [data-theme="light"] .lang-tab {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    [data-theme="light"] .lang-tab.active {
+      background: var(--cyan);
+      color: #ffffff;
+      border-color: var(--cyan);
+    }
+
+    [data-theme="light"] .modal-bg {
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    [data-theme="light"] .modal-box {
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: linear-gradient(90deg, #0f172a 0%, #172554 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .badge {
+      background: var(--cyan);
+      color: #000;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .passport-pill {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid var(--green);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .toolbar-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .toolbar-scroll::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      flex-shrink: 0;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill-btn.active { background: rgba(6, 182, 212, 0.24); border-color: var(--cyan); color: #67e8f9; }
+    .pill-btn.route-active { background: rgba(139, 92, 246, 0.28); border-color: var(--purple); color: #ddd6fe; }
+    .pill-btn.warn { background: rgba(239, 68, 68, 0.18); border-color: var(--red); color: #fca5a5; }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-stage {
+      flex: 1;
+      position: relative;
+      background: radial-gradient(circle at 52% 48%, #152036 0%, #090e1a 100%);
+      overflow: hidden;
+      touch-action: none;
+    }
+    #metro-svg { width: 100%; height: 100%; display: block; user-select: none; }
+
+    .route-banner {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 54px;
+      max-width: 540px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--purple);
+      border-left: 4px solid var(--purple);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      display: none;
+      z-index: 10;
+    }
+    .zoom-pad {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 15;
+    }
+    .z-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .map-legend {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(11, 17, 32, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 10.5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      pointer-events: none;
+      max-width: calc(100% - 16px);
+    }
+    .leg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+    /* STATION DRAWER (SIDEBAR ON DESKTOP, BOTTOM SHEET ON IPHONE/IPAD) */
+    .drawer {
+      width: 430px;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 25;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+    .drawer-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .drawer-close { display: none; }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px;
+      padding-bottom: calc(18px + var(--safe-b));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .drawer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 76dvh;
+        border-left: none;
+        border-top: 2px solid var(--cyan);
+        border-radius: 14px 14px 0 0;
+        transform: translateY(105%);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+      }
+      .drawer.open { transform: translateY(0); }
+      .drawer-close { display: inline-flex; }
+    }
+
+    /* STATION CARDS INSIDE DRAWER */
+    .line-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .l-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fff;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .box h4 {
+      font-size: 11.5px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+    .taxi-btn {
+      width: 100%;
+      background: #facc15;
+      color: #000;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 7px;
+    }
+    .taxi-btn:active { transform: scale(0.98); }
+    .checkin-btn {
+      width: 100%;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--green);
+      color: #6ee7b7;
+      padding: 8px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .checkin-btn.done { background: var(--green); color: #000; }
+
+    .lang-tabs { display: flex; gap: 5px; margin-bottom: 7px; }
+    .lang-tab {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-tab.active { background: var(--cyan); color: #000; border-color: var(--cyan); }
+    .q-text { font-size: 12.5px; line-height: 1.55; margin-bottom: 6px; }
+    .q-zh { font-size: 13.5px; line-height: 1.7; color: #f8fafc; }
+    .alert-red {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-left: 4px solid var(--red);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: #fecaca;
+    }
+
+    /* ACCESS REQUIREMENTS & CHECKPOINT CARDS */
+    .access-card {
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .access-restricted {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-left: 4px solid var(--red);
+      color: #fecaca;
+    }
+    .access-mixed {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-left: 4px solid var(--amber);
+      color: #fef3c7;
+    }
+    .access-open {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-left: 4px solid var(--green);
+      color: #d1fae5;
+    }
+    .access-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .access-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.2px;
+    }
+    .badge-restricted { background: var(--red); color: #ffffff; }
+    .badge-mixed { background: var(--amber); color: #000000; }
+    .badge-open { background: var(--green); color: #ffffff; }
+    .access-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; color: var(--text); }
+    .access-desc { font-size: 11.5px; margin-bottom: 8px; opacity: 0.95; }
+    .access-checklist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+    .access-item { display: flex; gap: 8px; align-items: flex-start; font-size: 11.5px; }
+    .access-icon { font-size: 13px; line-height: 1.2; flex-shrink: 0; }
+    .access-phrase {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+    .access-phrase-label { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+    .access-phrase-zh { font-size: 13.5px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+    .access-phrase-ru { font-size: 11px; color: var(--cyan); font-style: italic; }
+
+    /* FULLSCREEN TAXI FLASHCARD MODAL */
+    .taxi-modal {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      color: #000000;
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      padding-bottom: calc(24px + var(--safe-b));
+    }
+    .taxi-modal.open { display: flex; }
+    .taxi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .taxi-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .taxi-greeting {
+      font-size: 20px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .taxi-address-big {
+      font-size: clamp(28px, 7.5vw, 46px);
+      font-weight: 900;
+      line-height: 1.35;
+      color: #000000;
+      word-break: break-word;
+    }
+    .taxi-sub-en {
+      font-size: 15px;
+      color: #334155;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 10px;
+    }
+    .taxi-close-btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* COMPLIANCE MODAL */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 950;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85dvh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    /* SVG ANIMATIONS */
+    @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+    .flow-arc { animation: dashFlow 1.6s linear infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- iOS QUICKLOOK JS-BLOCK DETECTOR -->
+  <div id="ios-js-warning" style="background:#7f1d1d; color:#fecaca; padding:12px 14px; font-size:12.5px; border-bottom:2px solid #ef4444;">
+    <strong>⚠️ JavaScript заблокирован просмотрщиком Apple QuickLook!</strong> Откройте карту через <strong>Safari (HTTPS)</strong> или в приложении с WebView (<strong>Documents by Readdle</strong>, <strong>HTML Viewer Q</strong>, <strong>Koder</strong>).
+  </div>
+
+  <!-- TOP HEADER & LAYER/ROUTE CONTROLS -->
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand" style="display:flex;align-items:center;gap:8px;">
+        <a href="index.html" style="color:#94a3b8;text-decoration:none;font-size:12px;border:1px solid #334155;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);">← Хаб</a>
+        <a href="shanghai_navigator.html" style="color:#38bdf8;text-decoration:none;font-size:12px;border:1px solid rgba(56,189,248,0.3);padding:3px 8px;border-radius:6px;background:rgba(56,189,248,0.1);">🧭 Навигатор</a>
+        <span class="badge">METRO v3.0</span>
+        <div class="title">Инновационное метро Шанхая и Дельты Янцзы</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button class="pill-btn" id="theme-toggle" onclick="toggleTheme()" title="Переключить тему">☀️ Светлая</button>
+        <div class="passport-pill" id="passport-counter">✓ Пройдено: 0 / 21</div>
+      </div>
+    </div>
+
+    <!-- Layers & Routes -->
+    <div class="toolbar-scroll" style="margin-bottom:5px;">
+      <button class="pill-btn active" id="lay-metro" onclick="setLayer('metro')">🚇 Схема TRL</button>
+      <button class="pill-btn" id="lay-trl" onclick="setLayer('trl')">🔥 Анти-Витрина (TRL 1–4)</button>
+      <button class="pill-btn" id="lay-neijuan" onclick="setLayer('neijuan')">🌡️ Тепло Neijuan</button>
+      <button class="pill-btn" id="lay-flows" onclick="setLayer('flows')">⚡ Потоки конверсии</button>
+      <button class="pill-btn" id="lay-access" onclick="setLayer('access')">🔓 Доступ на КПП</button>
+      <button class="pill-btn warn" onclick="openCompliance()">🛡️ Шаг 0</button>
+    </div>
+    <div class="toolbar-scroll">
+      <button class="pill-btn route-active" id="rt-all" onclick="setRoute('all')">Все ветки</button>
+      <button class="pill-btn" id="rt-r1" onclick="setRoute('r1')">🗺️ Маршрут 1: Физика и Энергия</button>
+      <button class="pill-btn" id="rt-r2" onclick="setRoute('r2')">🧠 Маршрут 2: Мозг, Клетка и ИИ</button>
+      <button class="pill-btn" id="rt-r3" onclick="setRoute('r3')">🔬 Маршрут 3: Фотоника и Био</button>
+      <button class="pill-btn" id="rt-r4" onclick="setRoute('r4')">⚖️ Маршрут 4: Шанхай vs Ханчжоу</button>
+      <button class="pill-btn" id="rt-r5" onclick="setRoute('r5')">🎓 Маршрут 5: Университеты</button>
+    </div>
+  </header>
+
+  <!-- MAIN MAP + STATION DRAWER -->
+  <div class="workspace">
+    <div class="map-stage" id="map-stage">
+      <div class="route-banner" id="route-banner"></div>
+      <div class="zoom-pad">
+        <button class="z-btn" onclick="zoomMap(1.25)">＋</button>
+        <button class="z-btn" onclick="zoomMap(0.8)">－</button>
+        <button class="z-btn" onclick="resetMap()">⟲</button>
+      </div>
+      <svg id="metro-svg" viewBox="0 0 920 600"></svg>
+      <div class="map-legend" id="map-legend"></div>
+    </div>
+
+    <aside class="drawer" id="station-drawer">
+      <div class="drawer-head">
+        <div>
+          <div style="font-size:15px; font-weight:800; color:#fff;" id="dr-title">Выберите станцию на схеме</div>
+          <div style="font-size:12px; color:#67e8f9; margin-top:2px;" id="dr-zh">点击地铁站点查看前沿科研机构</div>
+          <div class="line-badges" id="dr-lines"></div>
+        </div>
+        <button class="pill-btn drawer-close" onclick="closeDrawer()">✕ Закрыть</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- FULLSCREEN TAXI FLASHCARD MODAL -->
+  <div class="taxi-modal" id="taxi-modal">
+    <div class="taxi-top">
+      <strong style="font-size:14px; color:#0f172a;">🚕 РЕЖИМ «ПОКАЗАТЬ ТАКСИСТУ»</strong>
+      <span id="taxi-site-name" style="font-size:12px; font-weight:700; color:#0284c7;"></span>
+    </div>
+    <div class="taxi-main">
+      <div class="taxi-greeting">师傅您好，请带我去这里：<br/><span style="font-size:13px; font-weight:500;">(Здравствуйте, довезите, пожалуйста, до этого адреса)</span></div>
+      <div class="taxi-address-big" id="taxi-zh-text"></div>
+      <div class="taxi-sub-en" id="taxi-en-text"></div>
+    </div>
+    <button class="taxi-close-btn" onclick="closeTaxiModal()">✕ Закрыть карточку такси</button>
+  </div>
+
+  <!-- STEP 0 COMPLIANCE MODAL -->
+  <div class="modal-bg" id="comp-modal" onclick="if(event.target===this)closeCompliance()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
+        <h3 style="color:var(--red); font-size:15px;">🛡️ Шаг 0: Комплаенс и цифровая гигиена в КНР (2026)</h3>
+        <button class="pill-btn" onclick="closeCompliance()">✕</button>
+      </div>
+      <div class="alert-red" style="margin-bottom:10px;">
+        <strong>СТРОЖАЙШИЕ ЗАПРЕТЫ:</strong> (1) Не фотографировать шильдики, серийные номера и маркировки оборудования в тоннелях SHINE и институтах CAS; (2) Не спрашивать про обход санкций, параллельный импорт GPU и yield rate фабов; (3) Не парсить скриптами базы Qichacha/госзакупок.
+      </div>
+      <div class="box" style="margin-bottom:8px;">
+        <h4>Цифровая и бытовая гигиена стажера</h4>
+        <p style="margin-bottom:5px;">• <strong>Паспорт с собой:</strong> вход в кампусы ShanghaiTech, SJTU, Fudan и Чжанцзяна — по оригиналу паспорта + QR в WeChat.</p>
+        <p style="margin-bottom:5px;">• <strong>Wi-Fi и запись:</strong> не использовать VPN во внутренних сетях институтов CAS; не вести скрытую аудиозапись без разрешения.</p>
+        <p>• <strong>Безопасная фраза:</strong> <em>«我们是国际高校的研修生，此次来沪参访交流，希望学习上海在前沿科技与创新生态方面的先进经验。»</em></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // БЕЗОПАСНЫЕ ВОПРОСЫ v3.0 (RU / EN / ZH) ПО 8 ДОМЕНАМ
+    // =========================================================================
+    const QUESTIONS_V3 = {
+      D01: {
+        title: "D01: Тяжелая фотоника и Mega-Science",
+        marker: "Ссылки на международные стандарты (European XFEL, LCLS-II) и долю открытых пользовательских станций.",
+        ru: [
+          "Уровень А (Физика): В открытых публикациях по SHINE большое внимание уделяется добротности резонаторов 1,3 ГГц. Какие подходы к обработке ниобия (например, легирование азотом) ваша группа считает наиболее перспективными для непрерывного режима?",
+          "Уровень Б (Открытая наука): Как выстроено открытое рецензирование пользовательских заявок (user proposals) и в каких междисциплинарных областях вы ждете главных открытий за 10 лет?"
+        ],
+        en: [
+          "Tier A (Physics): In open literature on SHINE's 1.3 GHz superconducting cavities, which fundamental niobium surface-treatment approaches (such as nitrogen doping) does your group view as most promising for CW operation?",
+          "Tier B (Open Science): How is peer-review structured for user proposals at Shanghai's mega-science facilities, and which interdisciplinary fields will see the biggest breakthroughs in the next decade?"
+        ],
+        zh: [
+          "A层（基础物理）：在关于超导直线加速器（如SHINE项目）的公开学术文献中，1.3 GHz超导腔的品质因数备受关注。请问从基础物理角度来看，贵团队认为哪些铌腔表面处理工艺（如氮掺杂技术）在连续波运行模式下最具前景？",
+          "B层（开放科学）：请问上海大科学装置在面向全球科研人员的公开用户课题评审上是如何运作的？展望未来十年，您认为在结构生物学或量子材料等交叉领域最有可能诞生哪些突破？"
+        ]
+      },
+      D02: {
+        title: "D02: Суверенный ИИ и AI for Science",
+        marker: "Признание дефицита «негативных» данных и сложности роботизации мокрой химии (замкнутость ≤15%).",
+        ru: [
+          "Уровень А (AI4S): При переходе к автономным лабораториям (InternScience), что сегодня главный научный барьер — точность физических симуляторов (DFT/MD) или нехватка стандартизированных «негативных» экспериментальных данных?",
+          "Уровень Б (Архитектуры 2035): Китайская открытая экосистема сочетает мультимодальные научные модели Шанхая и разреженные MoE Ханчжоу. Какие пост-трансформерные архитектуры определят AI4S к 2035 году?"
+        ],
+        en: [
+          "Tier A (AI4S): When moving toward self-driving labs like InternScience, is the main scientific bottleneck simulator accuracy (DFT/MD) or the scarcity of standardized 'negative' experimental data?",
+          "Tier B (2035 Architectures): China's open AI ecosystem combines Shanghai's scientific models with Hangzhou's sparse MoE designs. Which post-Transformer architectures will define AI4S by 2035?"
+        ],
+        zh: [
+          "A层（AI4S）：在利用如InternScience等科学大模型迈向“自主发现实验室”的过程中，您认为当前最大的科学瓶颈在于第一性原理计算（如DFT）的精度，还是高质量、标准化“失败实验数据”的匮乏？",
+          "B层（架构演进）：中国开源AI生态兼具上海科学大模型与杭州稀疏MoE架构。放眼2035年，您认为哪些后Transformer时代的新架构将主导“人工智能驱动科学研究（AI4S）”？"
+        ]
+      },
+      D03: {
+        title: "D03: Воплощенный интеллект и роботы",
+        marker: "Честное разделение ролей VLA и MPC + признание нехватки тактильных датасетов.",
+        ru: [
+          "Уровень А (Sim2Real): В каких задачах манипуляции сквозные модели VLA уже превосходят классическое управление (MPC), а где физическое моделирование контакта остается незаменимым?",
+          "Уровень Б (Экосистема): Как открытые полигоны данных (база «Цилинь», OpenLoong) помогают индустрии уйти от однородной конкуренции шасси и сфокусироваться на общем «мозге» робота?"
+        ],
+        en: [
+          "Tier A (Sim2Real): In which manipulation tasks do end-to-end VLA models already outperform classical MPC control, and where does explicit contact-physics modeling remain indispensable?",
+          "Tier B (Ecosystem): How do open heterogeneous training grounds like Shanghai's Kylin facility help move beyond hardware homogenization toward generalized embodied intelligence?"
+        ],
+        zh: [
+          "A层（虚实迁移）：在关于SafeVerse和OpenLoong的公开研究中，请问在复杂灵巧操作任务中，端到端VLA大模型在哪些场景已超越传统模型预测控制（MPC），而在哪些精细力控环节仍需依赖经典物理建模？",
+          "B层（行业生态）：请问上海建设如“麒麟训练场”这样面向多构型机器人的公共数据训练基础设施，如何帮助行业避免硬件层面的同质化竞争，将研发重心汇聚到通用“具身大脑”上？"
+        ]
+      },
+      D04: {
+        title: "D04: HTS-Термояд и АЭС IV поколения",
+        marker: "Четкое разделение этапа HH70 (отработка ВТСП-магнитов) и будущих установок с Q > 10.",
+        ru: [
+          "Уровень А (Физика ВТСП / Соли): После импульса >1300 с на HH70, какие научные уроки получены по электромеханической стабильности катушек ReBCO? (Для SINAP: Какие открытые исследования коррозии солей FLiBe главные для теплообменников?)",
+          "Уровень Б (Горизонт 30 лет): Как в энергетике горизонта 20–30 лет сегодня взаимодействуют институты CAS и частные стартапы, опирающиеся на «терпеливый капитал»?"
+        ],
+        en: [
+          "Tier A (HTS / Molten Salt): Following the 1,300+ sec operation on HH70, what scientific insights were gained on ReBCO magnet electromechanical stability? (SINAP: Which open FLiBe corrosion studies are pivotal for heat exchangers?)",
+          "Tier B (30-Year Horizon): In long-cycle energy tech, how do CAS academic institutes and private startups backed by 'patient capital' complement each other?"
+        ],
+        zh: [
+          "A层（超导/熔盐）：在看到洪荒70（HH70）实现千秒级稳态运行后，团队对ReBCO高温超导磁体在强磁场循环应力下的机电稳定性获得了哪些基础认知？（应物所：公开文献中氟化盐FLiBe界面腐蚀化学研究对下一代换热材料有何启示？）",
+          "B层（长期协同）：面向20至30年长周期的未来能源技术，国家级基础科研院所（中科院系统）与依托“耐心资本”的商业初创企业之间如何形成互补与协同？"
+        ]
+      },
+      D05: {
+        title: "D05: Инвазивные BCI и нейротехнологии",
+        marker: "Ориентиры по импедансу (10–100 кОм на 1 кГц), silk fibroin / PEDOT:PSS и открытый реестр ChiCTR.",
+        ru: [
+          "Уровень А (Биоматериалы): В опубликованных исследованиях декодирования путунхуа с гибкими матрицами, какие материалы (фиброин шелка, проводящие полимеры) лучше сохраняют сигнал/шум в долгосрочном периоде?",
+          "Уровень Б (Этика и клиника): Как вы видите сосуществование инвазивных медицинских систем (Сюйхуэй — Хуашань) и неинвазивных интерфейсов (Ханчжоу) с точки зрения клинической этики?"
+        ],
+        en: [
+          "Tier A (Biomaterials): In published clinical studies on decoding tonal Mandarin with flexible arrays, which materials (silk fibroin, conductive polymers) best preserve long-term signal-to-noise ratios?",
+          "Tier B (Ethics & Clinical): How do you view the coexistence of invasive clinical BCI (Xuhui–Huashan) and non-invasive interfaces (Hangzhou) regarding clinical ethics and safety?"
+        ],
+        zh: [
+          "A层（生物材料）：在公开报道的利用柔性皮层电极实现汉语声调实时解码的临床研究中，请问哪些生物材料特性（如丝素蛋白基底或导电聚合物界面修饰）最有助于维持长期植入后的高信噪比？",
+          "B层（临床伦理）：从临床伦理与安全标准来看，您如何看待侵入式医疗脑机接口（上海徐汇—华山医工交叉模式）与非侵入式交互设备（杭州生态）在未来十年的长期共存与分工？"
+        ]
+      },
+      D06: {
+        title: "D06: Кремниевая фотоника и кванты",
+        marker: "Обсуждение flip-chip микросборки III-V лазеров, потерь ввода-вывода и открытых PDK/MPW.",
+        ru: [
+          "Уровень А (SOI vs TFLN): Волноводы фотоники естественно работают на зрелых нормах (65–130 нм). Какая платформа — SOI или тонкопленочный ниобат лития (TFLN) — победит за 10 лет по энергоэффективности (пДж/бит)?",
+          "Уровень Б (Открытые PDK/MPW): Как открытые пилотные линии с сервисами MPW и библиотеками PDK в Дельте Янцзы снижают порог входа для университетских групп?"
+        ],
+        en: [
+          "Tier A (SOI vs TFLN): Silicon photonics waveguides naturally operate at mature nodes (65–130 nm). Between SOI and Thin-Film Lithium Niobate (TFLN), which will lead in energy efficiency (pJ/bit) over the next decade?",
+          "Tier B (Open PDK/MPW): How do open pilot lines with MPW services and standardized PDK libraries in the Yangtze Delta lower entry barriers for university researchers?"
+        ],
+        zh: [
+          "A层（物理路线）：从光学规律与成本来看，硅光波导天然适配成熟工艺节点（65–130纳米）。展望未来十年数据中心光互连，在绝缘体上硅（SOI）与薄膜铌酸锂（TFLN）中，哪种在单比特能耗（pJ/bit）和封装上更具优势？",
+          "B层（开放生态）：请问长三角开放光子芯片中试线，并提供标准化PDK与多项目晶圆（MPW）流片服务，在多大程度上降低了高校青年学者开展光子与量子微系统实验的门槛？"
+        ]
+      },
+      D07: {
+        title: "D07: Синтетическая биология и биопроизводство",
+        marker: "Проблема градиентов кислорода в ферментерах >10 000 л и реальные сроки вывода биоматериалов (5–8 лет).",
+        ru: [
+          "Уровень А (Ферментация): Какие современные инструменты (динамический контроль экспрессии генов, внутриклеточные биосенсоры) лучше всего решают проблему нестабильности штаммов при переходе к крупным биореакторам?",
+          "Уровень Б (Кооперация): Как выстроено разделение труда между фундаментальными центрами Шанхая (Сюйхуэй / Остров генов) и биопроизводством Дельты (Сучжоу BioBAY)?"
+        ],
+        en: [
+          "Tier A (Bioreactors): Which modern tools (dynamic gene-expression control, intracellular biosensors) best mitigate strain genetic instability when scaling to industrial fermenters?",
+          "Tier B (Regional Chain): How is division of labor evolving between Shanghai's biology centers (Xuhui / Gene Island) and Delta biomanufacturing hubs (Suzhou BioBAY)?"
+        ],
+        zh: [
+          "A层（放大瓶颈）：在合成生物学从实验室小试向大规模发酵放大过程中，动态代谢调控回路或细胞内生物传感器等前沿工具，目前在解决菌株遗传稳定性退化问题上取得了哪些进展？",
+          "B层（区域协同）：在绿色生物制造背景下，上海基础生物学研究高地（徐汇、张江基因岛）与长三角规模化生产基地（苏州BioBAY）之间形成了怎样的区域分工与协同模式？"
+        ]
+      },
+      D08: {
+        title: "D08: Трансфер РИД и терпеливый капитал",
+        marker: "Наличие отложенного роялти (устранение страха аудита «утраты госактивов») и центров Proof-of-Concept.",
+        ru: [
+          "Уровень А (Реформа РИД): Как на практике в вузах Шанхая выстраивается баланс между академическими обязанностями профессора и его ролью научного основателя спин-оффа после реформы 100% прав на РИД?",
+          "Уровень Б (Терпеливый капитал): Как в Grand NeoBay устроена эстафета между фондами «терпеливого капитала», центрами Proof-of-Concept и корпорациями для циклов 7–10 лет?"
+        ],
+        en: [
+          "Tier A (IP Reform): In practice, how do Shanghai universities balance a professor's teaching/research duties with their role as scientific founder of a spin-off under the 100% IP ownership reform?",
+          "Tier B (Patient Capital): Within Grand NeoBay, how do patient capital funds, PoC centers, and industry leaders collaborate across 7–10 year deep-tech cycles?"
+        ],
+        zh: [
+          "A层（赋权改革）：上海高校推行的科技成果“全部赋权”改革受到国际关注。请问在实践中，高校如何建立考核激励机制，帮助教授平衡基础教学科研与衍生企业首席科学家这两种角色？",
+          "B层（耐心资本）：针对长达7至10年研发周期的硬科技，在“大零号湾”生态中，“耐心资本”引导基金、概念验证中心（PoC）与龙头企业之间如何协同接力支持早期转化？"
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 19 ИНТЕРАКТИВНЫХ СТАНЦИЙ (ВСЕ 16 ВЫВЕРЕННЫХ ЛОКАЦИЙ v3.0 + ХАБЫ + HSR)
+    // =========================================================================
+    const STATIONS = [
+      {
+        id: "ST_JIADING_N", x: 250, y: 75, lx: 18, ly: 4, anchor: "start",
+        en: "Jiading North", zh: "嘉定北", lines: ["L11"],
+        trl: [1, 3], neijuan: 2, access: "restricted", lastMile: "🚌 Jiading 1 (15 мин)",
+        domain: "D01",
+        sites: [
+          { num: 9, name: "SIOM CAS (Институт оптики и точной механики)", zh: "上海市嘉定区清河路390号", en: "390 Qinghe Road, Jiading District, Shanghai", desc: "Лазеры сверхвысоких мощностей (SEL), квантовая и прецизионная оптика, лазерные кристаллы. Доступ строго по официальному приглашению." }
+        ]
+      },
+      {
+        id: "ST_JIADING_XC", x: 250, y: 155, lx: 18, ly: 4, anchor: "start",
+        en: "Jiading Xincheng", zh: "嘉定新城", lines: ["L11"],
+        trl: [2, 4], neijuan: 2, access: "restricted", lastMile: "🚕 Такси 10 мин / Bus 58",
+        domain: "D04",
+        sites: [
+          { num: 10, name: "SINAP CAS (Институт прикладной физики)", zh: "上海市嘉定区嘉罗公路2019号", en: "2019 Jialuo Highway, Jiading District, Shanghai", desc: "Жидкосолевые ториевые реакторы (TMSR), химия высокотемпературных солевых расплавов и ядерная энергетика IV поколения." }
+        ]
+      },
+      {
+        id: "ST_HONGQIAO", x: 210, y: 270, lx: 0, ly: -19, anchor: "middle", isHub: true,
+        en: "Hongqiao Hub", zh: "虹桥枢纽", lines: ["L2", "L10", "HSR"],
+        trl: [2, 4], neijuan: 4, access: "open", lastMile: "🚄 Вокзал HSR / 🚕 12 мин",
+        domain: "D05",
+        sites: [
+          { num: 3, name: "Huashan Hospital Hongqiao (Нац. центр неврологии)", zh: "上海市闵行区金光路958号", en: "958 Jinguang Road, Minhang District, Shanghai", desc: "Западный кампус госпиталя Хуашань (Национальный медицинский центр неврологии, BCI-исследования) + Главный ж/д хаб выезда в Ханчжоу/Сучжоу/Хэфэй." }
+        ]
+      },
+      {
+        id: "ST_ZHONGSHAN", x: 320, y: 270, lx: 0, ly: -18, anchor: "middle",
+        en: "Zhongshan Park", zh: "中山公园", lines: ["L2"],
+        trl: [2, 5], neijuan: 4, access: "restricted", lastMile: "🚶 Выход 5 (5 мин)",
+        domain: "D06",
+        sites: [
+          { num: 4, name: "SIMIT CAS (Институт микросистем и информтехнологий)", zh: "上海市长宁区长宁路865号", en: "865 Changning Road, Changning District, Shanghai", desc: "Подложки SOI, сверхпроводниковые однофотонные квантовые детекторы SNSPD, гибкие микроэлектроды для нейроинтерфейсов BCI." }
+        ]
+      },
+      {
+        id: "ST_CHANGSHU", x: 410, y: 205, lx: 15, ly: -6, anchor: "start",
+        en: "Changshu Rd", zh: "常熟路", lines: ["L7"],
+        trl: [2, 4], neijuan: 3, access: "mixed", lastMile: "🚶 Выход 8 (7 мин)",
+        domain: "D05",
+        sites: [
+          { num: 3, name: "Huashan Hospital Main (Нейрохирургия / BCI)", zh: "上海市静安区乌鲁木齐中路12号", en: "12 Wulumuqi Middle Road, Jing'an District, Shanghai", desc: "Главный корпус госпиталя Хуашань: клиническая валидация инвазивных 256-канальных BCI-матриц NeuroXess и декодирование путунхуа." }
+        ]
+      },
+      {
+        id: "ST_JIAODA", x: 320, y: 295, lx: 14, ly: 3, anchor: "start", isHub: true,
+        en: "Jiaotong Univ", zh: "交通大学", lines: ["L10", "L11"],
+        trl: [2, 5], neijuan: 5, access: "open", lastMile: "🚶 Выход 1/7 (ворота Huashan Rd)",
+        domain: "D08",
+        sites: [
+          { num: 111, name: "SJTU Xuhui Campus & Medical Robotics (Шанхай Цзяотун)", zh: "上海市徐汇区华山路1954号上海交通大学徐汇校区", en: "1954 Huashan Road, Xuhui District, Shanghai (SJTU Xuhui Campus)", desc: "Исторический кампус SJTU (основан в 1896 г.), Институт медицинской робототехники, центр трансфера интеллектуальных технологий и реформы РИД." }
+        ]
+      },
+      {
+        id: "ST_XUJIAHUI", x: 370, y: 345, lx: -16, ly: 4, anchor: "end", isHub: true,
+        en: "Xujiahui", zh: "徐家汇", lines: ["L11", "L9"],
+        trl: [3, 5], neijuan: 5, access: "open", lastMile: "🔄 Главная пересадка",
+        domain: "D08",
+        sites: [
+          { num: 11, name: "Xujiahui Tech & Metro Hub (Шлюз Сюйхуэя)", zh: "上海市徐汇区漕溪北路111号徐家汇商业与科创枢纽", en: "111 Caoxi North Road / Grand Gateway 66, Xuhui, Shanghai", desc: "Ключевой пересадочный узел Линий 1/9/11, связывающий академический Сюйхуэй, северо-западную ось Цзядина и южную ось Миньхана (Grand NeoBay)." }
+        ]
+      },
+      {
+        id: "ST_ZHAOJIABANG", x: 455, y: 345, lx: 16, ly: 16, anchor: "start",
+        en: "Zhaojiabang Rd", zh: "肇嘉浜路", lines: ["L7", "L9"],
+        trl: [1, 3], neijuan: 3, access: "restricted", lastMile: "🚶 Выход 2 (600 м)",
+        domain: "D05",
+        sites: [
+          { num: 2, name: "CAS Yueyang 320 (CEBSIT Нейронауки + CEMCS Биология клетки)", zh: "上海市徐汇区岳阳路320号", en: "320 Yueyang Road, Xuhui District, Shanghai", desc: "Академический квартал CAS: фундаментальная физиология мозга, исследования на приматах, молекулярная биология клетки и РНК-медицина." }
+        ]
+      },
+      {
+        id: "ST_YUNJIN", x: 370, y: 425, lx: 16, ly: 5, anchor: "start",
+        en: "Yunjin Rd", zh: "云锦路", lines: ["L11"],
+        trl: [2, 4], neijuan: 6, access: "open", lastMile: "🚶 Выход 2 (2 мин)",
+        domain: "D02",
+        sites: [
+          { num: 1, name: "Shanghai AI Laboratory (AI Tower West Bund)", zh: "上海市徐汇区龙腾大道与云锦路交叉口西岸智塔", en: "AI Tower, West Bund, Longteng Ave & Yunjin Rd, Xuhui", desc: "Модели InternLM/InternVL, платформа InternScience (AI4S), бенчмарк OpenCompass. Открытый зал на 1 этаже; этажи R&D — по приглашению." }
+        ]
+      },
+      {
+        id: "ST_JIANCHUAN", x: 295, y: 470, lx: -16, ly: 4, anchor: "end",
+        en: "Jianchuan Rd", zh: "剑川路", lines: ["L5"],
+        trl: [2, 5], neijuan: 2, access: "restricted", lastMile: "🚶 Выход 1 (400 м)",
+        domain: "D04",
+        sites: [
+          { num: 12, name: "Energy Singularity HQ (ВТСП-токамак HH70)", zh: "上海市闵行区剑川路953弄大零号湾科技大厦", en: "Grand NeoBay Innovation Mansion, 953 Jianchuan Rd, Minhang", desc: "Первый коммерческий полностью высокотемпературный сверхпроводящий токамак Honghuang-70 (стационарный импульс плазмы >1300 с)." }
+        ]
+      },
+      {
+        id: "ST_DONGCHUAN", x: 295, y: 545, lx: 16, ly: 4, anchor: "start",
+        en: "Dongchuan Rd", zh: "东川路", lines: ["L5"],
+        trl: [3, 6], neijuan: 5, access: "open", lastMile: "🚶 Выход 4 (прямо в парк)",
+        domain: "D08",
+        sites: [
+          { num: 11, name: "Grand NeoBay (Кластер трансфера SJTU / ECNU)", zh: "上海市闵行区东川路1451号大零号湾", en: "1451 Dongchuan Road / 951 Jianchuan Road, Minhang", desc: "Открытая инновационная зона университетских спин-оффов SJTU/ECNU, пилотная реформа 100% прав на РИД ученым и терпеливый капитал." }
+        ]
+      },
+      {
+        id: "ST_TONGJI", x: 490, y: 120, lx: 15, ly: 4, anchor: "start",
+        en: "Tongji Univ", zh: "同济大学", lines: ["L10", "L18"],
+        trl: [2, 5], neijuan: 4, access: "open", lastMile: "🚶 Выход 1 (главный вход Siping Rd)",
+        domain: "D03",
+        sites: [
+          { num: 17, name: "Tongji Clean Energy Auto Center & School of Design (D&I)", zh: "上海市杨浦区四平路1239号同济大学四平路校区", en: "1239 Siping Road, Yangpu District, Shanghai (Tongji Univ Campus)", desc: "Национальный инженерный центр водородных топливных элементов и автономного вождения (V2X), Школа дизайна и инноваций D&I." }
+        ]
+      },
+      {
+        id: "ST_FUDAN", x: 440, y: 75, lx: -15, ly: 4, anchor: "end",
+        en: "Fudan Univ", zh: "复旦大学", lines: ["L18"],
+        trl: [1, 3], neijuan: 3, access: "mixed", lastMile: "🚶 Выход 2 (Кампус Ханьдань / Guoquan Rd)",
+        domain: "D02",
+        sites: [
+          { num: 18, name: "State Key Lab of Brain Functional Genomics & Quantum (Фудань)", zh: "上海市杨浦区邯郸路220号复旦大学邯郸校区", en: "220 Handan Road, Yangpu District, Shanghai (Fudan Handan Campus)", desc: "Государственная лаборатория нейробиологии клетки, Центр квантовых материалов и фотоники, лаборатории фундаментального ИИ." }
+        ]
+      },
+      {
+        id: "ST_LONGYANG", x: 600, y: 270, lx: 0, ly: -19, anchor: "middle", isHub: true,
+        en: "Longyang Rd", zh: "龙阳路", lines: ["L2", "L7", "L16", "L18"],
+        trl: [4, 7], neijuan: 6, access: "open", lastMile: "🔄 Хаб Пудуна + Maglev",
+        domain: "D06",
+        sites: [
+          { num: 0, name: "Узел Longyang Road (Пересадка 4 линий + Maglev)", zh: "上海市浦东新区龙阳路地铁站", en: "Longyang Road Metro & Maglev Hub, Pudong", desc: "Главный транспортный шлюз Пудуна: связка Чжанцзяна (L2), Долины роботов (L18), Линьгана (L16) и Сюйхуэя (L7)." }
+        ]
+      },
+      {
+        id: "ST_ZHANGJIANG_HT", x: 660, y: 270, lx: 0, ly: -18, anchor: "middle",
+        en: "Zhangjiang Hi-Tech", zh: "张江高科", lines: ["L2"],
+        trl: [4, 7], neijuan: 7, access: "open", lastMile: "🚶 Выход 1/2 (в парк) | 🚌 Zhangjiang 1",
+        domain: "D06",
+        sites: [
+          { num: 71, name: "SMIC Advanced Fab Cluster (Штаб-квартира SMIC и фабы)", zh: "上海市浦东新区张江高科技园区祖冲之路18号中芯国际", en: "18 Zuchongzhi Road, Zhangjiang Hi-Tech Park, Pudong", desc: "Главный суверенный производитель микроэлектроники КНР (28нм / 14нм FinFET), пилотные линии DUV-литографии и чиплетов." },
+          { num: 72, name: "ICRD (Наццентр R&D интегральных микросхем)", zh: "上海市浦东新区张江高科技园区高斯路497号国家集成电路创新中心", en: "497 Gaosi Road, Zhangjiang Hi-Tech Park, Pudong", desc: "Открытая национальная платформа разработки полупроводниковых процессов следующего поколения, валидация и САПР." }
+        ]
+      },
+      {
+        id: "ST_JINKE", x: 725, y: 270, lx: 0, ly: 18, anchor: "middle",
+        en: "Jinke Rd", zh: "金科路", lines: ["L2"],
+        trl: [4, 6], neijuan: 8, access: "open", lastMile: "🚶 Выход 1 (ТЦ Changtai / офисы)",
+        domain: "D06",
+        sites: [
+          { num: 73, name: "Unisoc Global HQ (Цзыгуан Чжаньжуй — 5G SoC)", zh: "上海市浦东新区张江高科技园区科苑路399号张江创新园", en: "399 Keyuan Road, Zhangjiang Innovation Park, Pudong", desc: "Китайский лидер в разработке бесфабричных мобильных 5G-процессоров, модемов интернета вещей (IoT) и авточипов." },
+          { num: 74, name: "OmniVision / Will Semi R&D (Вэйэр Баньдаоти)", zh: "上海市浦东新区张江高科技园区金科路2555号", en: "2555 Jinke Road, Zhangjiang Hi-Tech Park, Pudong", desc: "Мировой лидер в области CMOS-датчиков изображения (CIS), автомобильной оптики для автопилотов и сенсоров." }
+        ]
+      },
+      {
+        id: "ST_GUANGLAN", x: 790, y: 270, lx: 0, ly: -18, anchor: "middle",
+        en: "Guanglan Rd", zh: "广兰路", lines: ["L2"],
+        trl: [3, 5], neijuan: 4, access: "mixed", lastMile: "🚶 Выход 1/2 (800 м)",
+        domain: "D06",
+        sites: [
+          { num: 7, name: "Zhangjiang 895 Silicon Photonics Base", zh: "上海市浦东新区高斯路555号张江895孵化基地", en: "555 Gaosi Road / 2288 Zuchongzhi Road, Zhangjiang", desc: "Инкубатор кремниевой фотоники ($7.7B пул), оптические интерконнекты Lightelligence, чиплеты и отделение SIMIT." }
+        ]
+      },
+      {
+        id: "ST_ZHONGKE", x: 775, y: 335, lx: 16, ly: 4, anchor: "start",
+        en: "Zhongke Rd", zh: "中科路", lines: ["L13"],
+        trl: [1, 3], neijuan: 1, access: "mixed", lastMile: "🚶 Выход 1/2 | 🚌 Pudong 112",
+        domain: "D01",
+        sites: [
+          { num: 6, name: "SHINE XFEL & ShanghaiTech University (Кампус + SEL 100ПВт)", zh: "上海市浦东新区华夏中路393号上海科技大学", en: "393 Middle Huaxia Road / 99 Haike Road, Zhangjiang", desc: "3,1-км сверхпроводящий XFEL (8 ГэВ), станция экстремального света SEL (100 ПВт). Вход в кампус по паспорту и QR; тоннели закрыты." },
+          { num: 5, name: "SSRF & SARI CAS (Шанхайский синхротрон Phase II)", zh: "上海市浦东新区张江高科技园区张衡路239号上海光源", en: "239 Zhangheng Road, Zhangjiang, Pudong (Bus Pudong 112)", desc: "Синхротрон 3,5 ГэВ (34 линии). Примечание: старый трамвай Чжанцзяна закрыт с 2023 г. — езжайте от Zhongke Rd (выход 5) или на автобусе Pudong 112." }
+        ]
+      },
+      {
+        id: "ST_KANGQIAO", x: 660, y: 425, lx: -16, ly: 18, anchor: "end",
+        en: "Kangqiao / Yuqiao", zh: "康桥・御桥", lines: ["L18", "L11"],
+        trl: [4, 6], neijuan: 10, access: "mixed", lastMile: "🚕 Такси 8 мин / Bus 572",
+        domain: "D03",
+        sites: [
+          { num: 13, name: "Наццентр гуманоидов и полигон «Цилинь» (Kylin / OpenLoong)", zh: "上海市浦东新区康桥东路1188号张江机器人谷", en: "1188 East Kangqiao Road, Zhangjiang Robot Valley, Pudong", desc: "Полигон гетерогенных роботов «Цилинь» (>5000 кв. м), платформа SafeVerse, штаб-квартиры Fourier и AgiBot. Внимание: максимальный риск Neijuan (10/10)!" }
+        ]
+      },
+      {
+        id: "ST_KANGXIN", x: 740, y: 515, lx: 16, ly: 5, anchor: "start",
+        en: "Kangxin Hwy", zh: "康新公路", lines: ["L11"],
+        trl: [1, 4], neijuan: 5, access: "restricted", lastMile: "🚐 Шаттл 5 мин / 🚶 12 мин",
+        domain: "D07",
+        sites: [
+          { num: 8, name: "Shanghai Synthetic Biology Center (Zhangjiang Gene Island)", zh: "上海市浦东新区国际医学园区康新公路3399号张江基因岛", en: "3399 Kangxin Highway, Zhangjiang Gene Island, Pudong", desc: "Клеточные фабрики, белковый дизайн и масштабирование биосинтеза под руководством академика Чжао Гопина." }
+        ]
+      },
+      {
+        id: "ST_DISHUI", x: 855, y: 395, lx: 0, ly: -18, anchor: "middle",
+        en: "Dishui Lake (Lingang)", zh: "滴水湖・临港", lines: ["L16"],
+        trl: [7, 9], neijuan: 8, access: "mixed", lastMile: "🚇 Экспресс 37 мин",
+        domain: "D04",
+        sites: [
+          { num: 0, name: "Lingang Special Area (Зона масштабирования MRL TRL 7–9)", zh: "上海市浦东新区临港新片区滴水湖", en: "Lingang Special Area, Dishui Lake, Pudong", desc: "Витрина серийной сборки (Tesla, COMAC, 12-дюймовые фабы SMIC, сборка токамаков). Приоритет для горизонта 2045+ низкий — гасится фильтром «Анти-Витрина»." }
+        ]
+      },
+      // 4 ИНТЕРАКТИВНЫЕ СТАНЦИИ ПЕРЕСАДОК РОЗОВОЙ ЛИНИИ 13
+      {
+        id: "ST_LONGDE", x: 250, y: 195, lx: -14, ly: 4, anchor: "end", isTransferCard: true,
+        en: "Longde Rd", zh: "隆德路", lines: ["L11", "L13"],
+        trl: [1, 3], neijuan: 2, access: "open", lastMile: "🔄 Крытая пересадка (~3 мин)",
+        domain: "D01",
+        transfer: {
+          kind: "physical",
+          badge: "✅ Прямая крытая пересадка (без выхода из турникетов, ~3 мин)",
+          summary: "Северо-западный шлюз: соединяет оптико-ядерный кластер Цзядина (Линия 11: SIOM / SINAP) с прямой веткой до Чжанцзяна (Линия 13: SHINE / SSRF / ShanghaiTech).",
+          directions: [
+            { target: "На восток к SHINE / SSRF / ShanghaiTech (Линия 13)", signZh: "往张江路方向", signRu: "в сторону Zhangjiang Rd (~45 мин)" },
+            { target: "На север к SIOM / SINAP в Цзядине (Линия 11)", signZh: "往嘉定北方向", signRu: "в сторону Jiading North (~35 мин)" },
+            { target: "На юг к Сюйхуэю / AI Tower (Линия 11)", signZh: "往迪士尼方向", signRu: "в сторону Disney Resort (~12 мин до Xujiahui)" }
+          ],
+          jumps: [
+            { id: "ST_JIADING_XC", label: "⚛️ SINAP Цзядин (L11)" },
+            { id: "ST_ZHONGKE", label: "🔬 SHINE / SSRF (L13)" },
+            { id: "ST_XUJIAHUI", label: "🔄 Сюйхуэй (L11)" }
+          ],
+          tip: "Удобно в Маршруте 1, если вы хотите попасть из Цзядина напрямую в наукоград Чжанцзян без лишней пересадки в центре."
+        },
+        sites: [
+          { num: 0, name: "Пересадочный узел Longde Road (L11 ↔ L13)", zh: "上海市普陀区隆德路地铁站", en: "Longde Road Metro Station (Lines 11 & 13), Putuo District", desc: "Прямая подземная пересадка между Линией 11 и Линией 13." }
+        ]
+      },
+      {
+        id: "ST_WNANJING", x: 535, y: 270, lx: 0, ly: -18, anchor: "middle", isTransferCard: true,
+        en: "W. Nanjing Rd", zh: "南京西路", lines: ["L2", "L13"],
+        trl: [1, 4], neijuan: 4, access: "open", lastMile: "⚠️ Выход на улицу (~7 мин)",
+        domain: "D01",
+        transfer: {
+          kind: "virtual",
+          badge: "⚠️ ВИРТУАЛЬНАЯ ПЕРЕСАДКА (выход через турникеты на улицу, ~6–8 мин)",
+          summary: "Знаменитая особенность центра Шанхая: залы Линии 2 и Линии 13 физически разделены. Чтобы не переплачивать за билет, выходите и заходите по одной и той же карте / Alipay QR / WeChat QR в течение 30 минут (бумажный разовый билет сгорает!).",
+          directions: [
+            { target: "На восток к SHINE / SSRF / ShanghaiTech (Линия 13)", signZh: "往张江路方向", signRu: "в сторону Zhangjiang Rd (~35 мин)" },
+            { target: "На восток к фотонике Чжанцзяна / Longyang (Линия 2)", signZh: "往浦东国际机场方向", signRu: "в сторону Pudong Airport (~25 мин)" },
+            { target: "На запад к SIMIT / вокзалу Хунцяо (Линия 2)", signZh: "往国家会展中心方向", signRu: "в сторону Hongqiao (~15–25 мин)" }
+          ],
+          jumps: [
+            { id: "ST_ZHONGSHAN", label: "💎 SIMIT CAS (L2)" },
+            { id: "ST_ZHONGKE", label: "🔬 SHINE / SSRF (L13)" },
+            { id: "ST_HONGQIAO", label: "🚄 Хунцяо HSR (L2)" }
+          ],
+          tip: "В дождливую погоду или с чемоданом проще доехать по Линии 2 до Longyang Rd → 1 остановка на L16 до Huaxia Middle Rd → крытая пересадка на L13!"
+        },
+        sites: [
+          { num: 0, name: "Пересадочный узел West Nanjing Road (L2 ↔ L13 ↔ L12)", zh: "上海市静安区南京西路地铁站", en: "West Nanjing Road Metro Station (Lines 2, 12, 13), Jing'an", desc: "Виртуальная пересадка через улицу (лимит 30 мин по Alipay/WeChat QR)." }
+        ]
+      },
+      {
+        id: "ST_LIANXI", x: 600, y: 335, lx: -14, ly: 14, anchor: "end", isTransferCard: true,
+        en: "Lianxi Rd", zh: "莲溪路", lines: ["L18", "L13"],
+        trl: [2, 5], neijuan: 6, access: "open", lastMile: "🔄 Крытая пересадка (~3 мин)",
+        domain: "D03",
+        transfer: {
+          kind: "physical",
+          badge: "✅ Прямая крытая пересадка (внутри станции, ~2–3 мин)",
+          summary: "Связывает Долину роботов Канцяо (Наццентр гуманоидов «Цилинь» на Линии 18) с фотонным мегакластером Чжанцзяна (Линия 13 — всего 2 остановки до Zhongke Rd!).",
+          directions: [
+            { target: "На восток к SHINE / SSRF / ShanghaiTech (Линия 13)", signZh: "往张江路方向", signRu: "в сторону Zhangjiang Rd (2 остановки, ~5 мин)" },
+            { target: "На юг к Наццентру роботов Канцяо (Линия 18)", signZh: "往航头方向", signRu: "в сторону Hangtou (2 остановки до Kangqiao)" },
+            { target: "На север к хабу Longyang Rd (Линия 18)", signZh: "往长江南路方向", signRu: "в сторону South Changjiang Rd (2 остановки)" }
+          ],
+          jumps: [
+            { id: "ST_KANGQIAO", label: "🤖 Роботы «Цилинь» (L18)" },
+            { id: "ST_ZHONGKE", label: "🔬 SHINE / SSRF (L13, 2 ост.)" },
+            { id: "ST_LONGYANG", label: "🔄 Longyang Rd (L18)" }
+          ],
+          tip: "Идеальная связка, чтобы за один день в Пудуне сравнить фундаментальную физику TRL 1–3 (SHINE) и перегретый рынок роботов TRL 4–6 (Канцяо)."
+        },
+        sites: [
+          { num: 0, name: "Пересадочный узел Lianxi Road (L18 ↔ L13)", zh: "上海市浦东新区莲溪路地铁站", en: "Lianxi Road Metro Station (Lines 13 & 18), Pudong", desc: "Быстрая подземная пересадка между Долиной роботов (L18) и Чжанцзяном (L13)." }
+        ]
+      },
+      {
+        id: "ST_HUAXIA_MID", x: 665, y: 335, lx: 8, ly: -15, anchor: "start", isTransferCard: true,
+        en: "Huaxia Mid Rd", zh: "华夏中路", lines: ["L16", "L13"],
+        trl: [1, 4], neijuan: 3, access: "open", lastMile: "🔄 Крытая пересадка (~3 мин)",
+        domain: "D01",
+        transfer: {
+          kind: "physical",
+          badge: "✅ Быстрая крытая пересадка (надземная L16 ↔ подземная L13, ~3 мин)",
+          summary: "Главные «ворота» в Mega-Science Чжанцзяна: находится ровно в 1 остановке к западу от Zhongke Rd (SHINE / SSRF / ShanghaiTech) и в 1 остановке к югу от хаба Longyang Rd (L16).",
+          directions: [
+            { target: "На восток к SHINE / SSRF / ShanghaiTech (Линия 13)", signZh: "往张江路方向", signRu: "в сторону Zhangjiang Rd (всего 1 остановка, 2 мин!)" },
+            { target: "На север к Longyang Rd / Maglev / L2 (Линия 16)", signZh: "往龙阳路方向", signRu: "в сторону Longyang Rd (1 остановка, 4 мин)" },
+            { target: "На юг в Линьган (Линия 16)", signZh: "往滴水湖方向", signRu: "в сторону Dishui Lake (экспресс ~33 мин)" }
+          ],
+          jumps: [
+            { id: "ST_ZHONGKE", label: "🔬 Zhongke Rd / SHINE (1 ост.!)" },
+            { id: "ST_LONGYANG", label: "🔄 Longyang Rd (1 ост. L16)" },
+            { id: "ST_DISHUI", label: "🏭 Линьган MRL (L16)" }
+          ],
+          tip: "Самый надежный крытый способ доехать от Линии 2 к лазеру SHINE: на Longyang Rd пересядьте на L16 (1 ост.) и здесь — на L13 (1 ост.)."
+        },
+        sites: [
+          { num: 0, name: "Пересадочный узел Huaxia Middle Road (L16 ↔ L13)", zh: "上海市浦东新区华夏中路地铁站", en: "Huaxia Middle Road Metro Station (Lines 13 & 16), Pudong", desc: "Пересадка с надземной Линии 16 на подземную Линию 13 за 1 остановку до SHINE/ShanghaiTech." }
+        ]
+      },
+      // HSR EXTERNAL DELTA RING
+      {
+        id: "ST_HSR_HEFEI", x: 75, y: 95, lx: 0, ly: -20, anchor: "middle", isHsr: true,
+        en: "Hefei (HSR 2h)", zh: "合肥・高铁2小时", lines: ["HSR"],
+        trl: [1, 4], neijuan: 4, access: "restricted", lastMile: "🚄 G-train от Хунцяо",
+        domain: "D06",
+        sites: [
+          { num: 0, name: "USTC Quantum Hub & ASIPP EAST/BEST Tokamaks", zh: "安徽省合肥市蜀山区金寨路96号中国科学技术大学", en: "USTC & CAS Institute of Plasma Physics, Hefei, Anhui", desc: "Национальный центр квантовых вычислений (Zuchongzhi, акад. Пань Цзяньвэй) и государственного термояда (EAST / BEST)." }
+        ]
+      },
+      {
+        id: "ST_HSR_SUZHOU", x: 75, y: 270, lx: 0, ly: -20, anchor: "middle", isHsr: true,
+        en: "Suzhou (HSR 30m)", zh: "苏州・高铁30分", lines: ["HSR"],
+        trl: [4, 8], neijuan: 8, access: "mixed", lastMile: "🚄 G-train 30 мин",
+        domain: "D07",
+        sites: [
+          { num: 0, name: "Suzhou BioBAY & SINANO CAS", zh: "江苏省苏州市工业园区星湖街218号生物医药产业园", en: "BioBAY & SINANO CAS, Suzhou Industrial Park, Jiangsu", desc: "Масштабирование биореакторов для шанхайской синтетической биологии и нанофотонной упаковки." }
+        ]
+      },
+      {
+        id: "ST_HSR_HANGZHOU", x: 75, y: 495, lx: 0, ly: 28, anchor: "middle", isHsr: true,
+        en: "Hangzhou (Anti-IDE)", zh: "杭州・高铁45分", lines: ["HSR"],
+        trl: [1, 6], neijuan: 7, access: "mixed", lastMile: "🚄 G-train 45 мин",
+        domain: "D02",
+        sites: [
+          { num: 14, name: "Westlake University (Университет Сиху — Yungu Campus)", zh: "浙江省杭州市西湖区墩余路600号西湖大学云谷校区", en: "600 Dunyu Road, Sandun, Xihu District, Hangzhou", desc: "Первый частный исследовательский университет КНР мирового класса (президент Ши Игун). Биология, ИИ, новые материалы." },
+          { num: 15, name: "DeepSeek / High-Flyer HQ (Офис в центре Гуншу)", zh: "浙江省杭州市拱墅区环城北路169号汇金国际大厦", en: "Huijin International Building, 169 Huancheng North Rd, Gongshu, Hangzhou", desc: "Штаб-квартира DeepSeek-V3/R1 (Лян Вэньфэн). Закрытый корпоративный офис — визиты только по официальному согласованию." },
+          { num: 16, name: "Unitree Robotics HQ (Юйшу Кэцзи — H1/G1)", zh: "浙江省杭州市滨江区东流路88号宇树科技", en: "88 Dongliu Road, Binjiang District, Hangzhou", desc: "Высокодинамичные шагающие и гуманоидные роботы (H1/G1), собственные приводы, эталон рыночной модели без госзаказа." }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ЛИНИИ МЕТРО (ОФИЦИАЛЬНЫЕ ЦВЕТА SHANGHAI METRO) + МАРШРУТЫ + ПОТОКИ
+    // =========================================================================
+    const LINE_META = {
+      L2:  { name: "L2",  color: "#97D700", text: "#000" },
+      L5:  { name: "L5",  color: "#AC4FC6", text: "#fff" },
+      L7:  { name: "L7",  color: "#FF6900", text: "#fff" },
+      L9:  { name: "L9",  color: "#71C5E8", text: "#000" },
+      L10: { name: "L10", color: "#C5A9D4", text: "#000" },
+      L11: { name: "L11", color: "#76232F", text: "#fff" },
+      L13: { name: "L13", color: "#EF95CF", text: "#000" },
+      L16: { name: "L16", color: "#2CD5C4", text: "#000" },
+      L18: { name: "L18", color: "#D6A461", text: "#000" },
+      HSR: { name: "HSR", color: "#8b5cf6", text: "#fff" }
+    };
+
+    const METRO_PATHS = [
+      { id: "HSR", d: "M 75 95 L 145 95 L 210 160 L 210 270 M 75 270 L 210 270 M 75 495 L 145 495 L 210 430 L 210 270", dashed: true, w: 4 },
+      { id: "L2",  d: "M 210 270 L 320 270 L 535 270 L 600 270 L 660 270 L 725 270 L 790 270", w: 6 },
+      { id: "L10", d: "M 210 270 L 260 295 L 320 295 L 390 295 L 450 235 L 490 170 L 490 120 L 440 75", w: 5 },
+      { id: "L13", d: "M 250 195 L 300 145 L 410 145 L 535 270 L 600 335 L 665 335 L 775 335", w: 6 },
+      { id: "L11", d: "M 250 75 L 250 225 L 320 295 L 370 345 L 370 425 L 660 425 L 740 515", w: 6 },
+      { id: "L7",  d: "M 410 205 L 455 250 L 455 345 L 525 345 L 600 270", w: 5 },
+      { id: "L9",  d: "M 370 345 L 455 345", w: 5 },
+      { id: "L5",  d: "M 370 345 L 295 420 L 295 545", w: 6 },
+      { id: "L18", d: "M 440 75 L 490 120 L 540 170 L 600 230 L 600 270 L 600 335 L 600 365 L 660 425", w: 5 },
+      { id: "L16", d: "M 600 270 L 665 335 L 725 395 L 855 395", w: 6 }
+    ];
+
+    const ROUTES = {
+      all: { title: "", stations: null },
+      r1: {
+        title: "🗺️ Маршрут 1 (Физика и Энергия 2050, ~1 день): Цзядин (SIOM → SINAP) → пересадка Сюйхуэй → Миньхан (HH70 → Grand NeoBay). В пути ~1ч 40м.",
+        stations: ["ST_JIADING_N", "ST_JIADING_XC", "ST_LONGDE", "ST_JIAODA", "ST_XUJIAHUI", "ST_JIANCHUAN", "ST_DONGCHUAN"]
+      },
+      r2: {
+        title: "🧠 Маршрут 2 (Мозг, Клетка и ИИ — компактный центр): Хуашань BCI (Changshu) → CAS Юэян 320 (Zhaojiabang) → AI Tower (Yunjin) → SIMIT (Zhongshan). В пути ~45 мин.",
+        stations: ["ST_CHANGSHU", "ST_ZHAOJIABANG", "ST_YUNJIN", "ST_ZHONGSHAN"]
+      },
+      r3: {
+        title: "🔬 Маршрут 3 (Фотонный и полупроводниковый мегакластер Пудуна): Хаб Longyang → SMIC/ICRD (Zhangjiang Hi-Tech) → Unisoc/OmniVision (Jinke Rd) → Инкубатор 895 (Guanglan) → SHINE/SSRF (Zhongke) → Остров генов (Kangxin).",
+        stations: ["ST_LONGYANG", "ST_ZHANGJIANG_HT", "ST_JINKE", "ST_GUANGLAN", "ST_HUAXIA_MID", "ST_ZHONGKE", "ST_LIANXI", "ST_KANGXIN"]
+      },
+      r4: {
+        title: "⚖️ Маршрут 4 (Стресс-тест Шанхай IDE vs Ханчжоу Anti-IDE): Полигон роботов «Цилинь» (Kangqiao) → Хаб Longyang → Вокзал Хунцяо → G-train 45 мин в Ханчжоу (Westlake/DeepSeek/Unitree).",
+        stations: ["ST_KANGQIAO", "ST_LONGYANG", "ST_HONGQIAO", "ST_HSR_HANGZHOU"]
+      },
+      r5: {
+        title: "🎓 Маршрут 5 (Академический пояс Янпу и Сюйхуэя): SJTU Xuhui (Jiaotong Univ) → Водород/Автономность (Tongji Univ) → Кванты/Нейронауки (Fudan Univ). В пути ~40 мин.",
+        stations: ["ST_JIAODA", "ST_TONGJI", "ST_FUDAN"]
+      }
+    };
+
+    const FLOW_ARCS = [
+      { from: "ST_ZHONGKE", to: "ST_GUANGLAN", label: "Пучки SHINE → Фотоника" },
+      { from: "ST_ZHANGJIANG_HT", to: "ST_JINKE", label: "Кремний SMIC → Фаблесс чипы" },
+      { from: "ST_GUANGLAN", to: "ST_YUNJIN", label: "Оптич. интерконнекты → AI4S" },
+      { from: "ST_YUNJIN", to: "ST_KANGQIAO", label: "VLA-модели → Роботы" },
+      { from: "ST_YUNJIN", to: "ST_KANGXIN", label: "AI4S → Дизайн штаммов" },
+      { from: "ST_ZHONGSHAN", to: "ST_CHANGSHU", label: "Электроды SIMIT → Хуашань BCI" },
+      { from: "ST_KANGXIN", to: "ST_HSR_SUZHOU", label: "Штаммы → Биореакторы BioBAY" },
+      { from: "ST_HSR_HANGZHOU", to: "ST_YUNJIN", label: "Бенчмарк DeepSeek vs InternLM" },
+      { from: "ST_FUDAN", to: "ST_YUNJIN", label: "Кванты/ИИ Fudan → AI Lab" },
+      { from: "ST_JIAODA", to: "ST_JIANCHUAN", label: "SJTU спин-оффы → Grand NeoBay" },
+      { from: "ST_TONGJI", to: "ST_KANGQIAO", label: "V2X Тунцзи → Полигон роботов" }
+    ];
+
+    // =========================================================================
+    // STATE & iOS-SAFE STORAGE
+    // =========================================================================
+    let activeLayer = "metro";
+    let activeRoute = "all";
+    let selectedStationId = "ST_ZHONGKE";
+    let activeLang = "ru";
+    let activeTheme = "dark";
+    let viewBox = { x: 0, y: 0, w: 920, h: 600 };
+
+    try {
+      const savedTheme = window.localStorage && window.localStorage.getItem("shanghai_metro_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        activeTheme = savedTheme;
+      }
+    } catch (e) {}
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", activeTheme);
+      const btn = document.getElementById("theme-toggle");
+      if (btn) {
+        btn.innerHTML = activeTheme === "light" ? "🌙 Темная" : "☀️ Светлая";
+        btn.setAttribute("title", activeTheme === "light" ? "Переключить на темную тему" : "Переключить на светлую тему");
+      }
+      renderMap();
+      if (selectedStationId) {
+        openStation(selectedStationId, false);
+      }
+    }
+
+    function toggleTheme() {
+      activeTheme = activeTheme === "dark" ? "light" : "dark";
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem("shanghai_metro_theme", activeTheme);
+        }
+      } catch (e) {}
+      applyTheme();
+    }
+
+    let visitedSet = new Set();
+    try {
+      const raw = window.localStorage && window.localStorage.getItem("shanghai_metro_v30_visited");
+      if (raw) JSON.parse(raw).forEach(id => visitedSet.add(id));
+    } catch (e) {}
+
+    function saveVisited() {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem("shanghai_metro_v30_visited", JSON.stringify([...visitedSet]));
+        }
+      } catch (e) {}
+      updatePassportCounter();
+    }
+
+    function updatePassportCounter() {
+      const researchIds = new Set(STATIONS.filter(s => !s.isTransferCard).map(s => s.id));
+      const doneCount = [...visitedSet].filter(id => researchIds.has(id)).length;
+      document.getElementById("passport-counter").textContent = `✓ Пройдено: ${doneCount} / ${researchIds.size}`;
+    }
+
+    // =========================================================================
+    // RENDER OCTILINEAR METRO SVG
+    // =========================================================================
+    function setLayer(layer) {
+      activeLayer = layer;
+      ["metro", "trl", "neijuan", "flows", "access"].forEach(k => {
+        document.getElementById("lay-" + k).classList.toggle("active", k === layer);
+      });
+      renderMap();
+    }
+
+    function setRoute(rt) {
+      activeRoute = rt;
+      ["all", "r1", "r2", "r3", "r4", "r5"].forEach(k => {
+        document.getElementById("rt-" + k).classList.toggle("route-active", k === rt);
+      });
+      const b = document.getElementById("route-banner");
+      if (rt === "all") { b.style.display = "none"; }
+      else { b.style.display = "block"; b.textContent = ROUTES[rt].title; }
+      renderMap();
+    }
+
+    function getStationVisual(st) {
+      const inRoute = !ROUTES[activeRoute].stations || ROUTES[activeRoute].stations.includes(st.id);
+      let opacity = inRoute ? 1 : 0.2;
+      const isLight = activeTheme === "light";
+      let fill = isLight ? "#ffffff" : "#0f172a";
+      let stroke = LINE_META[st.lines[0]].color;
+
+      if (activeLayer === "trl") {
+        if (st.trl[0] <= 3 && st.trl[1] <= 5) {
+          stroke = isLight ? "#0284c7" : "#06b6d4";
+          fill = isLight ? "#e0f2fe" : "#083344";
+        } else {
+          opacity = Math.min(opacity, 0.22);
+          stroke = isLight ? "#94a3b8" : "#475569";
+        }
+      } else if (activeLayer === "neijuan") {
+        if (st.neijuan >= 8) {
+          stroke = "#ef4444";
+          fill = isLight ? "#fee2e2" : "#7f1d1d";
+        } else if (st.neijuan >= 5) {
+          stroke = "#f59e0b";
+          fill = isLight ? "#fef3c7" : "#78350f";
+        } else {
+          stroke = isLight ? "#0284c7" : "#38bdf8";
+          fill = isLight ? "#e0f2fe" : "#0c4a6e";
+        }
+      } else if (activeLayer === "access") {
+        if (st.access === "open") {
+          stroke = "#10b981";
+          fill = isLight ? "#d1fae5" : "#064e3b";
+        } else if (st.access === "mixed") {
+          stroke = "#f59e0b";
+          fill = isLight ? "#fef3c7" : "#78350f";
+        } else {
+          stroke = "#ef4444";
+          fill = isLight ? "#fee2e2" : "#7f1d1d";
+        }
+      }
+      return { opacity, fill, stroke };
+    }
+
+    function renderMap() {
+      const svg = document.getElementById("metro-svg");
+      const isLight = activeTheme === "light";
+      let html = `
+        <!-- Зона реки Хуанпу -->
+        <path d="M 480 595 Q 525 450 515 315 T 560 20" fill="none" stroke="#0284c7" stroke-width="24" stroke-opacity="${isLight ? '0.22' : '0.14'}"/>
+        <text x="530" y="95" fill="${isLight ? '#0369a1' : '#38bdf8'}" fill-opacity="${isLight ? '0.75' : '0.4'}" font-size="11" font-weight="700" transform="rotate(-80 530 95)">р. Хуанпу (Пуси | Пудун)</text>
+        <!-- Разделитель Внешнего кольца HSR -->
+        <line x1="150" y1="25" x2="150" y2="575" stroke="${isLight ? '#cbd5e1' : '#334155'}" stroke-dasharray="6 6" stroke-width="1.2"/>
+        <text x="75" y="38" fill="${isLight ? '#7c3aed' : '#a78bfa'}" font-size="10.5" font-weight="800" text-anchor="middle">КОЛЬЦО HSR</text>
+        <text x="340" y="38" fill="${isLight ? '#475569' : '#64748b'}" font-size="10.5" font-weight="700" text-anchor="middle">ПУСИ (ЦЕНТР / ЦЗЯДИН / МИНЬХАН)</text>
+        <text x="465" y="52" fill="${isLight ? '#4f46e5' : '#818cf8'}" font-size="9.5" font-weight="700" text-anchor="middle">ЯНПУ (ФУДАНЬ / ТУНЦЗИ)</text>
+        <text x="720" y="38" fill="${isLight ? '#475569' : '#64748b'}" font-size="10.5" font-weight="700" text-anchor="middle">ПУДУН (ЧЖАНЦЗЯН / КАНЦЯО / ЛИНЬГАН)</text>
+      `;
+
+      // Draw Metro Paths
+      const routeOpacity = activeRoute === "all" ? (isLight ? 0.95 : 0.92) : 0.22;
+      METRO_PATHS.forEach(p => {
+        const col = LINE_META[p.id].color;
+        html += `<path d="${p.d}" fill="none" stroke="${col}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round" opacity="${routeOpacity}" ${p.dashed ? 'stroke-dasharray="8 6"' : ''}/>`;
+      });
+
+      // Highlight Active Day-Trip Route Path
+      if (activeRoute !== "all") {
+        const pts = ROUTES[activeRoute].stations.map(id => {
+          const s = STATIONS.find(x => x.id === id);
+          return `${s.x},${s.y}`;
+        }).join(" ");
+        html += `<polyline points="${pts}" fill="none" stroke="${isLight ? '#9333ea' : '#c084fc'}" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round" class="flow-arc"/>`;
+      }
+
+      // Draw Technology Conversion Flows Layer
+      if (activeLayer === "flows") {
+        FLOW_ARCS.forEach(arc => {
+          const s = STATIONS.find(x => x.id === arc.from);
+          const t = STATIONS.find(x => x.id === arc.to);
+          if (!s || !t) return;
+          const mx = (s.x + t.x) / 2;
+          const my = (s.y + t.y) / 2 - 34;
+          html += `
+            <path d="M ${s.x} ${s.y} Q ${mx} ${my} ${t.x} ${t.y}" fill="none" stroke="${isLight ? '#0284c7' : '#06b6d4'}" stroke-width="2.5" stroke-dasharray="6 4" class="flow-arc"/>
+            <text x="${mx}" y="${my + 12}" fill="${isLight ? '#0369a1' : '#67e8f9'}" font-size="9.5" font-weight="700" text-anchor="middle">${arc.label}</text>
+          `;
+        });
+      }
+
+      // Draw Stations
+      STATIONS.forEach(st => {
+        const vis = getStationVisual(st);
+        const sel = st.id === selectedStationId;
+        const done = visitedSet.has(st.id);
+
+        let nodeShape = "";
+        if (st.isTransferCard) {
+          // Фирменный интерактивный знак пересадки Розовой Линии 13
+          const isVirt = st.transfer && st.transfer.kind === "virtual";
+          nodeShape = `
+            <circle r="11" fill="${isLight ? '#ffffff' : '#0f172a'}" stroke="${isVirt ? '#f59e0b' : '#EF95CF'}" stroke-width="${sel ? 3.5 : 2.5}" ${isVirt ? 'stroke-dasharray="3 2"' : ''}/>
+            <circle r="4.2" fill="${isVirt ? '#f59e0b' : (isLight ? '#0f172a' : '#ffffff')}"/>
+          `;
+        } else if (st.trl[0] >= 7) {
+          // Square for TRL 7-9 MRL
+          nodeShape = `<rect x="-9" y="-9" width="18" height="18" rx="3" fill="${vis.fill}" stroke="${done ? '#facc15' : vis.stroke}" stroke-width="${sel ? 4 : 2.5}"/>`;
+        } else if (st.trl[0] <= 2) {
+          // Double Glowing Ring for TRL 1-3 Frontier
+          nodeShape = `
+            <circle r="13" fill="none" stroke="${done ? '#facc15' : vis.stroke}" stroke-width="1.5" stroke-opacity="0.7"/>
+            <circle r="8.5" fill="${vis.fill}" stroke="${done ? '#facc15' : vis.stroke}" stroke-width="${sel ? 3.5 : 2.5}"/>
+          `;
+        } else {
+          nodeShape = `<circle r="${st.isHub ? 10.5 : 8.5}" fill="${vis.fill}" stroke="${done ? '#facc15' : vis.stroke}" stroke-width="${sel ? 3.5 : 2.5}"/>`;
+        }
+
+        html += `
+          <g data-st-id="${st.id}" transform="translate(${st.x}, ${st.y})" style="cursor:pointer; opacity:${vis.opacity}">
+            ${sel ? `<circle r="19" fill="none" stroke="${isLight ? '#0284c7' : '#06b6d4'}" stroke-width="2" stroke-dasharray="4 2"/>` : ""}
+            ${nodeShape}
+            ${done ? `<text x="0" y="3.5" fill="#facc15" font-size="10" font-weight="900" text-anchor="middle">✓</text>` : ""}
+            ${activeLayer === "neijuan" ? `<text x="0" y="3.5" fill="${isLight ? '#0f172a' : '#fff'}" font-size="9.5" font-weight="800" text-anchor="middle">${st.neijuan}</text>` : ""}
+            <text x="${st.lx}" y="${st.ly}" fill="${sel ? (isLight ? '#0284c7' : '#67e8f9') : (isLight ? '#0f172a' : '#f1f5f9')}" font-size="11" font-weight="${sel ? '800' : '700'}" text-anchor="${st.anchor}">${st.en}</text>
+            <text x="${st.lx}" y="${st.ly + 13}" fill="${isLight ? '#475569' : '#94a3b8'}" font-size="10" text-anchor="${st.anchor}">${st.zh}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+      renderLegend();
+    }
+
+    function renderLegend() {
+      const el = document.getElementById("map-legend");
+      if (activeLayer === "neijuan") {
+        el.innerHTML = `<span><span class="leg-dot" style="background:#ef4444"></span>Neijuan 8–10 (Пузырь)</span><span><span class="leg-dot" style="background:#f59e0b"></span>5–7 (Умеренно)</span><span><span class="leg-dot" style="background:#38bdf8"></span>1–4 (Чистая наука)</span>`;
+      } else if (activeLayer === "access") {
+        el.innerHTML = `<span><span class="leg-dot" style="background:#10b981"></span>Открытый кампус/зал</span><span><span class="leg-dot" style="background:#f59e0b"></span>По паспорту / QR</span><span><span class="leg-dot" style="background:#ef4444"></span>Строго по приглашению</span>`;
+      } else {
+        el.innerHTML = `<span>◎ TRL 1–3 Фронтир</span><span>● TRL 4–6 Долина смерти</span><span>■ TRL 7–9 Витрина MRL</span><span><span class="leg-dot" style="background:#facc15"></span>Пройдено (Check-in)</span>`;
+      }
+    }
+
+    // =========================================================================
+    // ACCESS REQUIREMENTS & CHECKPOINT CARDS (КПП & ПРИГЛАШЕНИЯ)
+    // =========================================================================
+    function renderAccessCard(st) {
+      if (!st || !st.access) return "";
+
+      if (st.access === "restricted") {
+        return `
+          <div class="access-card access-restricted">
+            <div class="access-head">
+              <span class="access-badge badge-restricted">🚫 Строго по приглашению / Закрытый КПП</span>
+            </div>
+            <div class="access-title">Закрытый периметр КПП (CAS / Гостайна)</div>
+            <div class="access-desc">
+              Вход на территорию возможен <strong>исключительно при наличии согласованного официального визита</strong> от профильного института или государственной ключевой лаборатории (State Key Lab).
+            </div>
+            <div class="access-checklist">
+              <div class="access-item">
+                <span class="access-icon">🛂</span>
+                <div><strong>Оригинал паспорта:</strong> Обязателен заграничный паспорт РФ. Охрана на КПП фиксирует номер в журнале PSB. Сканы и фото на телефоне не допускаются.</div>
+              </div>
+              <div class="access-item">
+                <span class="access-icon">📨</span>
+                <div><strong>Официальное приглашение (Host):</strong> Письмо от директора института или руководителя лаборатории (PI) с круглой печатью (公章) и точной датой визита.</div>
+              </div>
+              <div class="access-item">
+                <span class="access-icon">📵</span>
+                <div><strong>Режимный контроль (Шаг 0):</strong> Фото/видеосъемка оптических трактов, вакуумных насосов и шильдиков запрещена. Личный ноутбук декларируется на посту охраны.</div>
+              </div>
+              <div class="access-item">
+                <span class="access-icon">📶</span>
+                <div><strong>Цифровая гигиена:</strong> Не подключаться к закрытым локальным сетям института. Запрещены любые VPN-туннели во внутренней сети.</div>
+              </div>
+            </div>
+            <div class="access-phrase">
+              <div class="access-phrase-label">🗣️ Фраза на КПП для дежурного охраны:</div>
+              <div class="access-phrase-zh">我是受邀来访的学者，这是我的护照和邀请函。</div>
+              <div class="access-phrase-ru">«Я приглашенный исследователь, вот мой паспорт и официальное приглашение».</div>
+            </div>
+          </div>
+        `;
+      } else if (st.access === "mixed") {
+        return `
+          <div class="access-card access-mixed">
+            <div class="access-head">
+              <span class="access-badge badge-mixed">⚠️ КПП: Вход по паспорту / QR-регистрация</span>
+            </div>
+            <div class="access-title">Контролируемый доступ / Кампусный периметр</div>
+            <div class="access-desc">
+              Вход на кампус или в здание R&D через турникеты КПП. Доступ в лабораторные чистые комнаты и аппаратные — только в сопровождении сотрудника.
+            </div>
+            <div class="access-checklist">
+              <div class="access-item">
+                <span class="access-icon">🛂</span>
+                <div><strong>Паспортный контроль:</strong> Регистрация на стойке охраны или сканирование загранпаспорта на турникете посетителей.</div>
+              </div>
+              <div class="access-item">
+                <span class="access-icon">📲</span>
+                <div><strong>WeChat Мини-апп:</strong> Заблаговременная гостевая регистрация (访客预约) через WeChat-аккаунт кампуса или технопарка.</div>
+              </div>
+              <div class="access-item">
+                <span class="access-icon">🏢</span>
+                <div><strong>Зонирование этажей:</strong> Первый этаж, атриум и выставочные зоны открыты. Лифты на этажи лабораторий активируются ключ-картой хоста.</div>
+              </div>
+            </div>
+            <div class="access-phrase">
+              <div class="access-phrase-label">🗣️ Фраза на КПП для регистрации:</div>
+              <div class="access-phrase-zh">你好，我来访客登记，这是我的护照。</div>
+              <div class="access-phrase-ru">«Здравствуйте, я пришел на регистрацию посетителей, вот мой паспорт».</div>
+            </div>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="access-card access-open">
+            <div class="access-head">
+              <span class="access-badge badge-open">✅ Свободный доступ / Открытая территория</span>
+            </div>
+            <div class="access-title">Открытый кампус / Общественный технопарк</div>
+            <div class="access-desc">
+              Свободный вход на территорию парка, университетских аллей и в публичные зоны выставочных комплексов.
+            </div>
+            <div class="access-checklist">
+              <div class="access-item">
+                <span class="access-icon">🚶</span>
+                <div><strong>Вход без КПП:</strong> Общественные аллеи, парковые зоны и коворкинги доступны без предварительного согласования.</div>
+              </div>
+              <div class="access-item">
+                <span class="access-icon">🔬</span>
+                <div><strong>Лабораторный контур:</strong> Вход в непосредственные исследовательские корпуса защищен турникетами со СКУД.</div>
+              </div>
+            </div>
+            <div class="access-phrase">
+              <div class="access-phrase-label">🗣️ Фраза для навигации:</div>
+              <div class="access-phrase-zh">请问公共参观区在哪个方向？</div>
+              <div class="access-phrase-ru">«Подскажите, пожалуйста, в каком направлении находится общественная зона/выставка?»</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // STATION DRAWER & FULLSCREEN TAXI MODE
+    // =========================================================================
+    function openStation(id, openSheetOnMobile = true) {
+      selectedStationId = id;
+      const st = STATIONS.find(x => x.id === id);
+      if (!st) return;
+
+      document.getElementById("dr-title").textContent = `${st.en} (${st.lastMile})`;
+      document.getElementById("dr-zh").textContent = `${st.zh} • TRL ${st.trl[0]}–${st.trl[1]} • Риск Neijuan: ${st.neijuan}/10`;
+      document.getElementById("dr-lines").innerHTML = st.lines.map(l => {
+        const m = LINE_META[l];
+        return `<span class="l-tag" style="background:${m.color}; color:${m.text}">${m.name}</span>`;
+      }).join("");
+
+      if (st.isTransferCard && st.transfer) {
+        const tr = st.transfer;
+        const badgeStyle = tr.kind === "virtual"
+          ? "background:rgba(245,158,11,0.18); border:1px solid #f59e0b; border-left:4px solid #f59e0b; color:#fde68a;"
+          : "background:rgba(16,185,129,0.16); border:1px solid #10b981; border-left:4px solid #10b981; color:#6ee7b7;";
+
+        document.getElementById("dr-zh").textContent = `${st.zh} • Пересадочный шлюз розовой Линии 13`;
+        document.getElementById("drawer-body").innerHTML = `
+          <div style="${badgeStyle} padding:9px 11px; border-radius:6px; font-size:12px; font-weight:700;">
+            ${tr.badge}
+          </div>
+          <div class="box">
+            <h4>Роль пересадки в маршруте стажера</h4>
+            <p style="font-size:12.5px; color:var(--text);">${tr.summary}</p>
+            <div style="margin-top:8px; padding:7px 9px; background:var(--card); border-radius:6px; border:1px solid var(--border); font-size:11.5px; color:var(--text);">
+              💡 <strong>Совет:</strong> ${tr.tip}
+            </div>
+          </div>
+          <div class="box">
+            <h4>Указатели на платформе (Куда садиться)</h4>
+            ${tr.directions.map(d => `
+              <div style="padding:7px 8px; margin-bottom:6px; background:var(--card); border-radius:6px; border-left:3px solid #EF95CF;">
+                <div style="font-size:11.5px; color:var(--muted);">${d.target}</div>
+                <div style="font-size:14.5px; font-weight:800; color:var(--text); margin-top:2px;">${d.signZh}</div>
+                <div style="font-size:11px; color:var(--cyan);">${d.signRu}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="box">
+            <h4>Быстрый переход к целевым станциям</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${tr.jumps.map(j => `<button class="pill-btn active" onclick="openStation('${j.id}', true)">${j.label}</button>`).join("")}
+            </div>
+          </div>
+          <div class="box">
+            <h4>Экстренный вызов такси от этой станции</h4>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">${st.sites[0].zh}</div>
+            <button class="taxi-btn" onclick="openTaxiModal('${st.id}', 0)">🚕 Показать название станции таксисту</button>
+          </div>
+        `;
+        if (openSheetOnMobile) {
+          document.getElementById("station-drawer").classList.add("open");
+        }
+        renderMap();
+        return;
+      }
+
+      const q = QUESTIONS_V3[st.domain];
+      const isDone = visitedSet.has(id);
+
+      let sitesHtml = st.sites.map((site, idx) => `
+        <div class="box">
+          <h4>${site.num ? `Объект #${site.num}: ` : ""}${site.name}</h4>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:6px;">${site.desc}</p>
+          <div style="background:var(--card); padding:7px 8px; border-radius:6px; border:1px solid var(--border); font-size:12.5px; color:var(--text);">
+            <strong>ZH:</strong> ${site.zh}
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">${site.en}</div>
+          </div>
+          <button class="taxi-btn" onclick="openTaxiModal('${st.id}', ${idx})">🚕 Показать таксисту (на весь экран)</button>
+        </div>
+      `).join("");
+
+      const qList = q[activeLang] || q.ru;
+      const qClass = activeLang === "zh" ? "q-text q-zh" : "q-text";
+
+      document.getElementById("drawer-body").innerHTML = `
+        <button class="checkin-btn ${isDone ? 'done' : ''}" onclick="toggleCheckin('${st.id}')">
+          ${isDone ? "✓ Станция верифицирована в паспорте стажера" : "○ Отметить объект как посещенный (Check-in)"}
+        </button>
+        <a href="shanghai_navigator.html?station=${st.id}#field-logger" style="display:flex; width:100%; box-sizing:border-box; justify-content:center; align-items:center; gap:6px; background:rgba(6,182,212,0.15); border:1px solid #06b6d4; color:#67e8f9; padding:8px 10px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:700; margin-bottom:10px;">
+          📝 Записать наблюдение в полевой журнал →
+        </a>
+        ${renderAccessCard(st)}
+        ${sitesHtml}
+        <div class="box">
+          <h4>Безопасные вопросы v3.0 (${q.title})</h4>
+          <div class="lang-tabs">
+            <button class="lang-tab ${activeLang==='ru'?'active':''}" onclick="switchLang('ru')">RU</button>
+            <button class="lang-tab ${activeLang==='en'?'active':''}" onclick="switchLang('en')">EN</button>
+            <button class="lang-tab ${activeLang==='zh'?'active':''}" onclick="switchLang('zh')">中文 (Показать)</button>
+          </div>
+          ${qList.map(txt => `<div class="${qClass}">• ${txt}</div>`).join("")}
+          <div style="font-size:11px; color:#6ee7b7; border-top:1px solid var(--border); padding-top:6px; margin-top:6px;">
+            <strong>Контрольный маркер ответа:</strong> ${q.marker}
+          </div>
+        </div>
+        <div class="alert-red">
+          <strong>🛡️ Напоминание Шаг 0:</strong> Не фотографировать шильдики оборудования и не спрашивать о каналах обхода санкций или yield rate. Все вопросы — строго по открытым научным публикациям.
+        </div>
+      `;
+
+      if (openSheetOnMobile) {
+        document.getElementById("station-drawer").classList.add("open");
+      }
+      renderMap();
+    }
+
+    function switchLang(lang) {
+      activeLang = lang;
+      openStation(selectedStationId, true);
+    }
+
+    function toggleCheckin(id) {
+      if (visitedSet.has(id)) visitedSet.delete(id);
+      else visitedSet.add(id);
+      saveVisited();
+      openStation(id, true);
+    }
+
+    function closeDrawer() { document.getElementById("station-drawer").classList.remove("open"); }
+
+    function openTaxiModal(stId, siteIdx) {
+      const st = STATIONS.find(x => x.id === stId);
+      if (!st || !st.sites[siteIdx]) return;
+      const site = st.sites[siteIdx];
+      document.getElementById("taxi-site-name").textContent = site.name;
+      document.getElementById("taxi-zh-text").textContent = site.zh;
+      document.getElementById("taxi-en-text").textContent = site.en;
+      document.getElementById("taxi-modal").classList.add("open");
+    }
+    function closeTaxiModal() { document.getElementById("taxi-modal").classList.remove("open"); }
+    function openCompliance() { document.getElementById("comp-modal").classList.add("open"); }
+    function closeCompliance() { document.getElementById("comp-modal").classList.remove("open"); }
+
+    // =========================================================================
+    // iOS-PROOF TOUCH PAN, ZOOM & 8PX TAP DETECTION
+    // =========================================================================
+    function applyViewBox() {
+      document.getElementById("metro-svg").setAttribute("viewBox", `${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`);
+    }
+    function zoomMap(factor) {
+      const nw = Math.max(320, Math.min(1150, viewBox.w / factor));
+      const nh = Math.max(210, Math.min(750, viewBox.h / factor));
+      viewBox.x += (viewBox.w - nw) / 2;
+      viewBox.y += (viewBox.h - nh) / 2;
+      viewBox.w = nw; viewBox.h = nh;
+      applyViewBox();
+    }
+    function resetMap() {
+      viewBox = { x: 0, y: 0, w: 920, h: 600 };
+      applyViewBox();
+    }
+
+    function initInteractions() {
+      const svg = document.getElementById("metro-svg");
+      let drag = null;
+
+      function start(x, y, target) {
+        const g = target.closest("g[data-st-id]");
+        drag = {
+          stId: g ? g.getAttribute("data-st-id") : null,
+          sx: x, sy: y,
+          ox: viewBox.x, oy: viewBox.y,
+          rect: svg.getBoundingClientRect(),
+          moved: false
+        };
+      }
+      function move(x, y, evt) {
+        if (!drag) return;
+        if (!drag.moved && Math.hypot(x - drag.sx, y - drag.sy) < 8) return;
+        drag.moved = true;
+        if (evt && evt.cancelable) evt.preventDefault();
+        const dx = ((x - drag.sx) / drag.rect.width) * viewBox.w;
+        const dy = ((y - drag.sy) / drag.rect.height) * viewBox.h;
+        viewBox.x = Math.round(drag.ox - dx);
+        viewBox.y = Math.round(drag.oy - dy);
+        applyViewBox();
+      }
+      function end() {
+        if (drag && !drag.moved && drag.stId) {
+          openStation(drag.stId, true);
+        }
+        drag = null;
+      }
+
+      svg.addEventListener("mousedown", e => start(e.clientX, e.clientY, e.target));
+      svg.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+      window.addEventListener("mousemove", e => move(e.clientX, e.clientY, e));
+      window.addEventListener("touchmove", e => {
+        if (drag && e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: false });
+      window.addEventListener("mouseup", end);
+      window.addEventListener("touchend", end);
+    }
+
+    // BOOT
+    function bootMetroApp() {
+      const w = document.getElementById("ios-js-warning");
+      if (w) w.style.display = "none";
+      applyTheme();
+      updatePassportCounter();
+      initInteractions();
+      // На ПК сразу открываем стартовую станцию Zhongke Rd (SHINE/SSRF), на телефоне оставляем чистую схему
+      openStation(selectedStationId, window.innerWidth > 960);
+
+      // Safe-by-Design Offline-First PWA Service Worker
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootMetroApp);
+    } else {
+      bootMetroApp();
+    }
+  </script>
+</body>
+</html>

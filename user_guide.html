@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Руководство пользователя — Навигатор по инновационному Китаю (v5.1 PWA)</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --primary: #38bdf8;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+    /* Sticky Top Navigation Bar */
+    header.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .nav-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      transition: all 0.2s;
+    }
+    .nav-btn:hover {
+      color: #fff;
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .nav-btn.primary {
+      color: var(--primary);
+      border-color: rgba(56, 189, 248, 0.3);
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+    .hero-box {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    h1 { font-size: 32px; margin-bottom: 10px; color: #fff; }
+    p.subtitle { color: var(--text-muted); font-size: 16px; max-width: 700px; margin: 0 auto; }
+
+    /* Table of Contents */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+    .toc-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toc-list { list-style: none; padding-left: 0; }
+    .toc-list li { margin-bottom: 8px; }
+    .toc-list a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .toc-list a:hover { color: var(--primary); text-decoration: underline; }
+    .toc-list .sub-toc { padding-left: 20px; margin-top: 6px; list-style: disc; }
+    .toc-list .sub-toc li { margin-bottom: 4px; }
+    .toc-list .sub-toc a { color: var(--text-muted); font-size: 13px; }
+
+    /* Content Typography */
+    h2 {
+      font-size: 24px;
+      color: #fff;
+      margin: 48px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h3 {
+      font-size: 18px;
+      color: var(--primary);
+      margin: 28px 0 12px;
+    }
+    h4 {
+      font-size: 16px;
+      color: #fff;
+      margin: 18px 0 8px;
+    }
+    p { margin-bottom: 16px; color: #cbd5e1; font-size: 15px; }
+    ul, ol { margin-bottom: 16px; padding-left: 24px; }
+    li { margin-bottom: 8px; color: #cbd5e1; font-size: 15px; }
+    li strong { color: #fff; }
+
+    /* Alerts and Callouts */
+    .alert-box {
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      border: 1px solid;
+    }
+    .alert-warning {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+    }
+    .alert-warning h4 { color: var(--warning); }
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+    .alert-danger h4 { color: var(--danger); }
+    .alert-info {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .alert-info h4 { color: var(--primary); }
+
+    /* Code blocks and Diagrams */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #38bdf8;
+    }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #7dd3fc;
+    }
+    pre code { background: none; padding: 0; }
+
+    /* ASCII Diagrams */
+    .diagram-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: monospace;
+      color: #38bdf8;
+      font-size: 12px;
+      line-height: 1.3;
+      margin: 20px 0;
+    }
+
+    /* Floating Back-to-Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: all 0.2s;
+    }
+    .back-to-top:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="top-nav">
+    <a href="index.html" class="brand">
+      <span>🇨🇳</span>
+      <span>Навигатор: Руководство пользователя</span>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-btn">← Хаб</a>
+      <a href="shanghai_metro.html" class="nav-btn">🚇 Метро</a>
+      <a href="shanghai_navigator.html" class="nav-btn primary">🧭 Навигатор</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero-box">
+      <span class="badge">Регламент Safe-by-Design Offline-First</span>
+      <h1>📖 Руководство пользователя</h1>
+      <p class="subtitle">
+        Комплекс полевой технологической разведки (Шанхай, Дельта Янцзы, GBA, Пекин).<br>
+        Версия системы: v5.1 PWA (15-я пятилетка КНР 2026–2030, горизонт 2045+).
+      </p>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc-card">
+      <div class="toc-title">📌 Оглавление руководства</div>
+      <ul class="toc-list">
+        <li><a href="#sec-1">1. Введение и архитектурные принципы</a></li>
+        <li>
+          <a href="#sec-2">2. Раздел 1. Использование на настольных компьютерах (Desktop)</a>
+          <ul class="sub-toc">
+            <li><a href="#sec-2-1">1.1 Способы локального запуска (сервер и file://)</a></li>
+            <li><a href="#sec-2-2">1.2 Полноэкранный 4-панельный дашборд</a></li>
+            <li><a href="#sec-2-3">1.3 Интерактивное инновационное метро Шанхая (v3.0)</a></li>
+            <li><a href="#sec-2-4">1.4 Аналитический движок IDE и радар 2.0</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-3">3. Раздел 2. Использование на мобильных устройствах (iOS / Android)</a>
+          <ul class="sub-toc">
+            <li><a href="#sec-3-1">2.1 Запуск на iPhone / iPad и обход песочницы QuickLook</a></li>
+            <li><a href="#sec-3-2">2.2 Установка в качестве PWA (Home Screen)</a></li>
+            <li><a href="#sec-3-3">2.3 Сенсорный интерфейс и 5-кнопочная панель</a></li>
+            <li><a href="#sec-3-4">2.4 Мобильный генератор отчетов для iOS (Бриф, Markdown, JSON, AirDrop)</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-4">4. Раздел 3. Работа группы устройств в локальной сети (LAN / Wi-Fi)</a>
+          <ul class="sub-toc">
+            <li><a href="#sec-4-1">3.1 Сценарий автономной полевой экспедиции без интернета</a></li>
+            <li><a href="#sec-4-2">3.2 Запуск полевого сервера руководителя</a></li>
+            <li><a href="#sec-4-3">3.3 Остановка полевого веб-сервера и освобождение порта</a></li>
+            <li><a href="#sec-4-4">3.4 Сбор и объединение калибровочных данных группы</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-5">5. Раздел 4. Полевой комплаенс и безопасность исследователя (КНР 2026)</a>
+          <ul class="sub-toc">
+            <li><a href="#sec-5-1">4.1 4 абсолютных запрета для исследователя</a></li>
+            <li><a href="#sec-5-2">4.2 4 шага полевого фильтра верификации Лю Лихуа — Даниловича</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-6">6. Раздел 5. Кросс-региональный компаратор: Дельта Янцзы vs GBA vs Пекин</a>
+          <ul class="sub-toc">
+            <li><a href="#sec-6-1">5.1 6-осевой векторный радар возможностей</a></li>
+            <li><a href="#sec-6-2">5.2 Алгоритмический советник «DeepTech Matcher»</a></li>
+            <li><a href="#sec-6-3">5.3 Инновационный Золотой треугольник КНР</a></li>
+            <li><a href="#sec-6-4">5.4 Регуляторные песочницы: Хэтао vs Линьган vs Чжунгуаньцунь</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-7">7. Раздел 6. Экспедиционный оффлайн-комплекс (Веха 5)</a>
+          <ul class="sub-toc">
+            <li><a href="#sec-7-1">6.1 Автономный Service Worker (PWA Shell)</a></li>
+            <li><a href="#sec-7-2">6.2 Бортовой журнал полевых наблюдений (Field Observation Logger)</a></li>
+            <li><a href="#sec-7-3">6.3 Интерактивный предрейсовый аудит комплаенса КНР</a></li>
+            <li><a href="#sec-7-4">6.4 Применение инкрементальных патчей через scripts/patch_matrix.py</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Section 1 -->
+    <section id="sec-1">
+      <h2>1. Введение и архитектурные принципы</h2>
+      <p>«Навигатор по инновационному Китаю» — аналитический инструмент для полевой технологической разведки глубоких технологий (Deep-Tech) в Шанхае и Дельте реки Янцзы. Он деконструирует государственно-рыночную модель Китая по монографии Лю Лихуа и Майка Даниловича (2026) <em>«The Transformation of China»</em>:</p>
+      <ul>
+        <li><strong>Шкала зрелости TRL 1–9:</strong> демаркация фундаментального фронтира (TRL 1–3), инженерии долины смерти (TRL 4–6) и индустриальной сборки MRL (TRL 7–9).</li>
+        <li><strong>Институциональная скорость (IDE Model):</strong> расчёт эффективной скорости инноваций <code>v_eff = (C × I × A) / (100 × D_counter)</code>, где <em>C</em> — сжатие регуляторики, <em>I</em> — вертикальная интеграция, <em>A</em> — государственное поглощение рисков, а <em>D_counter</em> — дисконт институционального сопротивления среды.</li>
+        <li><strong>4 скрытых контрфактора:</strong> ценовая инволюция (<em>Neijuan</em>), технологические уязвимости (<em>Chokepoints</em>), преждевременный директивный выбор стандарта (<em>Premature Lock-in</em>), академическое трение прав на РИД (<em>IP Frictions</em>).</li>
+        <li><strong>Контрольная группа Ханчжоу (Anti-IDE Benchmark):</strong> сопоставление шанхайского госсимбиоза с рыночным предпринимательским венчуром (DeepSeek, Unitree, Westlake University, BrainCo).</li>
+      </ul>
+      <div class="alert-box alert-info">
+        <h4>🛡️ Принцип Safe-by-Design Offline-First</h4>
+        <p>1. <strong>0 внешних зависимостей:</strong> никаких обращений к внешним CDN (unpkg, cdnjs, Google Fonts).<br>
+        2. <strong>0 сетевой телеметрии:</strong> отсутствие трекеров аналитики, маяков и передачи геопозиции.<br>
+        3. <strong>100% клиентские вычисления:</strong> база данных и математический движок работают полностью в браузере.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Desktop -->
+    <section id="sec-2">
+      <h2>2. Раздел 1. Использование на настольных компьютерах (Desktop)</h2>
+      <p>Настольная версия предназначена для аналитической подготовки к выездам, моделирования сценариев стресс-тестирования и глубокого синтеза полевых материалов на macOS, Windows и Linux.</p>
+
+      <h3 id="sec-2-1">1.1 Способы локального запуска</h3>
+      <h4>Способ А: Через встроенный веб-сервер Python (Рекомендуемый)</h4>
+      <pre><code>python3 -m http.server 8080 --directory frontend</code></pre>
+      <p>Затем откройте в браузере: <a href="index.html" style="color:#38bdf8;">http://localhost:8080/index.html</a></p>
+
+      <h4>Способ Б: Прямое открытие файлов без сервера</h4>
+      <p>Благодаря архитектуре Zero-External-Dependencies вы можете дважды кликнуть на файл <code>index.html</code> или открыть его через меню браузера <code>Файл -> Открыть файл...</code> (<code>file:///.../index.html</code>). Все скрипты, формулы и стили загружаются мгновенно.</p>
+
+      <h4>🛑 Остановка локального сервера:</h4>
+      <ul>
+        <li><strong>Штатная остановка:</strong> Перейдите в терминал сервера и нажмите <code>Ctrl + C</code>. Сервер завершит обработку запросов и закроет порт.</li>
+        <li><strong>Освобождение порта при случайном закрытии терминала:</strong>
+          <ul>
+            <li><em>macOS / Linux:</em> <code>lsof -ti:8080 | xargs kill -9</code></li>
+            <li><em>Windows:</em> <code>netstat -ano | findstr :8080</code>, затем <code>taskkill /F /PID &lt;PID&gt;</code></li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 id="sec-2-2">1.2 Полноэкранный 4-панельный дашборд</h3>
+      <div class="diagram-box">
++------------------------------------+------------------------------------+
+| ПАНЕЛЬ 4: ПЛАНШЕТ СТАЖЕРА          | ПАНЕЛЬ 3: КОМПАС IDE (C × I × A)   |
+| (Mission Card, вопросы, заметки)   | (Радар 2.0, ползунки, стресс-тесты)|
++------------------------------------+------------------------------------+
+| ПАНЕЛЬ 1: ПРОСТРАНСТВЕННЫЙ РАДАР   | ПАНЕЛЬ 2: ГРАФ ВЗАИМОСВЯЗЕЙ        |
+| (9 географических кластеров)       | (20 узлов онтологии, цепочки R&D)  |
++------------------------------------+------------------------------------+
+      </div>
+
+      <h3 id="sec-2-3">1.3 Интерактивное инновационное метро Шанхая (v3.0)</h3>
+      <p>В файле <code>shanghai_metro.html</code> представлена топология линий L2, L10, L11, L13, L16, L18 с тепловыми слоями TRL зрелости, перегрева Neijuan и двуязычными такси-карточками на путунхуа для водителей.</p>
+
+      <h3 id="sec-2-4">1.4 Аналитический движок IDE и радар 2.0</h3>
+      <p>Движок <code>ide_engine.js</code> позволяет запускать стресс-тесты в 1 клик:</p>
+      <ul>
+        <li>🏛️ <em>«Госчемпион (15-я пятилетка)»:</em> максимальная господдержка (C=9, I=9, A=10);</li>
+        <li>🚧 <em>«Санкционная блокада TRL 1–3»:</em> критическое обострение уязвимостей (Chokepoint=10);</li>
+        <li>📉 <em>«Обрыв субсидий (A-Shock)»:</em> сворачивание муниципальных дотаций (A=2, Neijuan=9);</li>
+        <li>⚡ <em>«Рыночный венчур (Ханчжоу)»:</em> частная автономия лабораторий (A=4, Lock-in=3, IP=2).</li>
+      </ul>
+    </section>
+
+    <!-- Section 3: Mobile -->
+    <section id="sec-3">
+      <h2>3. Раздел 2. Использование на мобильных устройствах (iOS / Android)</h2>
+      <p>Мобильный интерфейс специально спроектирован для работы «в поле»: в поездах метро, в такси, в лабораториях и на отраслевых выставках.</p>
+
+      <h3 id="sec-3-1">2.1 Запуск на iPhone / iPad и обход песочницы QuickLook</h3>
+      <div class="alert-box alert-warning">
+        <h4>⚠️ Особенность безопасности iOS:</h4>
+        <p>При открытии локального <code>.html</code> файла напрямую через приложение Apple «Файлы» или AirDrop операционная система iOS запускает его в легковесном просмотрщике <strong>QuickLook</strong>, в котором <strong>принудительно отключен JavaScript</strong>.<br><br>
+        <strong>Решение:</strong> Подключайтесь к полевому серверу руководителя по локальной Wi-Fi сети через Safari, либо используйте бесплатное приложение <em>Documents by Readdle</em>.</p>
+      </div>
+
+      <h3 id="sec-3-2">2.2 Установка в качестве PWA (Home Screen Web App)</h3>
+      <ol>
+        <li>Откройте <code>index.html</code> в браузере Safari на iPhone/iPad.</li>
+        <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх).</li>
+        <li>Выберите <strong>«На экран "Домой"» (Add to Home Screen)</strong>.</li>
+        <li>Приложение откроется в полноэкранном автономном режиме без рамок браузера.</li>
+      </ol>
+
+      <h3 id="sec-3-4">2.4 Мобильный генератор отчетов для iOS</h3>
+      <p>Нажмите кнопку <strong>«📲 Поделиться / Копия»</strong> в навигаторе для вызова мобильного генератора отчетов (Экранный бриф, Markdown KaTeX, JSON-патч) с отправкой через AirDrop или печатью в PDF.</p>
+    </section>
+
+    <!-- Section 4: LAN / Wi-Fi -->
+    <section id="sec-4">
+      <h2>4. Раздел 3. Работа группы устройств в локальной сети (LAN / Wi-Fi)</h2>
+      <p>Этот режим разработан для сценария полевой экспедиции, когда сотовая связь нестабильна или требуется строгая автономность от внешних сетей.</p>
+
+      <div class="diagram-box">
++-------------------------------------------------------------+
+|             НОУТБУК РУКОВОДИТЕЛЯ (Field Host)               |
+|            Комплект: dist/teamlead_lan_server_kit/          |
+|               Локальный IP: 192.168.1.105:8080              |
++-------------------------------------------------------------+
+                              ▲
+                              │ Wi-Fi роутер или Точка доступа
+        ┌─────────────────────┼─────────────────────┐
+        ▼                     ▼                     ▼
++---------------+     +---------------+     +---------------+
+|   iPhone 16   |     |    iPad Pro   |     |  Android Tab  |
+|   Стажер 1    |     |   Стажер 2    |     |   Стажер 3    |
++---------------+     +---------------+     +---------------+
+      </div>
+
+      <h3 id="sec-4-2">3.2 Запуск полевого сервера руководителя</h3>
+      <p>В комплекте руководителя группы <code>dist/teamlead_lan_server_kit/</code> запустите скрипт:</p>
+      <ul>
+        <li><strong>macOS / Linux:</strong> <code>./start_server.sh</code> или <code>python3 serve_teamlead.py</code></li>
+        <li><strong>Windows:</strong> дважды кликните <code>start_server.bat</code></li>
+      </ul>
+      <p>Сервер автоматически определит ваш Wi-Fi IP, выведет ссылку и сгенерирует терминальный QR-код для камеры смартфона.</p>
+
+      <h3 id="sec-4-3">3.3 Остановка полевого веб-сервера и освобождение порта</h3>
+      <p>По завершении полевой экспедиции или при смене локации сервер руководителя необходимо штатно остановить:</p>
+      <ul>
+        <li><strong>Штатная остановка:</strong> Переключитесь в окно терминала с сервером и нажмите <code>Ctrl + C</code>. Сервер выведет подтверждение: <code>🛑 Полевой сервер руководителя корректно остановлен</code>.</li>
+        <li><strong>Аварийная остановка (если окно терминала закрыто):</strong>
+          <ul>
+            <li><em>macOS / Linux:</em> <code>lsof -ti:8080 | xargs kill -9</code></li>
+            <li><em>Windows:</em> <code>netstat -ano | findstr :8080</code> и затем <code>taskkill /F /PID &lt;PID&gt;</code></li>
+          </ul>
+        </li>
+        <li><strong>Сохранность данных:</strong> Все отчеты стажеров в папке <code>incoming_logs/</code> и автономный кеш PWA на устройствах группы остаются неизменными.</li>
+      </ul>
+    </section>
+
+    <!-- Section 5: Compliance -->
+    <section id="sec-5">
+      <h2>5. Раздел 4. Полевой комплаенс и безопасность исследователя (КНР 2026)</h2>
+      <p>Работа в технологических кластерах Китая регулируется законодательством о национальной безопасности (Закон КНР о противодействии шпионажу и Закон о безопасности данных).</p>
+
+      <div class="alert-box alert-danger">
+        <h4>🚫 4 абсолютных запрета для исследователя:</h4>
+        <ol>
+          <li>🚫 <strong>Никаких фото заводских табличек (шильдиков):</strong> Категорически запрещено фотографировать таблички насосов, лазеров, спектрометров на фабах SMIC и в тоннелях SHINE.</li>
+          <li>🚫 <strong>Никаких закрытых промышленных метрик:</strong> Запрещено задавать вопросы о выходе годных чипов (yield rate) и каналах параллельного импорта.</li>
+          <li>🚫 <strong>Никаких скриптов-парсеров:</strong> Запрещен автоматизированный скрейпинг китайских баз данных (Qichacha, Tianyancha, гостендеры). Разрешен только ручной просмотр.</li>
+          <li>🚫 <strong>Никакой передачи сырых координат:</strong> Приложение работает полностью офлайн и не передает координаты во внешнюю сеть.</li>
+        </ol>
+      </div>
+
+      <h3 id="sec-5-2">4.2 4 шага полевого фильтра верификации</h3>
+      <ul>
+        <li><strong>Шаг 1. Фильтр витрины:</strong> Игнорируйте блестящий пластиковый корпус (TRL 8–9), ищите авторов алгоритма и сенсора (TRL 1–3).</li>
+        <li><strong>Шаг 2. Стресс-тест субсидий:</strong> Выживет ли проект, если субсидии сократятся на 50%?</li>
+        <li><strong>Шаг 3. Проверка на Neijuan:</strong> Сколько клонов стартапа существует в радиусе 100 км?</li>
+        <li><strong>Шаг 4. Бенчмарк Ханчжоу:</strong> Сравните госсимбиоз с рыночными лидерами (DeepSeek, Unitree).</li>
+      </ul>
+    </section>
+
+    <!-- Section 6: Macro regions -->
+    <section id="sec-6">
+      <h2>6. Раздел 5. Кросс-региональный компаратор: Дельта Янцзы vs GBA vs Пекин</h2>
+      <p>Модуль масштабирования сопоставляет три ключевых макрорегиона Китая:</p>
+      <ul>
+        <li><strong>Дельта Янцзы (Шанхай):</strong> серийное масштабирование, гигафабрики Линьгана, меганаучные установки CAS.</li>
+        <li><strong>Большой Залив (GBA / Шэньчжэнь):</strong> сверхбыстрое аппаратное прототипирование за 48 часов, трансграничная интеграция с Гонконгом.</li>
+        <li><strong>Пекин (Jing-Jin-Ji):</strong> фундаментальная математика, суперкомпьютеры суверенного ИИ, институты CAS.</li>
+      </ul>
+      <p>Включает алгоритмический советник <strong>«DeepTech Matcher»</strong> и модель <strong>Инновационного Золотого треугольника</strong> (Пекин ➔ Шэньчжэнь ➔ Шанхай, ускорение x1.42).</p>
+    </section>
+
+    <!-- Section 7: Field toolkit & PWA -->
+    <section id="sec-7">
+      <h2>7. Раздел 6. Экспедиционный оффлайн-комплекс (Веха 5)</h2>
+      <p>Обеспечивает 100% автономность на станциях шанхайского метрополитена и в чистых комнатах:</p>
+      <ul>
+        <li><strong>PWA Service Worker:</strong> полное кэширование App Shell через <code>sw.js</code>.</li>
+        <li><strong>Бортовой журнал заметок:</strong> сохранение полевых наблюдений в <code>localStorage</code> с привязкой к станциям метро.</li>
+        <li><strong>Интерактивный чеклист комплаенса КНР 2026:</strong> 4 запрета Шаг 0 и 4 проверки готовности.</li>
+        <li><strong>Инкрементальные патчи:</strong> экспорт в RFC 6902 JSON Patch для безопасного обновления матрицы.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <a href="#" class="back-to-top">↑ Наверх</a>
+
+</body>
+</html>

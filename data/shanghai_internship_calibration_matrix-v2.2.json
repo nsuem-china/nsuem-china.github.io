@@ -1,0 +1,865 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "matrix_metadata": {
+    "version": "v2.2.0-production-release",
+    "title": "Многомерная калибровочная матрица технологической разведки и стажировки: Шанхай и Дельта Янцзы (15-я пятилетка 2026–2030, горизонт 2045+)",
+    "release_notes": "Релиз v2.2 устраняет регрессию пост-кремниевых вычислений (восстановлен DOMAIN_06), выделяет полноценный домен синтетической биологии (DOMAIN_07), интегрирует Ханчжоу как рыночную контрольную группу (Anti-IDE Benchmark), нормализует граф с массивом graph_edges, типизирует пространственные узлы и вводит симметричные числовые score-векторы для автоматического BI-анализа.",
+    "target_audience": "Исследовательские группы, студенты профильных deep-tech стажировок, аналитики технологического суверенитета",
+    "epistemological_framework": "Деконструкция книги Лю Лихуа и Майка Даниловича (2026) 'The Transformation of China' через разделение TRL 1-4 (фундаментальный фронтир) и TRL 7-9 (MRL/индустриальная сборка), верификацию мультипликативной формулы IDE (C × I × A) и учет жестких контрфакторов (Neijuan, Lock-in, Chokepoints).",
+    "temporal_horizon": {
+      "current_five_year_plan": "15-й пятилетний план КНР (2026–2030)",
+      "foundation_period": "14-й пятилетний план (2021–2025) как институциональный базис",
+      "strategic_forecast_horizon": "2035–2055 (Новый технологический уклад)"
+    }
+  },
+  "analytical_framework": {
+    "dimensions": [
+      {
+        "id": "DIM_01_TRL_MATURITY",
+        "name": "Шкала зрелости (TRL vs MRL/IRL)",
+        "bands": {
+          "frontier_science": "TRL 1–3 (Новые физические принципы, атомарное разрешение, фундаментальные открытия)",
+          "death_valley_engineering": "TRL 4–6 (Инженерные испытания, полупромышленные прототипы, валидация гипотез)",
+          "industrial_routine": "TRL 7–9 (MRL: заводская оптимизация, гигафабрики, серийная сборка)"
+        }
+      },
+      {
+        "id": "DIM_02_IDE_MULTIPLIER",
+        "name": "Мультипликативная модель государственной экосистемы (IDE = C × I × A)",
+        "formula": "Velocity = C × I × A (Лю Лихуа & Майк Данилович, 2026)",
+        "components": {
+          "C_compression": "Институциональное сжатие (сокращение сроков сертификации и регуляторных процедур с лет до месяцев через совместное размещение)",
+          "I_integration": "Вертикальная интеграция технологического стека (принудительная совместимость шести слоев от чипов и энергии до софта и регуляторики)",
+          "A_absorption": "Поглощение рисков государством (муниципальный заказ, субсидирование пилотов первого применения, институты терпеливого капитала)"
+        }
+      },
+      {
+        "id": "DIM_03_COUNTER_FACTORS",
+        "name": "Институциональные контрфакторы и скрытые издержки среды",
+        "factors": {
+          "neijuan": "Инволюция / 内卷 (Ожесточенные ценовые войны, дефляционный демпинг и дублирование мощностей при субсидируемом перепроизводстве)",
+          "premature_lockin": "Преждевременная фиксация ложного стандарта (директивный выбор государством неоптимального физического принципа на ранних стадиях TRL 1-3)",
+          "chokepoints": "Санкционные горлышки (зависимость от импортного прецизионного научного оборудования, САПР/EDA, криогеники и компонентов)",
+          "ip_frictions": "Барьеры передачи РИД (страх академиков перед обвинениями в 'утрате госимущества' при передаче прав частным спин-оффам)"
+        }
+      },
+      {
+        "id": "DIM_04_BENCHMARK_DICHOTOMY",
+        "name": "Дихотомия моделей развития (Шанхайский госсимбиоз vs Ханчжоуский рыночный драйв)",
+        "description": "Сравнение централизованной координации IDE (Шанхай: CAS, мегаустановки, институты MOST) с децентрализованной предпринимательской контрольной группой (Ханчжоу: DeepSeek, Westlake University, Unitree, BrainCo)."
+      }
+    ]
+  },
+  "spatial_architecture_yangtze_delta": {
+    "model": "Трехуровневая радиальная пространственная модель",
+    "nodes": [
+      {
+        "node_id": "GEO_TIER1_XUHUI",
+        "tier": "Tier 1: Генераторы физики и алгоритмического фронтира (TRL 1–3)",
+        "district": "Xuhui (Сюйхуэй, West Bund & ул. Юэян)",
+        "city": "Shanghai",
+        "functional_role": "Столица суверенного ИИ, фундаментальной нейробиологии клетки и кортикальных нейроинтерфейсов",
+        "anchor_institutions": [
+          "Shanghai AI Laboratory (West Bund)",
+          "Shanghai Qizhi Institute (Яо Цичжи)",
+          "CAS Center for Excellence in Brain Science and Intelligence Technology (CEBSIT / ул. Юэян 320)",
+          "CAS Center for Excellence in Molecular Cell Science (CEMCS / ул. Юэян 320)",
+          "Huashan Hospital Neurosurgery Clinical Center",
+          "Fudan University (Кампус Ханьдань / Квантовые материалы & ИИ) (Линия 18: Fudan Univ)",
+          "Shanghai Jiao Tong University (SJTU Xuhui Campus) & Medical Robotics (Линия 10, 11: Jiaotong Univ)",
+          "Tongji University (School of Design and Innovation & Автономный транспорт) (Линия 10: Tongji Univ)"
+        ],
+        "metro_anchors": [
+          { "station_id": "ST_YUNJIN", "name": "Yunjin Rd (Линия 11)", "facility": "Shanghai AI Lab" },
+          { "station_id": "ST_ZHAOJIABANG", "name": "Zhaojiabang Rd (Линия 7, 9)", "facility": "CAS Yueyang 320" },
+          { "station_id": "ST_CHANGSHU", "name": "Changshu Rd (Линия 7)", "facility": "Huashan Hospital" },
+          { "station_id": "ST_JIAODA", "name": "Jiaotong Univ (Линия 10, 11)", "facility": "SJTU Xuhui Campus" },
+          { "station_id": "ST_TONGJI", "name": "Tongji Univ (Линия 10)", "facility": "Tongji University" },
+          { "station_id": "ST_FUDAN", "name": "Fudan Univ (Линия 18)", "facility": "Fudan University" }
+        ],
+        "score_profile": {
+          "trl_focus": [
+            1,
+            3
+          ],
+          "density_frontier": 10,
+          "death_valley_conversion": 7,
+          "showroom_noise": 2,
+          "ide_strength": 8,
+          "risk_neijuan": 4,
+          "risk_chokepoints": 8,
+          "visit_priority": 10
+        }
+      },
+      {
+        "node_id": "GEO_TIER1_ZHANGJIANG",
+        "tier": "Tier 1: Генераторы физики и алгоритмического фронтира (TRL 1–3)",
+        "district": "Pudong / Zhangjiang Science City (Чжанцзян)",
+        "city": "Shanghai",
+        "functional_role": "Фотонный комплекс Mega-Science, кремниевая фотоника, пилотные полупроводниковые линии и ИИ-фармакология",
+        "anchor_institutions": [
+          "Shanghai Synchrotron Radiation Facility (SSRF Phase II)",
+          "SHINE (3.1-km Hard X-ray FEL Linac Tunnel) & Station of Extreme Light (SEL 100PW)",
+          "Shanghai Advanced Research Institute (SARI CAS)",
+          "ShanghaiTech University Campus",
+          "Zhangjiang 895 Silicon Photonics Incubator",
+          "Zhangjiang Gene Island (Synthetic Biology Innovation Center)",
+          "Zhangjiang AI Island",
+          "SMIC Semiconductor Headquarters & 12-inch Advanced Fab Base (Линия 2: Zhangjiang Hi-Tech)",
+          "Unisoc & OmniVision Fabless Semiconductor Cluster (Линия 2: Jinke Road)"
+        ],
+        "metro_anchors": [
+          { "station_id": "ST_ZHANGJIANG_HT", "name": "Zhangjiang Hi-Tech (Линия 2)", "facility": "SMIC HQ / ICRD" },
+          { "station_id": "ST_JINKE", "name": "Jinke Rd (Линия 2)", "facility": "Unisoc / OmniVision" },
+          { "station_id": "ST_GUANGLAN", "name": "Guanglan Rd (Линия 2)", "facility": "Zhangjiang 895 Photonics" },
+          { "station_id": "ST_ZHONGKE", "name": "Zhongke Rd (Линия 13)", "facility": "SHINE / SSRF / ShanghaiTech" },
+          { "station_id": "ST_KANGXIN", "name": "Kangxin Hwy (Линия 11)", "facility": "Zhangjiang Gene Island" }
+        ],
+        "score_profile": {
+          "trl_focus": [
+            1,
+            4
+          ],
+          "density_frontier": 10,
+          "death_valley_conversion": 9,
+          "showroom_noise": 5,
+          "ide_strength": 10,
+          "risk_neijuan": 5,
+          "risk_chokepoints": 10,
+          "visit_priority": 10
+        }
+      },
+      {
+        "node_id": "GEO_TIER1_JIADING",
+        "tier": "Tier 1: Генераторы физики и алгоритмического фронтира (TRL 1–3)",
+        "district": "Jiading (Цзядин)",
+        "city": "Shanghai",
+        "functional_role": "Тяжелая прецизионная оптика, мощные лазеры и ядерная энергетика IV поколения",
+        "anchor_institutions": [
+          "Shanghai Institute of Optics and Fine Mechanics (SIOM CAS)",
+          "Shanghai Institute of Applied Physics (SINAP CAS - Ториевые реакторы TMSR)",
+          "Shanghai Institute of Ceramics (SICCAS CAS - функциональные кристаллы и керамика)"
+        ],
+        "score_profile": {
+          "trl_focus": [
+            1,
+            4
+          ],
+          "density_frontier": 10,
+          "death_valley_conversion": 6,
+          "showroom_noise": 4,
+          "ide_strength": 9,
+          "risk_neijuan": 2,
+          "risk_chokepoints": 9,
+          "visit_priority": 9
+        }
+      },
+      {
+        "node_id": "GEO_TIER2_MINHANG",
+        "tier": "Tier 2: Инженерия долины смерти и университетский трансфер (TRL 4–6)",
+        "district": "Minhang (Миньхан / Grand NeoBay 大零号湾)",
+        "city": "Shanghai",
+        "functional_role": "Сквозной академический трансфер, университетские deep-tech спин-оффы, коммерческий HTS-термояд и робототехника",
+        "anchor_institutions": [
+          "Grand NeoBay Global Sci-Tech Innovation Center",
+          "Shanghai Jiao Tong University (SJTU Main Campus)",
+          "East China Normal University (ECNU Science Park)",
+          "Energy Singularity HQ & HH70 Tokamak Testbed",
+          "SJTU Robotics & Smart Manufacturing Institute"
+        ],
+        "score_profile": {
+          "trl_focus": [
+            3,
+            6
+          ],
+          "density_frontier": 8,
+          "death_valley_conversion": 9,
+          "showroom_noise": 4,
+          "ide_strength": 8,
+          "risk_neijuan": 5,
+          "risk_chokepoints": 7,
+          "visit_priority": 9
+        }
+      },
+      {
+        "node_id": "GEO_TIER2_KANGQIAO",
+        "tier": "Tier 2: Инженерия долины смерти и университетский трансфер (TRL 4–6)",
+        "district": "Pudong / Kangqiao & Jinqiao (Канцяо - Долина роботов)",
+        "city": "Shanghai",
+        "functional_role": "Полигон воплощенного интеллекта, симуляции Sim2Real, сертификация и серийное прототипирование антропоморфных систем",
+        "anchor_institutions": [
+          "National Humanoid Robotics Innovation Center",
+          "Fourier Intelligence Global HQ",
+          "AgiBot R&D Base",
+          "SafeVerse Simulation Ground"
+        ],
+        "score_profile": {
+          "trl_focus": [
+            4,
+            6
+          ],
+          "density_frontier": 4,
+          "death_valley_conversion": 9,
+          "showroom_noise": 8,
+          "ide_strength": 9,
+          "risk_neijuan": 10,
+          "risk_chokepoints": 7,
+          "visit_priority": 7
+        }
+      },
+      {
+        "node_id": "GEO_TIER3_LINGANG",
+        "tier": "Tier 3: Производственная макромашина MRL (TRL 7–9)",
+        "district": "Lingang Special Area (Линьган)",
+        "city": "Shanghai",
+        "functional_role": "Индустриальная витрина масштабирования: крупносерийные фабы, авиастроение, тяжелое энергомашиностроение",
+        "anchor_institutions": [
+          "SMIC 12-inch Advanced Fab Base",
+          "COMAC C919 Final Assembly Base",
+          "Tesla Gigafactory 3",
+          "Commercial Fusion Engineering Base"
+        ],
+        "score_profile": {
+          "trl_focus": [
+            7,
+            9
+          ],
+          "density_frontier": 2,
+          "death_valley_conversion": 5,
+          "showroom_noise": 10,
+          "ide_strength": 10,
+          "risk_neijuan": 8,
+          "risk_chokepoints": 8,
+          "visit_priority": 3
+        }
+      },
+      {
+        "node_id": "GEO_EXTERNAL_HANGZHOU",
+        "tier": "External Delta Ring: Рыночная контрольная группа (Anti-IDE Benchmark)",
+        "district": "Hangzhou (Ханчжоу / Dream Town & Westlake District)",
+        "city": "Hangzhou",
+        "functional_role": "Контрольная группа против госкапитализма Шанхая: частные прорывы AGI, независимая робототехника и частные институты",
+        "anchor_institutions": [
+          "Westlake University (Частный исследовательский университет, президент Ши Игун)",
+          "DeepSeek / High-Flyer AI Headquarters (Лян Вэньфэн)",
+          "Alibaba DAMO Academy & Qwen Lab",
+          "Unitree Robotics HQ (Шагающие роботы)",
+          "BrainCo (Неинвазивные BCI-протезы)",
+          "Zhejiang University Innovation Park"
+        ],
+        "score_profile": {
+          "trl_focus": [
+            1,
+            6
+          ],
+          "density_frontier": 8,
+          "death_valley_conversion": 9,
+          "showroom_noise": 7,
+          "ide_strength": 5,
+          "risk_neijuan": 7,
+          "risk_chokepoints": 7,
+          "visit_priority": 9
+        }
+      },
+      {
+        "node_id": "GEO_EXTERNAL_HEFEI",
+        "tier": "External Delta Ring: Удаленный научный хайленд",
+        "district": "Hefei (Хэфэй)",
+        "city": "Hefei",
+        "functional_role": "Национальный центр квантовой физики и фундаментального государственного термояда",
+        "anchor_institutions": [
+          "University of Science and Technology of China (USTC - Квантовый центр Пань Цзяньвэя)",
+          "Institute of Plasma Physics CAS (EAST & BEST Tokamaks)",
+          "Origin Quantum",
+          "iFlytek AI Base"
+        ],
+        "score_profile": {
+          "trl_focus": [
+            1,
+            4
+          ],
+          "density_frontier": 9,
+          "death_valley_conversion": 7,
+          "showroom_noise": 5,
+          "ide_strength": 9,
+          "risk_neijuan": 4,
+          "risk_chokepoints": 9,
+          "visit_priority": 8
+        }
+      },
+      {
+        "node_id": "GEO_EXTERNAL_SUZHOU",
+        "tier": "External Delta Ring: Компонентная и биофармацевтическая фабрика",
+        "district": "Suzhou Industrial Park (Сучжоу SIP / BioBAY)",
+        "city": "Suzhou",
+        "functional_role": "Контрактное высокоточное приборостроение, наноматериалы и биотехнологическое производство для Шанхая",
+        "anchor_institutions": [
+          "BioBAY Innovation Park",
+          "Suzhou Institute of Nano-Tech and Nano-Bionics (SINANO CAS)",
+          "CAS Shanghai Institute of Materia Medica Suzhou Industrialization Base"
+        ],
+        "score_profile": {
+          "trl_focus": [
+            4,
+            8
+          ],
+          "density_frontier": 5,
+          "death_valley_conversion": 9,
+          "showroom_noise": 9,
+          "ide_strength": 8,
+          "risk_neijuan": 8,
+          "risk_chokepoints": 5,
+          "visit_priority": 6
+        }
+      }
+    ]
+  },
+  "institutional_transfer_layer": {
+    "description": "Сквозной мета-слой преодоления долины смерти (TRL 3 -> TRL 6), связывающий фундаментальные лаборатории с индустрией",
+    "mechanisms": [
+      {
+        "mech_id": "MECH_IP_OWNERSHIP_REFORM",
+        "name": "Шанхайская реформа 100% прав на РИД ученым",
+        "description": "Передача 100% имущественных прав на изобретения ученым-изобретателям до коммерциализации. Университет получает отложенную долю роялти (до 30%) только после реальных рыночных продаж, исключая обвинения исследователей в 'утрате госимущества' при привлечении венчурных инвестиций.",
+        "lead_exemplar": "East China Normal University (ECNU) Pilot & Shanghai Municipal Science and Technology Commission Directive"
+      },
+      {
+        "mech_id": "MECH_PATIENT_CAPITAL",
+        "name": "Институты терпеливого капитала (Patient Capital) 15-й пятилетки",
+        "description": "Государственные и муниципальные фонды развития с удлиненным инвестиционным горизонтом (10–15 лет) без требования немедленной дивидендной доходности, поглощающие риски фундаментального R&D.",
+        "lead_exemplar": "Pudong Sci-Tech Innovation Guide Fund & Shanghai State-owned Capital Investment Fund"
+      },
+      {
+        "mech_id": "MECH_FIRST_SET_EQUIPMENT",
+        "name": "Политика первого образца (First-Set / First-Piece Policy)",
+        "description": "Субсидирование 80-100% страховых и эксплуатационных премий для промышленных заказчиков, внедряющих первое отечественное оборудование, ликвидирующее зависимость от chokepoints.",
+        "lead_exemplar": "Shanghai Economic and Information Technology Commission Policy Framework"
+      },
+      {
+        "mech_id": "MECH_ACADEMIC_ACCELERATOR",
+        "name": "Университетский акселератор полного цикла Grand NeoBay",
+        "description": "Территориальная непрерывная цепочка 'Лаборатория SJTU/ECNU -> Инкубатор студенческого предпринимательства -> Инженерный центр прототипирования -> Завод в зоне Мацяо'.",
+        "lead_exemplar": "SJTU Science Park Management Group"
+      }
+    ]
+  },
+  "deeptech_thematic_domains": [
+    {
+      "domain_id": "DOMAIN_01_PHOTONICS_MEGASCIENCE",
+      "name": "Тяжелая фотонная инфраструктура и физика экстремального света (TRL 1–3)",
+      "strategic_importance": "Создание уникальной исследовательской платформы атомарного разрешения для материаловедения, микроэлектроники и структурной биологии",
+      "geographic_anchors": [
+        "GEO_TIER1_ZHANGJIANG",
+        "GEO_TIER1_JIADING"
+      ],
+      "key_facilities_and_actors": [
+        "SHINE (Shanghai HIgh repetitioN rate XFEL) - 3.1 км подземный сверхпроводящий рентгеновский лазер на 8 ГэВ (SARI CAS / ShanghaiTech)",
+        "SEL (Station of Extreme Light) - 100-петаваттная лазерная станция ультравысоких полей (SIOM CAS)",
+        "SSRF (Shanghai Synchrotron Radiation Facility) Phase II - 34 специализированные пользовательские линии",
+        "ShanghaiTech University School of Physical Science and Technology"
+      ],
+      "scores": {
+        "trl_range": [
+          1,
+          3
+        ],
+        "ide_scores": {
+          "compression": 7,
+          "integration": 9,
+          "absorption": 10,
+          "composite_ide": 6.3
+        },
+        "risk_scores": {
+          "neijuan": 1,
+          "chokepoint": 10,
+          "lock_in": 5
+        }
+      },
+      "ide_driver_manifestation": {
+        "compression": "Прямое подчинение управляющего комитета SHINE объединенному штабу Госсовета КНР и Мэрии Шанхая, параллельное возведение подземных тоннелей и криогенных комплексов.",
+        "integration": "Физическое объединение пучков SSRF, рентгеновского лазера SHINE и чистых комнат кампуса ShanghaiTech в единый замкнутый научно-инженерный полигон.",
+        "absorption": "Полное государственное покрытие капитальных затрат мегапроекта (свыше 10 млрд юаней) без коммерческих требований по самоокупаемости."
+      },
+      "hidden_counter_factors": {
+        "chokepoints": "Критическая зависимость от поставок сверхчистого ниобия для радиочастотных резонаторов, гелиевых криостатов сверхнизких температур (2K) и прецизионных оптических дифракционных решеток.",
+        "lock_in": "Риск зацикливания на рентгеновской лазерной спектроскопии при возникновении альтернативных квантовых методов зондирования материи."
+      },
+      "open_proxy_metrics": [
+        "Публикации авторских коллективов в Nature Photonics, Physical Review Letters, Nuclear Instruments and Methods.",
+        "Доля международного научного консорциума и внешних рецензентов в принятых beamtime-заявках SSRF/SHINE.",
+        "Публичные тендеры SARI CAS на криогенные модули и детекторы пучка (без автоматического скрейпинга)."
+      ],
+      "field_interview_questions": [
+        "В опубликованных материалах по SHINE упоминаются испытания 1.3 ГГц криомодулей: какова стабильность добротности резонаторов Q0 при длительной эксплуатации на частоте 1 МГц?",
+        "Как в открытом расписании пользовательских экспериментов распределяются квоты между академическими институтами и промышленными разработчиками интегральных схем?"
+      ]
+    },
+    {
+      "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+      "name": "Суверенный ИИ и искусственный интеллект для науки (AI for Science) (TRL 2–4)",
+      "strategic_importance": "Переход от вспомогательных вычислений к автономным роботизированным лабораториям открытий в биологии и физике",
+      "geographic_anchors": [
+        "GEO_TIER1_XUHUI",
+        "GEO_TIER1_ZHANGJIANG",
+        "GEO_EXTERNAL_HANGZHOU"
+      ],
+      "key_facilities_and_actors": [
+        "Shanghai AI Laboratory (West Bund) - Мультимодальные модели InternLM/InternVL, открытые стеки OpenMMLab",
+        "Платформа InternScience - замкнутые циклы генерации научных гипотез",
+        "Shanghai Qizhi Institute (Институт Тьюринговского лауреата Яо Цичжи)",
+        "Консорциум SJTU (AI Institute) + Fudan University",
+        "Hangzhou Anti-IDE Benchmark: DeepSeek / High-Flyer (Лян Вэньфэн) & Alibaba Qwen"
+      ],
+      "scores": {
+        "trl_range": [
+          2,
+          4
+        ],
+        "ide_scores": {
+          "compression": 9,
+          "integration": 8,
+          "absorption": 8,
+          "composite_ide": 5.76
+        },
+        "risk_scores": {
+          "neijuan": 6,
+          "chokepoint": 9,
+          "lock_in": 7
+        }
+      },
+      "ide_driver_manifestation": {
+        "compression": "Формирование межведомственной лаборатории Shanghai AI Lab минуя многолетние согласования РАН-типа через прямое соучредительство MOST и города.",
+        "integration": "Сквозное сопряжение алгоритмических библиотек OpenDataLab с суперкомпьютерными центрами Шанхая и мокрыми лабораториями химического синтеза.",
+        "absorption": "Городской грантовый фонд вычислительных мощностей ('Compute Vouchers') для научных лабораторий и стартапов."
+      },
+      "hidden_counter_factors": {
+        "chokepoints": "Вычислительный барьер передовых GPU-кластеров при экспортных ограничениях США; сложность полной адаптации софта на отечественный стек Ascend CANN.",
+        "lock_in": "Риск фиксации на масштабировании плотных трансформеров вместо перехода к энергоэффективным архитектурам типа Sparse MoE или нейроморфным вычислениям."
+      },
+      "open_proxy_metrics": [
+        "Открытые коммиты и цитирования моделей семейств InternLM и Qwen на HuggingFace и GitHub.",
+        "Результаты независимого тестирования моделей на открытой платформе OpenCompass.",
+        "Число валидированных молекул и материалов, синтезированных по прогнозам InternScience и опубликованных в реферируемых журналах."
+      ],
+      "field_interview_questions": [
+        "Насколько алгоритмы платформы InternScience способны работать в замкнутом цикле 'dry-wet loop' без ручной калибровки химиками-синтетиками?",
+        "В чем состоит различие в архитектурной философии оптимизации вычислений между шанхайской школой InternLM и ханчжоуской DeepSeek MoE?"
+      ]
+    },
+    {
+      "domain_id": "DOMAIN_03_EMBODIED_AI_ROBOTICS",
+      "name": "Воплощенный интеллект и антропоморфная робототехника (TRL 4–6)",
+      "strategic_importance": "Материализация ИИ в физических манипуляторах и гуманоидных платформах для трансформации промышленного труда",
+      "geographic_anchors": [
+        "GEO_TIER2_KANGQIAO",
+        "GEO_TIER2_MINHANG",
+        "GEO_EXTERNAL_HANGZHOU"
+      ],
+      "key_facilities_and_actors": [
+        "National Humanoid Robotics Innovation Center (Канцяо)",
+        "SafeVerse (Шанхайская лаборатория ИИ) - фотореалистичный полигон стресс-тестирования физических агентов",
+        "Fourier Intelligence (GR-1/GR-2 Humanoid Agents)",
+        "AgiBot (Чжихуэй Цзюнь / серия Yuanzheng)",
+        "Hangzhou Anti-IDE Benchmark: Unitree Robotics (H1/G1) & DeepRobotics"
+      ],
+      "scores": {
+        "trl_range": [
+          4,
+          6
+        ],
+        "ide_scores": {
+          "compression": 8,
+          "integration": 9,
+          "absorption": 8,
+          "composite_ide": 5.76
+        },
+        "risk_scores": {
+          "neijuan": 10,
+          "chokepoint": 6,
+          "lock_in": 7
+        }
+      },
+      "ide_driver_manifestation": {
+        "compression": "Быстрое развертывание полигонов сертификации в Пудуне с допуском прототипов к испытаниям в муниципальных клиниках и цехах.",
+        "integration": "Связка разработчиков 'мозга' (VLA-моделей Shanghai AI Lab) с производителями специализированных волновых редукторов, датчиков крутящего момента и сервоприводов.",
+        "absorption": "Субсидирование до 50% стоимости пилотных закупок антропоморфных роботов промышленными предприятиями Шанхая."
+      },
+      "hidden_counter_factors": {
+        "neijuan": "Критический перегрев рынка: появление свыше 50 однотипных стартапов с одинаковыми покупными шасси, ценовой демпинг при слабом интеллекте взаимодействия.",
+        "chokepoints": "Дефицит высокоточных датчиков осязания (тактильных матриц) и долговечных компактных гармонических приводов."
+      },
+      "open_proxy_metrics": [
+        "Технические видеозаписи непрерывных тестов автономного выполнения манипуляций без монтажных склеек (long-horizon manipulation).",
+        "Открытые наборы данных симуляции SafeVerse и количество независимых команд, загрузивших бенчмарк.",
+        "Патентные портфели в CNIPA по сервоприводам и алгоритмам равновесия с нулевой внешней помощью."
+      ],
+      "field_interview_questions": [
+        "Как платформа SafeVerse решает проблему 'Sim2Real gap' при переносе обученных в цифре политик движения манипуляторов в неструктурированную реальную среду?",
+        "Какая доля движений гуманоидных платформ в демонстрациях является автономным выводом нейросети (End-to-End VLA), а какая — жестко запрограммированной кинематической траекторией?"
+      ]
+    },
+    {
+      "domain_id": "DOMAIN_04_NEXTGEN_DEEP_ENERGY",
+      "name": "Энергетика глубокого принципа: HTS-термояд и ториевые реакторы (TRL 2–5)",
+      "strategic_importance": "Формирование безуглеродной энергетической базы цивилизационного масштаба на пост-ископаемых физических принципах",
+      "geographic_anchors": [
+        "GEO_TIER1_JIADING",
+        "GEO_TIER2_MINHANG",
+        "GEO_TIER3_LINGANG",
+        "GEO_EXTERNAL_HEFEI"
+      ],
+      "key_facilities_and_actors": [
+        "Energy Singularity (Миньхан / Линьган) - Первый в мире высокотемпературный сверхпроводящий токамак Honghuang-70 (HH70)",
+        "SINAP CAS (Цзядин) - Программа жидкосолевых ториевых реакторов (TMSR-LF1)",
+        "Институт физики плазмы CAS в Хэфэе (EAST / BEST Tokamaks)",
+        "Shanghai Electric Nuclear Power Group (Линьган)"
+      ],
+      "scores": {
+        "trl_range": [
+          2,
+          5
+        ],
+        "ide_scores": {
+          "compression": 7,
+          "integration": 8,
+          "absorption": 9,
+          "composite_ide": 5.04
+        },
+        "risk_scores": {
+          "neijuan": 2,
+          "chokepoint": 8,
+          "lock_in": 6
+        }
+      },
+      "ide_driver_manifestation": {
+        "compression": "Ускоренное выделение испытательных зон и энергомощностей в Линьгане для сборки и вакуумных тестов коммерческого токамака.",
+        "integration": "Сотрудничество частного стартапа Energy Singularity с институтами CAS по сверхпроводимости и производителями HTS-лент ReBCO.",
+        "absorption": "Государственная поддержка фундаментальных стендов в Цзядине и полигона в Увэе для отработки ториевого топливного цикла."
+      },
+      "hidden_counter_factors": {
+        "chokepoints": "Производственные объемы высокотемпературных сверхпроводящих лент второго поколения (2G HTS), коррозионная стойкость никель-молибденовых сплавов в среде фторидных солей тория.",
+        "lock_in": "Риск долгосрочной задержки коммерциализации из-за сложности создания материалов первой стенки, выдерживающих потоки нейтронов 14 МэВ."
+      },
+      "open_proxy_metrics": [
+        "Публикации в Nuclear Fusion и Journal of Nuclear Materials по времени удержания плазмы и деградации магнитов.",
+        "Официально зарегистрированные параметры импульсов токамака HH70 (длительность импульса, ток плазмы, тороидальное поле).",
+        "Отчеты МАГАТЭ и открытые нормативные документы NNSA КНР по лицензированию ториевого реактора TMSR-LF1."
+      ],
+      "field_interview_questions": [
+        "В научных отчетах по HH70 заявлено достижение импульса свыше 1300 секунд: какие механизмы охлаждения высокотемпературных сверхпроводящих магнитов показали наименьшую деградацию?",
+        "Как в открытых материалах SINAP оценивается коэффициент воспроизводства делящегося урана-233 из тория-232 при непрерывной переработке солевого расплава?"
+      ]
+    },
+    {
+      "domain_id": "DOMAIN_05_NEUROTECH_INVASIVE_BCI",
+      "name": "Нейроинженерия и инвазивные интерфейсы мозг-компьютер (BCI) (TRL 2–4)",
+      "strategic_importance": "Прямое соединение кортикальных структур мозга с цифровыми системами для медицинской нейрореабилитации и аугментации",
+      "geographic_anchors": [
+        "GEO_TIER1_XUHUI",
+        "GEO_TIER1_ZHANGJIANG",
+        "GEO_EXTERNAL_HANGZHOU"
+      ],
+      "key_facilities_and_actors": [
+        "NeuroXess (脑虎科技) - Разработчик гибких имплантируемых кортикальных матриц высокой плотности",
+        "CEBSIT / Институт нейронаук CAS (ул. Юэян 320, Сюйхуэй)",
+        "Госпиталь Хуашань при университете Фудань (Национальный медицинский центр неврологии)",
+        "SIMIT CAS (Шанхайский институт микросистем и информтехнологий) - микроэлектродные технологии",
+        "Hangzhou Anti-IDE Benchmark: BrainCo (Ханьбинь Кэцзи - неинвазивные BCI-системы)"
+      ],
+      "scores": {
+        "trl_range": [
+          2,
+          4
+        ],
+        "ide_scores": {
+          "compression": 9,
+          "integration": 9,
+          "absorption": 8,
+          "composite_ide": 6.48
+        },
+        "risk_scores": {
+          "neijuan": 3,
+          "chokepoint": 7,
+          "lock_in": 5
+        }
+      },
+      "ide_driver_manifestation": {
+        "compression": "Сверхбыстрое прохождение этических комитетов и получение разрешений на клинические испытания для исследовательских имплантов в госпитале Хуашань.",
+        "integration": "Смычка материаловедов микроэлектроники (SIMIT), нейробиологов (CEBSIT) и нейрохирургов (Хуашань) в радиусе 3 км в Сюйхуэе.",
+        "absorption": "Муниципальное финансирование предклинических испытаний на приматах на базе специализированных питомников CAS."
+      },
+      "hidden_counter_factors": {
+        "chokepoints": "Долгосрочная биосовместимость сверхтонких электродов (глиоз и отторжение тканей через 12+ месяцев), сверхминиатюрные беспроводные приемопередатчики с низким энергопотреблением.",
+        "lock_in": "Конфликт между полуинвазивными эндоваскулярными доступами (через сосуды) и прямой трепанационной имплантацией матриц."
+      },
+      "open_proxy_metrics": [
+        "Записи в Китайском реестре клинических испытаний (ChiCTR) по протоколам BCI.",
+        "Публикации клинических результатов декодирования речи в IEEE Transactions on Biomedical Engineering, Nature Biomedical Engineering.",
+        "Патентные свидетельства CNIPA на микроэлектродные структуры из шелкового фиброина и проводящих полимеров."
+      ],
+      "field_interview_questions": [
+        "В публикациях госпиталя Хуашань по декодированию тональной речи путунхуа: какова точность распознавания тонов в реальном времени при долговременной фиксации 256-канального чипа?",
+        "Какая стратегия используется для предотвращения образования глиального рубца вокруг гибких электродов при горизонтах имплантации более одного года?"
+      ]
+    },
+    {
+      "domain_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+      "name": "Пост-кремниевые вычисления, кремниевая фотоника и квантовые микросистемы (TRL 2–5)",
+      "strategic_importance": "Преодоление предела Мура и энергокризиса ИИ через замену электронов фотонами в интерконнектах и процессорах",
+      "geographic_anchors": [
+        "GEO_TIER1_ZHANGJIANG",
+        "GEO_TIER2_MINHANG",
+        "GEO_EXTERNAL_HEFEI",
+        "GEO_EXTERNAL_SUZHOU"
+      ],
+      "key_facilities_and_actors": [
+        "SIMIT CAS (Шанхайский институт микросистем и информационных технологий)",
+        "Zhangjiang 895 Silicon Photonics Incubator ($7.7B инвестиционный пул)",
+        "SJTU Wuxi Photonic Chip Research Institute (Первая пилотная линия фотонных чипов 17,000 кв. м)",
+        "Lightelligence Global R&D Center (Оптические процессоры и интерконнекты Photonic OOC)",
+        "USTC Quantum Hub (Хэфэй - квантовые процессоры Zuchongzhi и однофотонные детекторы SNSPD SIMIT)"
+      ],
+      "scores": {
+        "trl_range": [
+          2,
+          5
+        ],
+        "ide_scores": {
+          "compression": 8,
+          "integration": 9,
+          "absorption": 9,
+          "composite_ide": 6.48
+        },
+        "risk_scores": {
+          "neijuan": 4,
+          "chokepoint": 8,
+          "lock_in": 6
+        }
+      },
+      "ide_driver_manifestation": {
+        "compression": "Ускоренное открытие пилотных фаундри-сервисов (PDK и MPW) для стартапов фотонных чипов в Дельте Янцзы.",
+        "integration": "Стыковка шанхайских центров проектирования с производственными линиями в Уси и квантовыми лабораториями в Хэфэе.",
+        "absorption": "Государственные субсидии на дорогостоящие многопроектные запуски пластин (Multi-Project Wafer - MPW) для университетских групп."
+      },
+      "hidden_counter_factors": {
+        "chokepoints": "Зависимость от оптического САПР (экосистемы Lumerical/Ansys), прецизионная лазерная гибридная интеграция InP/GaAs лазеров на кремниевые пластины.",
+        "lock_in": "Риск конкуренции стандартов: тонкопленочный ниобат лития (TFLN) против классического кремния с диоксидом (SiPh SOI)."
+      },
+      "open_proxy_metrics": [
+        "Публикации в IEEE Journal of Selected Topics in Quantum Electronics, Optics Express, Nature Photonics.",
+        "Доступность открытых библиотек технологических процессов (PDK) для сервисов MPW фотонных фабов.",
+        "Патентный ландшафт CNIPA по чиплетам и оптическим интерконнектам для тензорных процессоров."
+      ],
+      "field_interview_questions": [
+        "Как в открытой документации пилотной линии SJTU решается задача гибридной интеграции лазерных источников на кремниевую подложку без использования запрещенных степперов DUV?",
+        "Каковы опубликованные показатели энергоэффективности оптических интерконнектов (пДж/бит) в сравнении с медными линиями PCIe 6.0/7.0 при межчиповом соединении?"
+      ]
+    },
+    {
+      "domain_id": "DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING",
+      "name": "Синтетическая биология, геномное редактирование и биопроизводство (TRL 1–4)",
+      "strategic_importance": "Переход от нефтехимии к клеточным биофабрикам для синтеза материалов, ферментов и таргетной терапии",
+      "geographic_anchors": [
+        "GEO_TIER1_ZHANGJIANG",
+        "GEO_TIER1_XUHUI",
+        "GEO_EXTERNAL_SUZHOU"
+      ],
+      "key_facilities_and_actors": [
+        "Shanghai Synthetic Biology Innovation Center (Zhangjiang Gene Island, академик Чжао Гопин)",
+        "Center for Excellence in Molecular Cell Science (CEMCS CAS / ул. Юэян 320, Сюйхуэй)",
+        "State Key Laboratory of Genetic Engineering at Fudan University",
+        "CAS Shanghai Institute of Materia Medica (SIMM - 32 ИИ-фармкомпании Чжанцзяна)",
+        "Suzhou BioBAY Synthetic Biology Biomanufacturing Base"
+      ],
+      "scores": {
+        "trl_range": [
+          1,
+          4
+        ],
+        "ide_scores": {
+          "compression": 8,
+          "integration": 8,
+          "absorption": 8,
+          "composite_ide": 5.12
+        },
+        "risk_scores": {
+          "neijuan": 5,
+          "chokepoint": 8,
+          "lock_in": 5
+        }
+      },
+      "ide_driver_manifestation": {
+        "compression": "Создание зеленого таможенного коридора в Чжанцзяне для ускоренного импорта биореагентов, штаммов и ферментов.",
+        "integration": "Сквозная связка: 'Академический дизайн шасси микроорганизмов (CEMCS) -> Оптимизация на Острове генов в Чжанцзяне -> Масштабирование в биореакторах Сучжоу'.",
+        "absorption": "Финансирование концептуальных проверочных центров (Proof-of-Concept Centers) муниципальным правительством Шанхая."
+      },
+      "hidden_counter_factors": {
+        "chokepoints": "Зависимость от импортных синтезаторов высокоточных олигонуклеотидов большой длины, специализированных ферментов и аналитических масс-спектрометров.",
+        "lock_in": "Сложность предсказуемого масштабирования биопроцессов при переходе от колбы 1 л к ферментеру 10,000 л (Downstream Processing bottleneck)."
+      },
+      "open_proxy_metrics": [
+        "Публикации в Cell Research, Nature Chemical Biology, ACS Synthetic Biology.",
+        "Сведения о лицензионных сделках и переуступке РИД институтами CAS CEMCS и SIMM фармацевтическим корпорациям.",
+        "Публичные реестры одобренных генетически модифицированных клеточных линий для промышленного биосинтеза."
+      ],
+      "field_interview_questions": [
+        "Какие механизмы контроля генетической стабильности штаммов в крупнотоннажных биореакторах описываются в опубликованных исследованиях Шанхайского центра синтибиологии?",
+        "Как шанхайская реформа прав на РИД стимулирует исследователей CAS CEMCS переходить от написания статей в SCI к созданию спин-оффов биопроизводства?"
+      ]
+    }
+  ],
+  "graph_edges": [
+    {
+      "edge_id": "EDGE_01",
+      "source_id": "GEO_TIER1_ZHANGJIANG",
+      "target_id": "DOMAIN_01_PHOTONICS_MEGASCIENCE",
+      "relationship": "HOSTS_PHYSICAL_FACILITY",
+      "attributes": {
+        "weight": 1.0,
+        "status": "operational"
+      }
+    },
+    {
+      "edge_id": "EDGE_02",
+      "source_id": "GEO_TIER1_JIADING",
+      "target_id": "DOMAIN_01_PHOTONICS_MEGASCIENCE",
+      "relationship": "HOSTS_PHYSICAL_FACILITY",
+      "attributes": {
+        "weight": 0.9,
+        "status": "operational"
+      }
+    },
+    {
+      "edge_id": "EDGE_03",
+      "source_id": "DOMAIN_01_PHOTONICS_MEGASCIENCE",
+      "target_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+      "relationship": "PROVIDES_ATOMIC_PROBING_BEAMTIME",
+      "attributes": {
+        "trl_transition": "TRL 1 -> TRL 3"
+      }
+    },
+    {
+      "edge_id": "EDGE_04",
+      "source_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+      "target_id": "DOMAIN_02_SOVEREIGN_AI4S",
+      "relationship": "SUPPLIES_OPTICAL_COMPUTE_INTERCONNECTS",
+      "attributes": {
+        "trl_transition": "TRL 3 -> TRL 4"
+      }
+    },
+    {
+      "edge_id": "EDGE_05",
+      "source_id": "DOMAIN_02_SOVEREIGN_AI4S",
+      "target_id": "DOMAIN_03_EMBODIED_AI_ROBOTICS",
+      "relationship": "FEEDS_FOUNDATION_BRAIN_VLA_MODELS",
+      "attributes": {
+        "trl_transition": "TRL 3 -> TRL 5"
+      }
+    },
+    {
+      "edge_id": "EDGE_06",
+      "source_id": "DOMAIN_02_SOVEREIGN_AI4S",
+      "target_id": "DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING",
+      "relationship": "ACCELERATES_PROTEIN_DESIGN_DRYWET_LOOP",
+      "attributes": {
+        "trl_transition": "TRL 2 -> TRL 4"
+      }
+    },
+    {
+      "edge_id": "EDGE_07",
+      "source_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+      "target_id": "DOMAIN_05_NEUROTECH_INVASIVE_BCI",
+      "relationship": "FABRICATES_MICROELECTRODES_AND_SENSORS",
+      "attributes": {
+        "trl_transition": "TRL 3 -> TRL 4"
+      }
+    },
+    {
+      "edge_id": "EDGE_08",
+      "source_id": "MECH_IP_OWNERSHIP_REFORM",
+      "target_id": "GEO_TIER2_MINHANG",
+      "relationship": "ENABLES_UNIVERSITY_SPINOFF_FORMATION",
+      "attributes": {
+        "lead_actor": "ECNU_AND_SJTU"
+      }
+    },
+    {
+      "edge_id": "EDGE_09",
+      "source_id": "MECH_IP_OWNERSHIP_REFORM",
+      "target_id": "DOMAIN_05_NEUROTECH_INVASIVE_BCI",
+      "relationship": "DE_RISKS_CLINICAL_SPINOFF_EQUITY",
+      "attributes": {
+        "exemplar": "NeuroXess"
+      }
+    },
+    {
+      "edge_id": "EDGE_10",
+      "source_id": "MECH_PATIENT_CAPITAL",
+      "target_id": "DOMAIN_04_NEXTGEN_DEEP_ENERGY",
+      "relationship": "FINANCES_LONG_HORIZON_TOKAMAK_BUILD",
+      "attributes": {
+        "exemplar": "Energy_Singularity_HH70"
+      }
+    },
+    {
+      "edge_id": "EDGE_11",
+      "source_id": "GEO_EXTERNAL_HANGZHOU",
+      "target_id": "DOMAIN_02_SOVEREIGN_AI4S",
+      "relationship": "PROVIDES_MARKET_DRIVEN_ANTI_IDE_BENCHMARK",
+      "attributes": {
+        "contrast": "DeepSeek_vs_InternLM"
+      }
+    },
+    {
+      "edge_id": "EDGE_12",
+      "source_id": "GEO_EXTERNAL_HANGZHOU",
+      "target_id": "DOMAIN_03_EMBODIED_AI_ROBOTICS",
+      "relationship": "PROVIDES_MARKET_DRIVEN_ANTI_IDE_BENCHMARK",
+      "attributes": {
+        "contrast": "Unitree_vs_National_Center"
+      }
+    },
+    {
+      "edge_id": "EDGE_13",
+      "source_id": "GEO_TIER2_MINHANG",
+      "target_id": "GEO_TIER3_LINGANG",
+      "relationship": "TRANSFERS_PILOT_PROTOTYPE_TO_MASS_MANUFACTURING",
+      "attributes": {
+        "trl_step": "TRL 6 -> TRL 8"
+      }
+    }
+  ],
+  "field_verification_protocol_for_students": {
+    "step_0_compliance_hygiene": {
+      "protocol_name": "Исследовательский комплаенс и открытая наукометрическая гигиена в КНР (Реалии 2026)",
+      "mandatory_directives": [
+        "СТРОЖАЙШИЙ ЗАПРЕТ на физическую инспекцию оборудования: категорически запрещено фотографировать шильдики, заводские номера, маркировки насосов, спектрометров и криостатов в тоннелях SHINE и институтах CAS.",
+        "СТРОЖАЙШИЙ ЗАПРЕТ на закрытые экономические метрики: не задавать вопросы о выходе годных кристаллов (yield rate), параллельном импорте чипов, каналах обхода экспортного контроля и уязвимостях поставщиков.",
+        "ЗАПРЕТ на автоматизированный скрейпинг: не использовать боты и скрипты для парсинга китайских баз юрлиц (Qichacha, Tianyancha) или порталов госзакупок (заблокировано для иностранных IP, риск нарушения Data Security Law). Разрешен строго ручной выборочный просмотр публичных карточек.",
+        "ОПОРА НА ОТКРЫТЫЕ ПРОКСИ-МЕТРИКИ: формулировать любые вопросы исключительно через призму опубликованных научных статей (Nature, IEEE, Science, CNKI, arXiv) и публичных патентов (CNIPA, WIPO)."
+      ]
+    },
+    "four_step_field_algorithm": [
+      {
+        "step": 1,
+        "name": "Снятие витринного слоя (Showroom Filter)",
+        "action": "При посещении любого шоурума Линьгана, Чжанцзяна или Канцяо игнорировать глянцевый дизайн готовых продуктов (TRL 8-9). Фиксировать вопрос: 'Где разрабатывался физический принцип и исходный алгоритм (TRL 1-3)?'"
+      },
+      {
+        "step": 2,
+        "name": "Стресс-тест субсидиарной зависимости (IDE A-Factor Check)",
+        "action": "Определить жизнеспособность технологии без муниципальных грантов Шанхая и субсидий первого образца: существует ли реальный коммерческий спрос вне государственных гарантий?"
+      },
+      {
+        "step": 3,
+        "name": "Тестирование на Neijuan и риск преждевременного Lock-in",
+        "action": "Проанализировать количество прямых клонов решения в Дельте Янцзы. Выяснить, не заблокирован ли переход к новым принципам из-за административной фиксации устаревшего стандарта."
+      },
+      {
+        "step": 4,
+        "name": "Калибровка по Ханчжоускому бенчмарку (Anti-IDE Test)",
+        "action": "Сравнить изучаемый шансхайский объект с аналогичными рыночными разработками Ханчжоу (DeepSeek, Unitree, Westlake Univ): какую роль сыграл госкапитализм по сравнению с предпринимательской автономностью?"
+      }
+    ]
+  }
+}

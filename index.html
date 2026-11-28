@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0f17" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Навигатор по инновационному Китаю | Хаб Шанхай и Дельта Янцзы</title>
+  <style>
+    :root {
+      --bg-main: #0b0f17;
+      --bg-card: #131b26;
+      --bg-card-hover: #1b2636;
+      --border-color: #233147;
+      --border-accent: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-cyan: #06b6d4;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #a855f7;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(19, 27, 38, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-primary {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: var(--accent-blue);
+    }
+
+    .badge-success {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: var(--accent-green);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      width: 100%;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-banner p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 860px;
+      margin-bottom: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      font-family: var(--font-mono);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .module-card.featured::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    }
+
+    .module-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .module-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .module-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .module-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .module-features li {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .module-features li::before {
+      content: "•";
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #3b82f6;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .regions-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+    }
+
+    .region-pills {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .region-pill {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .region-pill.active {
+      background: rgba(37, 99, 235, 0.2);
+      border-color: #3b82f6;
+      color: #93c5fd;
+    }
+
+    .region-pill.upcoming {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-dim);
+      border-style: dashed;
+    }
+
+    .compliance-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .compliance-box h3 {
+      font-size: 16px;
+      color: #f87171;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compliance-box p {
+      font-size: 13px;
+      color: #fca5a5;
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-dim);
+      background: var(--bg-main);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo">🇨🇳</span>
+        <div>
+          <div class="brand-title">Навигатор по инновационному Китаю</div>
+          <div class="brand-subtitle">CHINA INNOVATION NAVIGATOR — SHANGHAI CORE</div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge badge-primary">15-я пятилетка (2026–2030)</span>
+        <span class="badge badge-success">Safe-by-Design Offline</span>
+        <span class="badge badge-primary">v5.1 PWA Expedition</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-banner">
+      <h1>Исследовательский комплекс глубоких инноваций: Шанхай и Дельта Янцзы</h1>
+      <p>
+        Автономная цифровая среда технологической разведки и полевой верификации для исследователей и аналитиков. 
+        Построена на теоретической деконструкции модели Лю Лихуа и Майка Даниловича (2026) <em>«The Transformation of China»</em>: 
+        мультипликатор IDE (\(C \times I \times A\)), разделение TRL 1–3 и MRL 7–9, учет институциональных контрфакторов (Neijuan, Chokepoints, Lock-in) и сравнительный бенчмарк трех макрорегионов (Дельта Янцзы, Большой Залив, Пекин).
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Инновационных макрорегиона</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">21+</div>
+          <div class="stat-label">Пространственных узлов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">6</div>
+          <div class="stat-label">Осей компаратора возможностей</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">48ч</div>
+          <div class="stat-label">Спринт прототипирования (HQB)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="regions-strip">
+      <div class="section-title">📍 Инновационные макрорегионы Китая (15-я пятилетка 2026–2030)</div>
+      <div class="region-pills">
+        <div class="region-pill active">
+          <span>🇨🇳</span> <strong>Шанхай и Дельта Янцзы</strong> (Госсимбиоз & Меганаука)
+        </div>
+        <div class="region-pill active">
+          <span>🏛️</span> <strong>Ханчжоу</strong> (Контрольная Anti-IDE группа)
+        </div>
+        <div class="region-pill active" style="border-color:#10b981; color:#6ee7b7; background:rgba(16, 185, 129, 0.15);">
+          <span>⚡</span> <strong>Большой Залив (GBA: Шэньчжэнь / HK)</strong> (Аппаратный спринт 48h)
+        </div>
+        <div class="region-pill active" style="border-color:#ef4444; color:#fca5a5; background:rgba(239, 68, 68, 0.15);">
+          <span>🔬</span> <strong>Пекин (Jing-Jin-Ji)</strong> (Суверенный ИИ & Меганаука)
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">🚀 Рабочие программные модули</div>
+
+    <div class="modules-grid">
+      <!-- Модуль 1: Метро инноваций -->
+      <div class="module-card featured">
+        <div>
+          <span class="module-icon">🚇</span>
+          <div class="module-title">Карта инновационного метро (v3.0)</div>
+          <div class="module-desc">
+            Интерактивная векторная SVG-карта линий метрополитена Шанхая (L2, L10, L11, L13, L16, L18) с привязкой ключевых исследовательских узлов, фотонных мегаустановок и долин робототехники.
+          </div>
+          <ul class="module-features">
+            <li>Тепловые слои: TRL зрелость, риск Neijuan (内卷), потоки знаний</li>
+            <li>Маршруты R1–R5: Физика/Энергия, Мозг/ИИ, Фотоника/Био, Шанхай vs Ханчжоу, Университеты</li>
+            <li>Двуязычные карточки такси для выезда на объекты (Шанхайский адрес + пиньинь)</li>
+            <li>Счетчик исследовательского паспорта стажера (21 исследовательский объект)</li>
+          </ul>
+        </div>
+        <a href="shanghai_metro.html" class="btn btn-primary">Запустить карту метро →</a>
+      </div>
+
+      <!-- Модуль 2: Полевой навигатор -->
+      <div class="module-card featured">
+        <div>
+          <span class="module-icon">🧭</span>
+          <div class="module-title">Полевой навигатор и IDE-калькулятор (v5.1 PWA)</div>
+          <div class="module-desc">
+            Инструмент полевой аналитики с векторным радаром-пауком, интерактивной симуляцией институциональной модели \(Velocity = C \times I \times A\) и генератором протоколов интервью.
+          </div>
+          <ul class="module-features">
+            <li>Радар-паук IDE vs Контрфакторы для каждого из 9 кластеров</li>
+            <li>Интерактивные ползунки коэффициентов C, I, A, Neijuan, Chokepoint</li>
+            <li>Генератор полевого отчета для мгновенного копирования на iPhone / iPad</li>
+            <li>Сравнение моделей: Шанхайский госсимбиоз vs Ханчжоуский рыночный драйв</li>
+          </ul>
+        </div>
+        <a href="shanghai_navigator.html" class="btn btn-primary">Запустить полевой навигатор →</a>
+      </div>
+
+      <!-- Модуль 3: Компаратор трех макрорегионов (v2.3.0) -->
+      <div class="module-card featured" style="border-top: 3px solid #10b981;">
+        <div>
+          <span class="module-icon">🇨🇳</span>
+          <div class="module-title">Компаратор 3 макрорегионов (v2.3.0)</div>
+          <div class="module-desc">
+            Кросс-региональное сопоставление ключевых инновационных бассейнов Китая: Дельта Янцзы (Шанхай) vs Большой Залив (GBA / Шэньчжэнь) vs Пекин (Jing-Jin-Ji).
+          </div>
+          <ul class="module-features">
+            <li>6-осевой триполярный векторный SVG-радар возможностей ($C, I, A, H_{proto}, F_{sc}, X_{cross}$)</li>
+            <li>Алгоритмический советник «DeepTech Matcher» по подбору оптимальной локации</li>
+            <li>Инновационный Золотой треугольник: R&D (Пекин) ➔ 48ч Сборка (Шэньчжэнь) ➔ Серия (Шанхай)</li>
+            <li>Институциональный шлюз «Одна страна — две системы» (песочница Хэтао и Гонконг)</li>
+          </ul>
+        </div>
+        <a href="shanghai_navigator.html" onclick="localStorage.setItem('open_macro_modal', 'true')" class="btn btn-primary" style="background:#059669; border-color:#10b981;">Открыть компаратор макрорегионов →</a>
+      </div>
+
+      <!-- Модуль 4: Матрица данных -->
+      <div class="module-card">
+        <div>
+          <span class="module-icon">📊</span>
+          <div class="module-title">Калибровочная матрица (v2.2 JSON)</div>
+          <div class="module-desc">
+            Нормализованная онтологическая база данных технологической разведки со схемами валидации, числовыми score-векторами и верифицированным графом связей.
+          </div>
+          <ul class="module-features">
+            <li>Спецификация JSON-схемы (Draft-07)</li>
+            <li>Атрибуты TRL, density, showroom noise, risk index</li>
+            <li>9 пространственных узлов и 7 DeepTech доменов</li>
+            <li>Матрица связей, формулы IDE и радар рисков</li>
+          </ul>
+        </div>
+        <a href="data/shanghai_internship_calibration_matrix-v2.2.json" target="_blank" class="btn btn-secondary">Открыть JSON матрицы ↗</a>
+      </div>
+
+      <!-- Модуль 4: Руководство пользователя -->
+      <div class="module-card">
+        <div>
+          <span class="module-icon">📖</span>
+          <div class="module-title">Руководство пользователя</div>
+          <div class="module-desc">
+            Полный регламент полевой работы с навигатором: запуск на десктопах, мобильных устройствах iOS/Android и работа группы стажеров в автономной локальной сети (LAN).
+          </div>
+          <ul class="module-features">
+            <li>Десктоп: 4-панельный дашборд, радар IDE, горячие клавиши</li>
+            <li>Мобильные: обход QuickLook, PWA, 5-кнопочный Bottom Nav</li>
+            <li>Локальная сеть (LAN): хост на ноутбуке, подключение без интернета</li>
+            <li>Отчетность: AirDrop, буфер обмена, экспорт в PDF</li>
+          </ul>
+        </div>
+        <a href="user_guide.html" class="btn btn-secondary">Читать руководство →</a>
+      </div>
+
+      <!-- Модуль 6: Экспедиционный оффлайн-комплекс и полевой журнал (Веха 5) -->
+      <div class="module-card featured" style="border-top: 3px solid #06b6d4;">
+        <div>
+          <span class="module-icon">📝</span>
+          <div class="module-title">Экспедиционный оффлайн-комплекс (v5.1)</div>
+          <div class="module-desc">
+            Автономный инструментарий полевого исследователя: Service Worker PWA для глубоких станций метро и лабораторий, бортовой журнал заметок и чек-лист комплаенса КНР 2026.
+          </div>
+          <ul class="module-features">
+            <li>Автономный Service Worker (App Shell кеширование, 0 CDN, Safe-by-Design)</li>
+            <li>Бортовой журнал с привязкой к станциям метро (ST_ZHANGJIANG, ST_DISHUI и др.)</li>
+            <li>Интерактивный чеклист комплаенса КНР (4 запрета Шаг 0 + 4 проверки готовности)</li>
+            <li>Экспорт в RFC 6902 JSON Patch (для patch_matrix.py) и экспедиционный Markdown</li>
+          </ul>
+        </div>
+        <a href="shanghai_navigator.html#field-logger" class="btn btn-primary" style="background:#0891b2; border-color:#06b6d4;">Открыть полевой журнал →</a>
+      </div>
+    </div>
+
+    <div class="compliance-box">
+      <h3>🛡️ Исследовательский комплаенс и цифровая гигиена в КНР (Реалии 2026)</h3>
+      <p>
+        <strong>СТРОГИЙ ЗАПРЕТ:</strong> Никакой физической инспекции маркировок насосов, спектрометров и криостатов в тоннелях SHINE и институтах CAS. Категорический запрет на вопросы об обходе экспортного контроля и yield rate чипов. Запрещен автоматизированный скрейпинг китайских сервисов (Data Security Law КНР). Все полевые выводы формулируются исключительно через призму открытых научных публикаций (IEEE, Nature, CNKI) и публичных патентов (CNIPA).
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>Проект «Навигатор по инновационному Китаю» • Safe-by-Design Offline-First • 2026</p>
+  </footer>
+
+  <script>
+    // Регистрация Service Worker для оффлайн-автономии (Safe-by-Design Offline-First)
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          console.log('✅ ServiceWorker зарегистрирован (Safe-by-Design PWA):', reg.scope);
+        }).catch((err) => {
+          console.log('ℹ️ ServiceWorker offline notice:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

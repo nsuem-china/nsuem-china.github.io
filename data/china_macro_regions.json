@@ -1,0 +1,313 @@
+{
+  "$schema": "../schemas/calibration_matrix.schema.json",
+  "metadata": {
+    "title": "Онтология и калибровочная матрица трех инновационных макрорегионов Китая: Дельта Янцзы (YRD), Большой Залив (GBA), Пекин (Jing-Jin-Ji)",
+    "version": "v2.3.0-cross-regional",
+    "horizon": "15-я пятилетка (2026–2030), стратегический горизонт 2045+",
+    "theoretical_framework": "Мультипликативная IDE-модель Лю Лихуа и Майка Даниловича (2026): Velocity = C × I × A / (100 × D_counter)",
+    "authoritative_source": "China DeepTech Regional Innovation Index 2026"
+  },
+  "macro_regions": {
+    "yrd": {
+      "id": "MACRO_YRD",
+      "code": "yrd",
+      "name_zh": "长江三角洲 (沪杭苏合)",
+      "name_en": "Yangtze River Delta (Shanghai / Hangzhou / Suzhou / Hefei)",
+      "tagline": "Колыбель государственной IDE-модели, синхротронной меганауки, квантовых систем и синтетической биологии",
+      "color": "#3b82f6",
+      "badge": "Госсимбиоз & Меганаука",
+      "ide_vector": {
+        "C": 8.8,
+        "I": 9.1,
+        "A": 9.2
+      },
+      "counter_factors": {
+        "neijuan": 7.2,
+        "premature_lockin": 6.8,
+        "chokepoints": 8.1,
+        "ip_frictions": 6.4
+      },
+      "counter_factor_weights": {
+        "neijuan": 0.25,
+        "premature_lockin": 0.25,
+        "chokepoints": 0.30,
+        "ip_frictions": 0.20
+      },
+      "capabilities_6axis": {
+        "C_institutional_compression": 8.8,
+        "I_vertical_integration": 9.1,
+        "A_risk_absorption": 9.2,
+        "H_proto_velocity": 7.2,
+        "F_fundamental_science": 9.6,
+        "X_cross_border_flex": 7.0
+      },
+      "prototyping_speed_days": 14,
+      "cross_border_sandbox": "FTZ Lingang Data Sandbox & Shanghai Pilot Free Trade Zone",
+      "key_nodes": [
+        {
+          "node_id": "GEO_TIER1_ZHANGJIANG",
+          "name_zh": "张江高科技园区",
+          "name_en": "Zhangjiang High-Tech Park",
+          "city": "Шанхай",
+          "focus": "Синхротроны (SSRF, SHINE), фотоника, биофармацевтика, полупроводники (SMIC)"
+        },
+        {
+          "node_id": "GEO_TIER1_XUHUI",
+          "name_zh": "徐汇滨江",
+          "name_en": "Xuhui West Bund AI Valley",
+          "city": "Шанхай",
+          "focus": "Суверенный ИИ (Shanghai AI Lab), нейротехнологии (CAS CEBSIT, NeuroXess)"
+        },
+        {
+          "node_id": "GEO_TIER2_MINHANG",
+          "name_zh": "大零号湾",
+          "name_en": "Minhang Grand NeoBay",
+          "city": "Шанхай",
+          "focus": "Университетские спин-оффы SJTU, хирургическая робототехника, реформа прав ИС"
+        },
+        {
+          "node_id": "GEO_TIER3_LINGANG",
+          "name_zh": "临港新片区",
+          "name_en": "Lingang Special Area",
+          "city": "Шанхай",
+          "focus": "Массовые гигафабрики, полупроводники (SMIC Lingang), тяжелое машиностроение"
+        },
+        {
+          "node_id": "GEO_EXTERNAL_HANGZHOU",
+          "name_zh": "杭州未来科技城",
+          "name_en": "Hangzhou Future Sci-Tech City",
+          "city": "Ханчжоу",
+          "focus": "Рыночный венчур, суверенные LLM (DeepSeek), гуманоидная робототехника (Unitree)"
+        },
+        {
+          "node_id": "GEO_EXTERNAL_HEFEI",
+          "name_zh": "合肥高新区",
+          "name_en": "Hefei High-Tech Zone",
+          "city": "Хэфэй",
+          "focus": "Квантовые вычисления (Origin Quantum, USTC), термоядерный синтез (EAST Tokamak)"
+        },
+        {
+          "node_id": "GEO_EXTERNAL_SUZHOU",
+          "name_zh": "苏州工业园区",
+          "name_en": "Suzhou Industrial Park (SIP)",
+          "city": "Сучжоу",
+          "focus": "Нанотехнологии (SINANO CAS), биофармацевтика (BioBAY)"
+        }
+      ],
+      "champions": ["SMIC", "Shanghai AI Lab", "NeuroXess", "Energy Singularity", "DeepSeek", "Unitree", "Origin Quantum"],
+      "strategic_summary": "Идеален для капиталоемких проектов глубоких технологий (TRL 1–6), требующих многомиллиардной исследовательской инфраструктуры (синхротроны, лазеры, чистые комнаты) и тесного симбиоза с клиническими базами и академией CAS под прикрытием государственного терпеливого капитала."
+    },
+    "gba": {
+      "id": "MACRO_GBA",
+      "code": "gba",
+      "name_zh": "粤港澳大湾区 (深港穗莞)",
+      "name_en": "Greater Bay Area (Shenzhen / Hong Kong / Guangzhou / Dongguan)",
+      "tagline": "Мировая столица аппаратного прототипирования, быстрой коммерциализации и трансграничный шлюз «Одна страна — две системы»",
+      "color": "#10b981",
+      "badge": "Аппаратный спринт & Оффшорный шлюз",
+      "ide_vector": {
+        "C": 7.4,
+        "I": 9.6,
+        "A": 7.8
+      },
+      "counter_factors": {
+        "neijuan": 8.9,
+        "premature_lockin": 4.5,
+        "chokepoints": 8.8,
+        "ip_frictions": 4.8
+      },
+      "counter_factor_weights": {
+        "neijuan": 0.30,
+        "premature_lockin": 0.15,
+        "chokepoints": 0.35,
+        "ip_frictions": 0.20
+      },
+      "capabilities_6axis": {
+        "C_institutional_compression": 7.4,
+        "I_vertical_integration": 9.6,
+        "A_risk_absorption": 7.8,
+        "H_proto_velocity": 9.9,
+        "F_fundamental_science": 7.9,
+        "X_cross_border_flex": 9.7
+      },
+      "prototyping_speed_days": 2,
+      "cross_border_sandbox": "Hetao Shenzhen-Hong Kong S&T Innovation Cooperation Zone Sandbox",
+      "key_nodes": [
+        {
+          "node_id": "GEO_GBA_NANSHAN",
+          "name_zh": "南山科技园",
+          "name_en": "Nanshan High-Tech Park",
+          "city": "Шэньчжэнь",
+          "focus": "Корпоративные штаб-квартиры (Tencent, DJI, Mindray), хардверные акселераторы, венчур"
+        },
+        {
+          "node_id": "GEO_GBA_HUAQIANGBEI",
+          "name_zh": "华强北电子街区",
+          "name_en": "Huaqiangbei Electronics Hub",
+          "city": "Шэньчжэнь",
+          "focus": "Микроэлектроника, BOM-комплектация, итерация печатных плат и корпусов за 48 часов"
+        },
+        {
+          "node_id": "GEO_GBA_HETAO",
+          "name_zh": "河套深港科技创新合作区",
+          "name_en": "Hetao Shenzhen-HK Innovation Zone",
+          "city": "Шэньчжэнь / Сянган",
+          "focus": "Трансграничный шлюз данных, совместный оборот биоматериалов, арбитраж английского права"
+        },
+        {
+          "node_id": "GEO_GBA_BAOAN",
+          "name_zh": "宝安先进制造业走廊",
+          "name_en": "Bao'an Advanced Manufacturing Base",
+          "city": "Шэньчжэнь",
+          "focus": "Прецизионная механическая обработка (CNC), литье, SMD-монтаж, фабрики роботов"
+        },
+        {
+          "node_id": "GEO_GBA_SONGSHAN_LAKE",
+          "name_zh": "东莞松山湖高新区",
+          "name_en": "Songshan Lake High-Tech Park",
+          "city": "Дунгуань",
+          "focus": "Штаб R&D Huawei, Китайский источник рассеяния нейтронов (CSNS)"
+        },
+        {
+          "node_id": "GEO_GBA_GUANGMING",
+          "name_zh": "光明科学城",
+          "name_en": "Guangming Science City",
+          "city": "Шэньчжэнь",
+          "focus": "Синтетическая биология (SIAT CAS), инженерное биопроизводство, суперкомпьютерный узел"
+        },
+        {
+          "node_id": "GEO_GBA_HONG_KONG",
+          "name_zh": "香港科学园与InnoHK",
+          "name_en": "Hong Kong Science Park & InnoHK",
+          "city": "Гонконг (САР Сянган)",
+          "focus": "Международные совместные лаборатории HKU/HKUST, IPO на HKEX, защита глобальных патентов"
+        }
+      ],
+      "champions": ["DJI", "Tencent", "BYD", "Mindray", "Huawei", "UBTECH", "BGI Genomics"],
+      "strategic_summary": "Безоговорочный лидер для проектов с высокой долей аппаратной части (Hardware, Robotics, Consumer Electronics, Drone Tech) и стартапов, ориентированных на быстрый выход на глобальный рынок через оффшорную юрисдикцию Гонконга. Уязвимость: жесткий рыночный Neijuan и риск санкций на импортные микрочипы."
+    },
+    "jing_jin_ji": {
+      "id": "MACRO_BEIJING",
+      "code": "jing_jin_ji",
+      "name_zh": "京津冀创新核心 (北京中关村 / 怀柔)",
+      "name_en": "Beijing Innovation Core / Jing-Jin-Ji (Zhongguancun / Huairou / Yizhuang)",
+      "tagline": "Национальный эпицентр суверенного ИИ, фундаментального фронтира TRL 1–3, институтов CAS и оборонно-государственного заказа",
+      "color": "#ef4444",
+      "badge": "Фундаментальный интеллект & Суверенный заказ",
+      "ide_vector": {
+        "C": 9.5,
+        "I": 7.5,
+        "A": 9.8
+      },
+      "counter_factors": {
+        "neijuan": 8.2,
+        "premature_lockin": 8.5,
+        "chokepoints": 7.6,
+        "ip_frictions": 8.2
+      },
+      "counter_factor_weights": {
+        "neijuan": 0.25,
+        "premature_lockin": 0.30,
+        "chokepoints": 0.20,
+        "ip_frictions": 0.25
+      },
+      "capabilities_6axis": {
+        "C_institutional_compression": 9.5,
+        "I_vertical_integration": 7.5,
+        "A_risk_absorption": 9.8,
+        "H_proto_velocity": 5.2,
+        "F_fundamental_science": 9.9,
+        "X_cross_border_flex": 4.8
+      },
+      "prototyping_speed_days": 21,
+      "cross_border_sandbox": "Beijing Pilot Free Trade Zone (High-Level Data Free Flow Zone)",
+      "key_nodes": [
+        {
+          "node_id": "GEO_BJ_ZHONGGUANCUN",
+          "name_zh": "中关村核心区 (海淀)",
+          "name_en": "Zhongguancun Haidian Core",
+          "city": "Пекин",
+          "focus": "Пекинская академия ИИ (BAAI), Tsinghua University, Peking University, Baidu, Cambricon"
+        },
+        {
+          "node_id": "GEO_BJ_HUAIROU",
+          "name_zh": "怀柔科学城",
+          "name_en": "Huairou Science City",
+          "city": "Пекин",
+          "focus": "Высокоэнергетический синхротрон 4-го поколения HEPS, мегаустановки физики материи"
+        },
+        {
+          "node_id": "GEO_BJ_YIZHUANG",
+          "name_zh": "北京经开区 (亦庄)",
+          "name_en": "Yizhuang Beijing E-Town",
+          "city": "Пекин",
+          "focus": "Полигон автономного вождения (Baidu Apollo), промышленная робототехника, фабрика SMIC B2"
+        },
+        {
+          "node_id": "GEO_BJ_CHANGPING",
+          "name_zh": "昌平生命科学园",
+          "name_en": "Changping Life Science Park",
+          "city": "Пекин",
+          "focus": "Национальный институт биоисследований (NIBS), генетика, молекулярная биология"
+        },
+        {
+          "node_id": "GEO_BJ_CAS_INSTITUTES",
+          "name_zh": "中科院北郊科研基地",
+          "name_en": "CAS North Olympic Institutes Cluster",
+          "city": "Пекин",
+          "focus": "Институт физики CAS IOP, Институт микроэлектроники CAS IMECAS, Институт автоматики CAS IA"
+        }
+      ],
+      "champions": ["Baidu", "ByteDance", "Cambricon", "BAAI", "Horizon Robotics", "Xiaomi Smart Factory", "CASIC"],
+      "strategic_summary": "Недосягаемый лидер по фундаментальным исследованиям TRL 1–3, суверенным фундаментальным моделям ИИ и проектам с прямым государственным заказом нацбезопасности. Уязвимость: медленное производство железа на месте (требует логистики в Шэньчжэнь) и высокое трение коммерциализации патентов CAS."
+    }
+  },
+  "location_recommender_rules": {
+    "dimensions": [
+      {
+        "id": "trl_stage",
+        "label": "Текущий уровень технологической зрелости (TRL)",
+        "options": [
+          {"value": "trl_1_3", "label": "TRL 1–3: Фундаментальная теория, физика, лабораторные прототипы", "weights": {"yrd": 0.45, "gba": 0.15, "jing_jin_ji": 0.50}},
+          {"value": "trl_4_6", "label": "TRL 4–6: Долина смерти, инженерная валидация, опытные образцы", "weights": {"yrd": 0.45, "gba": 0.40, "jing_jin_ji": 0.25}},
+          {"value": "trl_7_9", "label": "TRL 7–9: Серийное производство, гигафабрики, массовый выпуск", "weights": {"yrd": 0.35, "gba": 0.50, "jing_jin_ji": 0.15}}
+        ]
+      },
+      {
+        "id": "tech_domain",
+        "label": "Технологический домен",
+        "options": [
+          {"value": "hardware_robotics", "label": "Аппаратная робототехника, дроны, сенсоры, потребительские гаджеты", "weights": {"yrd": 0.30, "gba": 0.60, "jing_jin_ji": 0.10}},
+          {"value": "ai_algorithms", "label": "Фундаментальный суверенный ИИ, LLM, алгоритмические платформы", "weights": {"yrd": 0.35, "gba": 0.20, "jing_jin_ji": 0.45}},
+          {"value": "megascience_physics", "label": "Синхротроны, кванты, термоядерный синтез, фотонные чипы", "weights": {"yrd": 0.50, "gba": 0.15, "jing_jin_ji": 0.45}},
+          {"value": "biomed_synthetic", "label": "Синтетическая биология, нейроинтерфейсы, биофармацевтика", "weights": {"yrd": 0.50, "gba": 0.30, "jing_jin_ji": 0.20}}
+        ]
+      },
+      {
+        "id": "capital_market",
+        "label": "Финансово-рыночная модель и экспорт",
+        "options": [
+          {"value": "state_procurement", "label": "Государственный заказ, субсидии импортозамещения, суверенный рынок КНР", "weights": {"yrd": 0.40, "gba": 0.15, "jing_jin_ji": 0.50}},
+          {"value": "global_export_venture", "label": "Глобальный экспорт, зарубежный венчурный капитал, IPO на HKEX / NASDAQ", "weights": {"yrd": 0.25, "gba": 0.65, "jing_jin_ji": 0.10}},
+          {"value": "mixed_patient_capital", "label": "Смешанный терпеливый капитал + софинансирование муниципальных фондов", "weights": {"yrd": 0.50, "gba": 0.30, "jing_jin_ji": 0.25}}
+        ]
+      }
+    ],
+    "synergy_patterns": [
+      {
+        "pattern_id": "FULL_STACK_TRIANGLE",
+        "title": "Инновационный треугольник КНР (Пекин -> Шэньчжэнь -> Шанхай)",
+        "flow": "TRL 1–3 в Пекине (Haidian/CAS) -> Быстрый TRL 4–5 прототип в Шэньчжэне (Bao'an/HQB) -> Серийный выпуск TRL 7–9 и NMPA/госсертификация в Шанхае (Lingang/Minhang)",
+        "velocity_multiplier": 1.42,
+        "description": "Классический маршрут китайских DeepTech-единорогов: привлечение фундаментальных математиков в Пекине, 48-часовая компоновка плат в Шэньчжэне и промышленная интеграция под защитой шанхайского IDE-симбиоза."
+      },
+      {
+        "pattern_id": "CROSS_BORDER_EXPRESS",
+        "title": "Трансграничный шлюз (Шэньчжэнь + Гонконг + Шанхай)",
+        "flow": "R&D и сборка в Шэньчжэне (Nanshan) -> Международные патенты и IPO в Гонконге (HKSTP/HKEX) -> Корпоративный хаб в Шанхае",
+        "velocity_multiplier": 1.35,
+        "description": "Оптимален для робототехнических и потребительских deeptech-компаний, масштабирующихся на мировой рынок без ограничений валютного контроля материка."
+      }
+    ]
+  }
+}

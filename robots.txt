@@ -1,0 +1,4 @@
+# Safe-by-Design Offline First
+# Запрет индексации исследовательских материалов поисковыми роботами
+User-agent: *
+Disallow: /

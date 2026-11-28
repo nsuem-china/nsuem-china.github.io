@@ -1,0 +1,87 @@
+/**
+ * Service Worker для проекта «Навигатор по инновационному Китаю» (PRJ-CHINANAV)
+ * Регламент: Safe-by-Design Offline-First (ADR-001)
+ * Обеспечивает полную автономную работу на глубоких станциях метро Шанхая и объектах CAS без сети.
+ * 0 внешних CDN, 0 аналитических трекеров, 0 внешних вызовов.
+ */
+
+const CACHE_NAME = 'chinanav-offline-v5.1';
+const ASSETS_TO_CACHE = [
+  './',
+  './index.html',
+  './shanghai_metro.html',
+  './shanghai_navigator.html',
+  './user_guide.html',
+  './ide_engine.js',
+  './cross_region_engine.js',
+  './field_logger.js',
+  './manifest.json',
+  './data/shanghai_internship_calibration_matrix-v2.2.json',
+  './data/china_macro_regions.json'
+];
+
+// Установка Service Worker и предварительное кеширование ядра системы
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => {
+      // Кэшируем локальные ассеты, игнорируя ошибки единичных опциональных путей
+      return Promise.allSettled(
+        ASSETS_TO_CACHE.map((url) =>
+          fetch(url)
+            .then((res) => {
+              if (res.ok) return cache.put(url, res);
+            })
+            .catch(() => {
+              // В среде file:// или оффлайн-развертывания единичные пути могут быть недоступны через fetch
+            })
+        )
+      );
+    }).then(() => self.skipWaiting())
+  );
+});
+
+// Активация и очистка устаревших кешей
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames
+          .filter((name) => name.startsWith('chinanav-') && name !== CACHE_NAME)
+          .map((name) => caches.delete(name))
+      );
+    }).then(() => self.clients.claim())
+  );
+});
+
+// Стратегия: Cache-First с отказоустойчивым оффлайн-фоллбэком
+self.addEventListener('fetch', (event) => {
+  // Игнорируем не-GET запросы и схемы отличные от http/https
+  if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) {
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cachedResponse) => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+      return fetch(event.request)
+        .then((networkResponse) => {
+          // Если ресурс валиден и локален, кешируем его для оффлайна
+          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          // Оффлайн фоллбэк для HTML страниц
+          if (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
+            return caches.match('./shanghai_navigator.html') || caches.match('./index.html');
+          }
+        });
+    })
+  );
+});
