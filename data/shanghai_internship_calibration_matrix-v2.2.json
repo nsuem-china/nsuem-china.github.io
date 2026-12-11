@@ -66,16 +66,40 @@
           "CAS Center for Excellence in Molecular Cell Science (CEMCS / ул. Юэян 320)",
           "Huashan Hospital Neurosurgery Clinical Center",
           "Fudan University (Кампус Ханьдань / Квантовые материалы & ИИ) (Линия 18: Fudan Univ)",
-          "Shanghai Jiao Tong University (SJTU Xuhui Campus) & Medical Robotics (Линия 10, 11: Jiaotong Univ)",
+          "Shanghai Jiao Tong University (SJTU Xuhui Campus, место зарождения с 1896 г.) (Линия 10, 11: Jiaotong Univ)",
           "Tongji University (School of Design and Innovation & Автономный транспорт) (Линия 10: Tongji Univ)"
         ],
         "metro_anchors": [
-          { "station_id": "ST_YUNJIN", "name": "Yunjin Rd (Линия 11)", "facility": "Shanghai AI Lab" },
-          { "station_id": "ST_ZHAOJIABANG", "name": "Zhaojiabang Rd (Линия 7, 9)", "facility": "CAS Yueyang 320" },
-          { "station_id": "ST_CHANGSHU", "name": "Changshu Rd (Линия 7)", "facility": "Huashan Hospital" },
-          { "station_id": "ST_JIAODA", "name": "Jiaotong Univ (Линия 10, 11)", "facility": "SJTU Xuhui Campus" },
-          { "station_id": "ST_TONGJI", "name": "Tongji Univ (Линия 10)", "facility": "Tongji University" },
-          { "station_id": "ST_FUDAN", "name": "Fudan Univ (Линия 18)", "facility": "Fudan University" }
+          {
+            "station_id": "ST_YUNJIN",
+            "name": "Yunjin Rd (Линия 11)",
+            "facility": "Shanghai AI Lab"
+          },
+          {
+            "station_id": "ST_ZHAOJIABANG",
+            "name": "Zhaojiabang Rd (Линия 7, 9)",
+            "facility": "CAS Yueyang 320"
+          },
+          {
+            "station_id": "ST_CHANGSHU",
+            "name": "Changshu Rd (Линия 7)",
+            "facility": "Huashan Hospital"
+          },
+          {
+            "station_id": "ST_JIAODA",
+            "name": "Jiaotong Univ (Линия 10, 11)",
+            "facility": "SJTU Xuhui Campus"
+          },
+          {
+            "station_id": "ST_TONGJI",
+            "name": "Tongji Univ (Линия 10)",
+            "facility": "Tongji University"
+          },
+          {
+            "station_id": "ST_FUDAN",
+            "name": "Fudan Univ (Линия 18)",
+            "facility": "Fudan University"
+          }
         ],
         "score_profile": {
           "trl_focus": [
@@ -109,11 +133,31 @@
           "Unisoc & OmniVision Fabless Semiconductor Cluster (Линия 2: Jinke Road)"
         ],
         "metro_anchors": [
-          { "station_id": "ST_ZHANGJIANG_HT", "name": "Zhangjiang Hi-Tech (Линия 2)", "facility": "SMIC HQ / ICRD" },
-          { "station_id": "ST_JINKE", "name": "Jinke Rd (Линия 2)", "facility": "Unisoc / OmniVision" },
-          { "station_id": "ST_GUANGLAN", "name": "Guanglan Rd (Линия 2)", "facility": "Zhangjiang 895 Photonics" },
-          { "station_id": "ST_ZHONGKE", "name": "Zhongke Rd (Линия 13)", "facility": "SHINE / SSRF / ShanghaiTech" },
-          { "station_id": "ST_KANGXIN", "name": "Kangxin Hwy (Линия 11)", "facility": "Zhangjiang Gene Island" }
+          {
+            "station_id": "ST_ZHANGJIANG_HT",
+            "name": "Zhangjiang Hi-Tech (Линия 2)",
+            "facility": "SMIC HQ / ICRD"
+          },
+          {
+            "station_id": "ST_JINKE",
+            "name": "Jinke Rd (Линия 2)",
+            "facility": "Unisoc / OmniVision"
+          },
+          {
+            "station_id": "ST_GUANGLAN",
+            "name": "Guanglan Rd (Линия 2)",
+            "facility": "Zhangjiang 895 Photonics"
+          },
+          {
+            "station_id": "ST_ZHONGKE",
+            "name": "Zhongke Rd (Линия 13)",
+            "facility": "SHINE / SSRF / ShanghaiTech"
+          },
+          {
+            "station_id": "ST_KANGXIN",
+            "name": "Kangxin Hwy (Линия 11)",
+            "facility": "Zhangjiang Gene Island"
+          }
         ],
         "score_profile": {
           "trl_focus": [
@@ -165,7 +209,7 @@
           "Shanghai Jiao Tong University (SJTU Main Campus)",
           "East China Normal University (ECNU Science Park)",
           "Energy Singularity HQ & HH70 Tokamak Testbed",
-          "SJTU Robotics & Smart Manufacturing Institute"
+          "SJTU Institute of Medical Robotics & Smart Manufacturing (Translational Medicine Building, 800 Dongchuan Rd)"
         ],
         "score_profile": {
           "trl_focus": [
@@ -353,9 +397,9 @@
         "GEO_TIER1_JIADING"
       ],
       "key_facilities_and_actors": [
-        "SHINE (Shanghai HIgh repetitioN rate XFEL) - 3.1 км подземный сверхпроводящий рентгеновский лазер на 8 ГэВ (SARI CAS / ShanghaiTech)",
+        "SHINE (Shanghai HIgh repetitioN rate XFEL) - сверхпроводящий рентгеновский лазер (проектная энергия 8 ГэВ к концу 2027 г., текущий этап 4 ГэВ; SARI CAS / ShanghaiTech)",
         "SEL (Station of Extreme Light) - 100-петаваттная лазерная станция ультравысоких полей (SIOM CAS)",
-        "SSRF (Shanghai Synchrotron Radiation Facility) Phase II - 34 специализированные пользовательские линии",
+        "SSRF (Shanghai Synchrotron Radiation Facility) Phase II - 38 линий и 55 экспериментальных станций",
         "ShanghaiTech University School of Physical Science and Technology"
       ],
       "scores": {
@@ -859,6 +903,260 @@
         "step": 4,
         "name": "Калибровка по Ханчжоускому бенчмарку (Anti-IDE Test)",
         "action": "Сравнить изучаемый шансхайский объект с аналогичными рыночными разработками Ханчжоу (DeepSeek, Unitree, Westlake Univ): какую роль сыграл госкапитализм по сравнению с предпринимательской автономностью?"
+      }
+    ],
+    "field_observations": [
+      {
+        "id": "OBS-1796011283365-165",
+        "timestamp": "2026-11-30T04:01:23.365Z",
+        "station_id": "ST_JIADING_XC",
+        "station_name": "Jiading Xincheng / SINAP (嘉定新城, L11)",
+        "cluster_id": "GEO_TIER1_JIADING",
+        "domain_id": "DOMAIN_04_NEXTGEN_DEEP_ENERGY",
+        "trl_observed": 4,
+        "institution_name": "Shanghai Institute of Applied Physics (SINAP CAS / 中国科学院上海应用物理研究所)",
+        "notes": "Jiading Xincheng — станция 11-й линии Шанхайского метро в районе Цзядин. Открыта 31 декабря 2009 года. Соседние станции — Malu, Baiyin Road и Shanghai Circuit. Связанный объект — Shanghai Institute of Applied Physics (SINAP CAS), Шанхайский институт прикладной физики Китайской академии наук. Адрес: 2019 Jialuo Road, Jiading District, Shanghai.\n\nИнститут основан в 1959 году. Основные направления: ториевые жидкосолевые реакторы, ядерная энергетика IV поколения, высокотемпературные солевые расплавы. Программа TMSR запущена в 2011 году. Экспериментальная установка расположена в провинции Ганьсу, а не в Шанхае. В 2025 году сообщалось о результатах экспериментальной эксплуатации.\n\n1. Контрольный маркер HH70 относится к проекту Energy Singularity по термоядерному синтезу, а не к основному проекту SINAP. Следует разделить эти проекты.\n2. Карта не уточняет, что экспериментальный ториевый реактор расположен в Увэе, провинция Ганьсу, отдельно от института в Шанхае.\n3. TRL 2–4 не отражает все стадии развития программы TMSR. Точная оценка требует доказательств.\n4. Поездка на такси за 10 минут и маршрут автобуса № 58 не подтверждены.\n5. Требования о круглой печати приглашения, регистрации паспортных данных и декларации ноутбука не подтверждены.\n6. Риск Neijuan 2/10 требует документального обоснования.\n\nПредлагается уточнить описание проектов, расположение экспериментальной установки, транспортную доступность и условия посещения. Числовые оценки TRL и IDE не изменяются без доказательств. Проверка дистанционная; посещение, интервью и маршрут в Amap не проверены.\n\nИсточники:\nhttps://english.sinap.cas.cn/\nhttps://english.cas.cn/newsroom/cas_media/202511/t20251104_1095922.shtml\nhttps://energysingularity.cn/en/news/news-001.html\nhttps://www.ditietong.cn/en/cities/shanghai/stations/jiading-xincheng/guide",
+        "access_checkpoint_status": "restricted",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Коляда Сильченко Жданова.json"
+      },
+      {
+        "id": "OBS-1796008587652-903",
+        "timestamp": "2026-11-30T03:16:27.652Z",
+        "station_id": "ST_JIAODA",
+        "station_name": "Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+        "trl_observed": 1,
+        "institution_name": "[INFRA/LOGISTICS] SJTU Xuhui Campus — Такси-адрес (上海交通大学徐汇校区)",
+        "notes": "Тип объекта: Инфраструктура / Логистика (TRL: N/A)\nЯзык: Для российских студентов, которые только начинают учить китайский, будет полезно добавить не только китайскую фразу для таксиста, но и пиньинь или просто английский вариант адреса (1954 Huashan Road) для показа водителю.",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796008561221-423",
+        "timestamp": "2026-11-30T03:16:01.221Z",
+        "station_id": "ST_JIAODA",
+        "station_name": "Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+        "trl_observed": 1,
+        "institution_name": "[INFRA/LOGISTICS] SJTU Xuhui Campus — Питание (上海交通大学徐汇校区)",
+        "notes": "Тип объекта: Инфраструктура / Логистика (TRL: N/A)\nГде поесть (важно для студента)\n\nВ кампусе Сюйхуэй не все столовые открыты для туристов. На странице стоит указать, что можно поесть в KFC или в «Центре преподавательской деятельности» (教师活动中心), где принимают оплату через WeChat/Alipay.",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796008540586-420",
+        "timestamp": "2026-11-30T03:15:40.585Z",
+        "station_id": "ST_JIAODA",
+        "station_name": "Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+        "trl_observed": 1,
+        "institution_name": "[INFRA/LOGISTICS] SJTU Xuhui Campus — Правила входа и WeChat-бронирование (上海交通大学徐汇校区)",
+        "notes": "Тип объекта: Инфраструктура / Логистика (TRL: N/A)\nСамое важное: правила входа и бронирования\n\n«Свободный доступ / Открытая территория», но для исторического кампуса Сюйхуэй это не совсем так. На самом деле для входа нужна предварительная запись.\n\n· Как забронировать: Через официальный аккаунт «上海交通大学» в WeChat, раздел «参观交大» (Посетить SJTU). Бронирование открывается в 7:00 и 13:00 на текущий день, места разбирают очень быстро.\n· Что нужно для входа: Иностранному студенту понадобится паспорт для проверки на входе (китайские граждане используют ID-карту или код здоровья).\n· Вход через ворота: Рекомендуется входить через 5-е ворота (广元西路55号) — они работают дольше всего, или через 1-е ворота на Хуашань-роуд (华山路1号).",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796008413098-721",
+        "timestamp": "2026-11-30T03:13:33.098Z",
+        "station_id": "ST_DONGCHUAN",
+        "station_name": "Dongchuan Road / SJTU Minhang (东川路, L5)",
+        "cluster_id": "GEO_TIER2_MINHANG",
+        "domain_id": "DOMAIN_03_EMBODIED_AI_ROBOTICS",
+        "trl_observed": 4,
+        "institution_name": "SJTU Institute of Medical Robotics (上海交通大学医疗机器人研究院)",
+        "notes": "В контактных данных института также указан «Трансляционный медицинский корпус S225», а профессор Се Лэ указал в качестве адреса «Трансляционный медицинский корпус, улица Дунчуань 800». Кампус Сюйхуэй (улица Хуашань 1954) является историческим кампусом SJTU, но Институт медицинской робототехники там не находится.",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796008383548-121",
+        "timestamp": "2026-11-30T03:13:03.541Z",
+        "station_id": "ST_JIAODA",
+        "station_name": "Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_03_EMBODIED_AI_ROBOTICS",
+        "trl_observed": 4,
+        "institution_name": "Shanghai Jiao Tong University — Xuhui Campus & Institute of Medical Robotics (上海交通大学)",
+        "notes": "Неточность формулировки: «Основан в 1896 году» относится к самой школе, а не к «кампусу». «Основан в 1896 году» — формулировка неточная\n «Исторический кампус SJTU (основан в 1896 г.)». Более точная формулировка: SJTU была основана в 1896 году как «Наньянская публичная школа», и кампус Сюйхуэй является местом зарождения школы. Утверждение «кампус основан в 1896 году» создаёт впечатление, что кампус как объект существует с 1896 года, хотя на самом деле в 1896 году была основана сама школа.\n\n ошибка: неверное местоположение Института медицинской робототехники.\nНа странице «Институт медицинской робототехники» указан вместе с «кампусом Сюйхуэй», что создаёт впечатление, будто институт находится в кампусе Сюйхуэй. Однако фактический адрес института — преобразовательный медицинский корпус, улица Дунчуань 800, район Миньхан (кампус Миньхан).",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796011298871-184",
+        "timestamp": "2026-11-30T04:01:38.871Z",
+        "station_id": "ST_ZHANGJIANG_HT",
+        "station_name": "Zhangjiang Hi-Tech (张江高科, L2)",
+        "cluster_id": "GEO_TIER1_ZHANGJIANG",
+        "domain_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+        "trl_observed": 4,
+        "institution_name": "SMIC Advanced Fab Cluster (中芯国际, 688981.SH)",
+        "notes": "Критическая ошибка по данному об объекте #71 указана неверная информация об адресе. Штаб-квартира SMIC (Semiconductor Manufacturing International Corporation) и ее главный кластер передовых полупроводниковых фабрик (SMIC Advanced Fab Cluster) расположены в Шанхае, в высокотехнологичном парке Чжанцзян (район Пудун) по адресу: No. 18 Zhangjiang Road, Pudong New Area, Shanghai\nТо, что указано сейчас в навигаторе:\nОбъект #71: SMIC Advanced Fab Cluster (Штаб-квартира SMIC и фабы)\nГлавный суверенный производитель микроэлектроники КНР (28нм / 14нм FinFET), пилотные линии DUV-литографии и чиплетов.\nZH: 上海市浦东新区张江高科技园区祖冲之路18号中芯国际\n18 Zuchongzhi Road, Zhangjiang Hi-Tech Park, Pudong\n\nисправить: 18 Zuchongzhi Road, Zhangjiang Hi-Tech Park, Pudong -> No. 18 Zhangjiang Road, Pudong New Area, Shanghai",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Михайленко Терпугова Смыслова Монина Кондратенко Вохидова.json"
+      },
+      {
+        "id": "OBS-1796006572722-291",
+        "timestamp": "2026-11-30T02:42:52.722Z",
+        "station_id": "ST_ZHANGJIANG_HT",
+        "station_name": "Zhangjiang Hi-Tech (张江高科, L2)",
+        "cluster_id": "GEO_TIER1_ZHANGJIANG",
+        "domain_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+        "trl_observed": 9,
+        "institution_name": "Shanghai Zhangjiang Hi-Tech Park Development Co., Ltd. (张江高科, 600895.SH)",
+        "notes": "Zhangjiang Hi-Tech Park — станция зелёной ветки шанхайского метро (Line 2) в Новом районе Пудун, Шанхай. Рядом проходят также станции Jinke Road и Guanglan Road, а центр технопарка дополнительно обслуживает линия 13. На станции расположен Технопарк Zhangjiang\nЭто один из крупнейших научно-технических парков Китая, его часто называют «кремниевой долиной Китая». \n\nРасположение: район Пудун, восточный Шанхай; изначально занимал около 25 кв. км, а в рамках проекта Zhangjiang Science City расширен примерно до 95 кв. км с планами роста до 220 кв. км. \n\nОснован в июле 1992 года по решению Госсовета КНР. \n\nСпециализация: биотехнологии и фармацевтика, полупроводники и микроэлектроника, программное обеспечение и информационные технологии. \n\nМасштаб: сегодня здесь более 18 000 компаний, включая 53 региональные штаб-квартиры транснациональных корпораций — например, SMIC, Huahong Group, Roche, MicroPort и Hutchmed. Доходы от индустрии микросхем в 2022 году составили около 201 млрд юаней — две трети всей выручки Шанхая по этому сегменту. \n\nНаука: в парке 440 исследовательских институтов разного уровня (в том числе центр синхротронного излучения и центр изучения белков) и почти 20 университетов, включая ShanghaiTech University. \n\nОператор парка — компания Zhangjiang Hi-Tech\nАкционерное общество Shanghai Zhangjiang Hi-Tech Park Development Co., Ltd. (тикер 600895 на Шанхайской фондовой бирже, основано в 1996 году) — девелопер и оператор парка. Компания занимается:\n1. Застройкой, управлением и сдачей в аренду площадей научно-промышленного парка; \n2. Инвестициями в высокотехнологичные проекты: биомедицину, телеком, инфраструктуру; \n3. Инкубацией стартапов и сервисами для инновационных компаний.\n\nКомпания взаимодействует с технологиями от ранних прототипов до серийного производства.\n1. Бизнес-инкубатор \"895\" (TRL2-5) На этом этапе поддерживаются стартапы с готовой концепцией, лабораторными макетами и первыми экспериментальными образцами в сферах ИИ, полупроводников и биомедицины.\n2. Венчурные и прямые инвестиции (TRL 4-7) Инвестиционные фонды компании вкладываются в технологические команды, которые уже протестировали прототипы в моделируемой или рабочей среде и готовятся к масштабированию.\n3. Индустриальные парки и резиденты (TRL 7-9) Готовые лаборатории, офисы и производственные площадки сдаются в аренду крупным высокотехнологичным компаниям (включая резидентов рынка STAR Market), выпускающим коммерческую продукцию.",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Михайленко Терпугова Смыслова Монина Кондратенко Вохидова.json"
+      },
+      {
+        "id": "OBS-1796008708887-745",
+        "timestamp": "2026-11-30T03:18:28.887Z",
+        "station_id": "ST_ZHONGKE",
+        "station_name": "Zhongke Road / SHINE (中科路, L13)",
+        "cluster_id": "GEO_TIER1_ZHANGJIANG",
+        "domain_id": "DOMAIN_01_PHOTONICS_MEGASCIENCE",
+        "trl_observed": 3,
+        "institution_name": "SHINE XFEL / SSRF Phase II / ShanghaiTech University (上海光源・上海科技大学)",
+        "notes": "Название написано верно, это станция 13 линии Шанхайского метро, расположенная в Пудуне. Станция находится на ранних стадиях разработки. Старый трамвай Чжанцзяна закрыт с 2023 года. Это абсолютно верно-трамвайная линия Чжанцзян была официально закрыта 1 июня 2023 года, ее заменил автобусный маршрут Pudong112.\nВход действительно по паспорту или кьюаркоду. Для входа действительно требуется предварительная регистрация. Согласно актуальным правилам, посетителям необходимо заполнить заявку через официальный WEChat-аккаунт университета и при входе предъявить кьюаркод и документ, удостоверяющий личность.  Это режимный объект(кампус ShanghaiTech\\научные центры), просто так не пройти. \nНаучные установки(SSRF и  SHINE): этот режимные объекты. Для входа на территорию ускорителей и лабораторий требуется оформление пропусков и предварительная регистрация.\nShine: в приложении указано \"3,1-км сверхпроводящий XFEL (8 ГэВ)\". На самом деле, длина установки не является фиксированной цифрой в 3,1 км, а энергия 8 ГэВ- это проекная мощность, которая будет достигнута после полного завершения строительства (ожидается к концу 2027 года). На данный момент была достигнута энергия 4 ГэВ на первом этапе и была получена первая генерация лазерного излучения.\nSSRF: Указано \"34 линии\". Это устаревши данные. Шанхайский источник синхротронного излучения располагает 38 линиями и 55 экспериментальными станциями, открытыми для пользователей.\nСтанция была открыта 30 декабря 2018 года вместе со второй и третьей очередями 13-й линии. Это подземная станция островного типа расположена в районе Пудун на пересечении улиц Чжункэ и Цзинькэ. \nОткрыто 4 выхода. Выходы 4 и 5 ведут прямо в сторону Шанхайского технологического университета. \nС декабря 2025 года станция напрямую соединена с новым тц \"Luyue Tiandi\", что удобно для покупок и питания.",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "любивая мешкова.json"
+      },
+      {
+        "id": "OBS-1796010522769-672",
+        "timestamp": "2026-11-30T03:48:42.768Z",
+        "station_id": "ST_GUANGLAN",
+        "station_name": "Guanglan Road / 895 Incubator (广兰路, L2)",
+        "cluster_id": "GEO_TIER1_ZHANGJIANG",
+        "domain_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+        "trl_observed": 5,
+        "institution_name": "Zhangjiang Hi-Tech 895 Incubator (张江高科895孵化基地)",
+        "notes": "Guanglan Road — станция второй линии Шанхайского метро в районе Пудун, расположенная на Zuchongzhi Road. Соседние станции — Jinke Road и Tangzhen. Связанный объект — Zhangjiang Hi-Tech 895 Incubator, технологический бизнес-инкубатор. В официальном каталоге указаны адреса: Zuchongzhi Road, 2305, корпус B; Shengxia Road, 560 и 570.\n\nДеятельность организации\n\nОсновные направления: интегральные микросхемы, кремниевая фотоника и интеллектуальные вычислительные чипы. Инкубатор поддерживает стартапы, привлечение инвестиций и коммерциализацию разработок. Компания Shanghai Zhangjiang Hi-Tech Park Development Co., Ltd. (биржевой код 600895) развивает инновационную инфраструктуру. В декабре 2025 года инкубатор включён в перечень высококачественных инкубаторов Шанхая. 28 мая 2026 года завершилась специализированная программа поддержки стартапов в области кремниевой фотоники.\n\nВыявленные неточности\n\n1. Название Zhangjiang 895 Silicon Photonics Base отличается от официального Zhangjiang Hi-Tech 895 Incubator. Необходимо уточнить, обозначает ли карта отдельную площадку или весь инкубатор.\n\n2. Описание специализации неполное: помимо фотоники, развиваются интегральные микросхемы и вычислительные чипы.\n\n3. Расстояние 800 м от выходов 1/2 не подтверждено для конкретного корпуса.\n\n4. Обязательный паспортный контроль, QR-регистрация WeChat и свободный доступ в выставочные зоны не подтверждены.\n\n5. TRL 3–5 не подтверждён для всего инкубатора: разные проекты имеют разные стадии зрелости.\n\n6. Оценка риска Neijuan 4/10 требует документального обоснования.\n\nВывод\n\nСуществование станции и инкубатора подтверждено. Предлагается уточнить название, специализацию, адрес и условия доступа. Числовые оценки TRL и IDE не изменяются без доказательств. Проверка дистанционная; посещение, интервью и проверка маршрута в Amap не проводились.",
+        "access_checkpoint_status": "mixed",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Лих Фетисова.json"
+      },
+      {
+        "id": "OBS-1796009585193-211",
+        "timestamp": "2026-11-30T03:33:05.193Z",
+        "station_id": "ST_KANGXIN",
+        "station_name": "Kangxin Hwy / Gene Island (康新公路, L11)",
+        "cluster_id": "GEO_TIER2_KANGQIAO",
+        "domain_id": "DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING",
+        "trl_observed": 4,
+        "institution_name": "Shanghai Synthetic Biology Innovation Center (Zhangjiang Gene Island / 张江基因岛)",
+        "notes": "Анализ объекта № 8 — Shanghai Synthetic Biology Center (Zhangjiang Gene Island)\n\n1. Выявленные ошибки и неточности\n\n1.1. Закрытый периметр (CAS / Гостайна). Принадлежность учреждения к Китайской академии наук не означает, что проводимые исследования связаны с государственной тайной. Ограничение доступа может объясняться требованиями биобезопасности, конфиденциальности и защиты интеллектуальной собственности. Корректнее использовать формулировку «научно-исследовательский объект с контролируемым доступом».\n\n1.2. Паспорт РФ. Правильнее указать действительный заграничный паспорт иностранного посетителя независимо от его гражданства. Утверждение о регистрации паспортных данных в журнале PSB требует подтверждения, поскольку учреждение может использовать собственную систему регистрации.\n\n1.3. Официальное приглашение. Организацией международных научных визитов могут заниматься не только директор института или руководитель лаборатории, но и международный отдел. Обязательное наличие круглой печати необходимо уточнить у принимающей стороны.\n\n1.4. Фото- и видеосъёмка. Упоминание оптических трактов и вакуумных насосов больше характерно для учреждений физико-технического профиля. Для центра синтетической биологии целесообразнее указать ограничения на фотографирование биологических образцов, лабораторного оборудования, экспериментальных установок и неопубликованной научной документации.\n\n1.5. Информационная безопасность. Обязательное декларирование ноутбука и ограничения на использование VPN не являются универсальными требованиями для всех научных учреждений Китая. Необходимо учитывать внутренний регламент конкретной организации.\n\n1.6. Руководство центра. Чжао Гопин является известным китайским специалистом в области молекулярной биологии, геномики и синтетической биологии. Однако его актуальная должность, официальное название центра, адрес и организационная принадлежность требуют дополнительной проверки.\n\n1.7. TRL 1–4. Уровень технологической готовности характеризует степень развития конкретной технологии. Поскольку научный центр может одновременно заниматься фундаментальными и прикладными исследованиями, присваивать всему учреждению единый диапазон TRL некорректно.\n\n1.8. Риск Neijuan 5/10. Термин Neijuan обозначает чрезмерную внутреннюю конкуренцию. В научной среде она может проявляться в борьбе за финансирование, публикации и профессиональное продвижение. Оценка 5/10 является недостаточно обоснованной без указания критериев и методики расчёта.\n\n2. Рекомендуемые дополнения\n\n2.1. Биологическая безопасность. Добавить информацию о необходимости соблюдения санитарных норм и правил посещения лабораторий.\n\n2.2. Средства индивидуальной защиты. Указать необходимость использования лабораторных халатов, защитных очков и других средств защиты согласно требованиям учреждения.\n\n2.3. Научная этика. Отразить принципы ответственного использования биотехнологий и соблюдения международных норм научного сотрудничества.\n\n2.4. Интеллектуальная собственность. Указать необходимость соблюдения конфиденциальности неопубликованных исследований и технологических разработок.\n\n2.5. Международное сотрудничество. Дополнить описание информацией об образовательных программах, научных стажировках и совместных исследовательских проектах.\n\n2.6. Официальные сведения. Добавить сайт учреждения, контакты международного отдела и дату последней проверки информации.\n\n3. Исправленное описание объекта\n\nShanghai Synthetic Biology Center — научно-исследовательский центр, профиль которого связан с синтетической биологией, клеточными фабриками, белковым дизайном и технологиями биопроизводства.\n\nК перспективным направлениям деятельности относятся разработка экологически устойчивых биоматериалов, изучение клеточных процессов, биоинформатика и внедрение научных разработок в промышленность.\n\nОсобое значение имеет взаимодействие фундаментальной науки с промышленными предприятиями дельты Янцзы, которое создаёт условия для коммерциализации биотехнологических разработок. Посещение центра необходимо предварительно согласовывать с принимающей организацией, соблюдая установленные требования биологической и информационной безопасности.\n\n4. Заключение\n\nНа наш взгляд, основным недостатком исходного описания является смешение требований режимных объектов физико-технического профиля с особенностями биотехнологических учреждений.\n\nСледует уделить больше внимания научной специализации центра, биобезопасности, международному сотрудничеству и промышленному применению разработок. Неподтверждённые сведения необходимо уточнить по официальным источникам. Данный анализ носит предварительный характер.",
+        "access_checkpoint_status": "restricted",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Мельничук Захаров Бутырин.json"
+      },
+      {
+        "id": "OBS-1796009171891-626",
+        "timestamp": "2026-11-30T03:26:11.891Z",
+        "station_id": "ST_TONGJI",
+        "station_name": "Tongji University (同济大学, L10/L18)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_03_EMBODIED_AI_ROBOTICS",
+        "trl_observed": 1,
+        "institution_name": "[INFRA/LOGISTICS] Tongji University — Siping Campus Checkpoint (同济大学四平路校区)",
+        "notes": "Фактический район: Yangpu District\nТип объекта: Инфраструктура / КПП кампуса (TRL: N/A)\n\nВход и статус: Вход №1 (главный вход на Siping Rd) указан верно, это действительно главный вход в кампус Сыпинлу. Текущая информация о том, что это открытая территория (Свободный доступ / Открытая территория) соответствует действительности.\n• Свободный вход (КПП): Для общественности вход на территорию кампуса Сыпинлу сейчас действительно свободный (с 6:30 до 22:00), но при себе нужно иметь паспорт или другое удостоверение личности для сканирования на турникете.\n• Лабораторный контур: Информация о том, что вход в исследовательские корпуса защищен турникетами со СКУД, также верна — это стандартная практика для учебных и научных зданий.\n• Фраза для навигации: Китайская фраза для навигации «请问公共参观区在哪个方向?» переведена корректно.",
+        "access_checkpoint_status": "open",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "Чернышов Пиксаев Дудин Макарьев.json"
       }
     ]
   }

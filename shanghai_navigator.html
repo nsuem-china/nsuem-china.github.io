@@ -666,6 +666,81 @@
       margin: 10px 0;
     }
 
+    /* FIELD OBSERVATION LOGGER UX & VALIDATION */
+    .field-error-msg {
+      display: none;
+      color: #fca5a5;
+      font-size: 11px;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .field-control-invalid,
+    .benchmark-select:user-invalid,
+    .benchmark-select[aria-invalid="true"] {
+      border-color: #ef4444 !important;
+      background-color: rgba(239, 68, 68, 0.08) !important;
+    }
+    .field-control-invalid + .field-error-msg,
+    .benchmark-select:user-invalid + .field-error-msg,
+    .benchmark-select[aria-invalid="true"] + .field-error-msg {
+      display: block;
+    }
+    .obs-anchor-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+    .obs-anchor-chip {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      border-radius: 4px;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .obs-anchor-chip:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+    .obs-mode-fieldset {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 0 0 10px 0;
+      background: rgba(15, 23, 42, 0.35);
+    }
+    .obs-mode-fieldset legend {
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      padding: 0 4px;
+    }
+    .obs-mode-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .obs-mode-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .btn[disabled],
+    .btn[aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.6);
+    }
+
     /* PRINT TO PDF OPTIMIZATION */
     @media print {
       body { background: #fff !important; color: #000 !important; }
@@ -1220,31 +1295,35 @@
       <!-- TAB 1: FIELD OBSERVATIONS -->
       <div id="field-tab-content-observations">
         <!-- Observation entry form -->
-        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:14px;">
-          <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+        <form id="obs-entry-form" novalidate onsubmit="event.preventDefault(); saveCurrentFieldObservation();" style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:14px;">
+          <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
             <span>➕ Новая полевая запись (на станции или объекте)</span>
             <span id="field-station-indicator" style="font-size:11px; color:var(--text-muted);">Станция не выбрана</span>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:10px;">
             <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Станция метро (Транспортный шлюз):</label>
-              <select id="obs-input-station" class="benchmark-select" style="width:100%; max-width:none;" onchange="onObsStationChange()">
+              <label for="obs-input-station" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Станция метро (Транспортный шлюз):</label>
+              <select id="obs-input-station" name="station_id" class="benchmark-select" style="width:100%; max-width:none;" onchange="onObsStationChange()">
                 <option value="ST_ZHANGJIANG_HT">Zhangjiang Hi-Tech (张江高科, L2)</option>
                 <option value="ST_ZHONGKE">Zhongke Road / SHINE (中科路, L13)</option>
-                <option value="ST_JINKE">Jinke Road / BCI (金科路, L2)</option>
-                <option value="ST_GUANGLAN">Guanglan Road / Fab (广兰路, L2)</option>
+                <option value="ST_JINKE">Jinke Road / Unisoc &amp; OmniVision (金科路, L2)</option>
+                <option value="ST_GUANGLAN">Guanglan Road / 895 Incubator (广兰路, L2)</option>
+                <option value="ST_LONGYANG">Longyang Road / Pudong Hub (龙阳路, L2/7/16/18)</option>
                 <option value="ST_DISHUI">Dishui Lake / Lingang (滴水湖, L16)</option>
                 <option value="ST_JIADING_XC">Jiading Xincheng / SINAP (嘉定新城, L11)</option>
                 <option value="ST_JIADING_N">Jiading North / SIOM (嘉定北, L11)</option>
                 <option value="ST_CHANGSHU">Changshu Road / Huashan (常熟路, L7)</option>
-                <option value="ST_XUJIAHUI">Xujiahui / AI Lab (徐家汇, L1/9/11)</option>
+                <option value="ST_JIAODA">Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)</option>
+                <option value="ST_XUJIAHUI">Xujiahui / Tech Hub (徐家汇, L1/9/11)</option>
+                <option value="ST_ZHAOJIABANG">Zhaojiabang Rd / CAS Yueyang 320 (肇嘉浜路, L7/L9)</option>
+                <option value="ST_ZHONGSHAN">Zhongshan Park / SIMIT CAS (中山公园, L2)</option>
                 <option value="ST_YUNJIN">Yunjin Road / West Bund AI (云锦路, L11)</option>
-                <option value="ST_JIANCHUAN">Jianchuan Road / NeoBay (剑川路, L5)</option>
-                <option value="ST_DONGCHUAN">Dongchuan Road / SJTU (东川路, L5)</option>
+                <option value="ST_JIANCHUAN">Jianchuan Road / NeoBay HH70 (剑川路, L5)</option>
+                <option value="ST_DONGCHUAN">Dongchuan Road / SJTU Minhang (东川路, L5)</option>
                 <option value="ST_KANGQIAO">Kangqiao / Robotics (康桥, L18)</option>
-                <option value="ST_KANGXIN">Kangxin Hwy / Medical (康新公路, L11)</option>
-                <option value="ST_TONGJI">Tongji University (同济大学, L10)</option>
+                <option value="ST_KANGXIN">Kangxin Hwy / Gene Island (康新公路, L11)</option>
+                <option value="ST_TONGJI">Tongji University (同济大学, L10/L18)</option>
                 <option value="ST_FUDAN">Fudan University (复旦大学, L18)</option>
                 <option value="ST_HONGQIAO">Hongqiao Hub / HSR (虹桥火车站, L2/10)</option>
                 <option value="ST_HSR_HANGZHOU">Hangzhou East HSR (杭州东站)</option>
@@ -1254,10 +1333,10 @@
             </div>
 
             <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Пространственный кластер:</label>
-              <select id="obs-input-cluster" class="benchmark-select" style="width:100%; max-width:none;">
+              <label for="obs-input-cluster" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Пространственный кластер:</label>
+              <select id="obs-input-cluster" name="cluster_id" class="benchmark-select" style="width:100%; max-width:none;">
                 <option value="GEO_TIER1_ZHANGJIANG">Чжанцзян (Zhangjiang, Tier 1)</option>
-                <option value="GEO_TIER1_XUHUI">Сюйхуэй (Xuhui, Tier 1)</option>
+                <option value="GEO_TIER1_XUHUI">Сюйхуэй / Янпу — Академический пояс (Xuhui &amp; Yangpu, Tier 1)</option>
                 <option value="GEO_TIER1_JIADING">Цзядин (Jiading, Tier 1)</option>
                 <option value="GEO_TIER2_MINHANG">Минхан (Minhang / NeoBay, Tier 2)</option>
                 <option value="GEO_TIER2_KANGQIAO">Канцяо (Kangqiao Robotics, Tier 2)</option>
@@ -1269,31 +1348,33 @@
             </div>
 
             <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">DeepTech домен:</label>
-              <select id="obs-input-domain" class="benchmark-select" style="width:100%; max-width:none;">
+              <label for="obs-input-domain" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">DeepTech домен:</label>
+              <select id="obs-input-domain" name="domain_id" class="benchmark-select" style="width:100%; max-width:none;">
                 <option value="DOMAIN_01_PHOTONICS_MEGASCIENCE">D01: Фотонные мегаустановки (SSRF, SHINE, SEL)</option>
                 <option value="DOMAIN_02_SOVEREIGN_AI4S">D02: Суверенный AI4S и VLA-модели (Shanghai AI Lab)</option>
                 <option value="DOMAIN_03_EMBODIED_AI_ROBOTICS">D03: Воплощенный ИИ и андроиды (Канцяо / Zhiyuan)</option>
                 <option value="DOMAIN_04_NEXTGEN_DEEP_ENERGY">D04: Термояд и ядерная энергия (TMSR, Energy Singularity)</option>
                 <option value="DOMAIN_05_NEUROTECH_INVASIVE_BCI">D05: Инвазивные нейроинтерфейсы BCI (NeuroXess, Huashan)</option>
-                <option value="DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM">D06: Посткремниевые чипы и квант (SIMIT, USTC)</option>
-                <option value="DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING">D07: Синтетическая биология (SIAT, Gene Island)</option>
+                <option value="DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM">D06: Посткремниевые чипы и квант (SIMIT, SMIC, 895)</option>
+                <option value="DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING">D07: Синтетическая биология (Gene Island, BioBAY)</option>
               </select>
             </div>
 
             <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Организация / Лаборатория:</label>
-              <input type="text" id="obs-input-institution" class="benchmark-select" style="width:100%; max-width:none;" placeholder="напр. SIOM CAS, SHINE Beamline 4, NeuroXess" />
+              <label for="obs-input-institution" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Организация / Лаборатория: <span style="color:#fca5a5;">*</span></label>
+              <input type="text" id="obs-input-institution" name="institution_name" class="benchmark-select" style="width:100%; max-width:none;" placeholder="напр. SMIC Advanced Fab Cluster (中芯国际)" required aria-invalid="false" data-error="obs-institution-error" />
+              <div id="obs-institution-error" class="field-error-msg">Укажите конкретное название организации или выберите якорную ниже (заглушка запрещена).</div>
+              <div id="obs-anchor-chips" class="obs-anchor-chips" aria-label="Быстрая вставка якорной организации"></div>
             </div>
 
             <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Наблюдаемый TRL: <span id="obs-trl-val" style="color:#38bdf8; font-weight:700;">TRL 4</span></label>
-              <input type="range" id="obs-input-trl" min="1" max="9" value="4" style="width:100%;" oninput="document.getElementById('obs-trl-val').textContent = 'TRL ' + this.value;" />
+              <label for="obs-input-trl" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Наблюдаемый TRL: <span id="obs-trl-val" style="color:#38bdf8; font-weight:700;">TRL 4</span></label>
+              <input type="range" id="obs-input-trl" name="trl_observed" min="1" max="9" value="4" style="width:100%;" oninput="document.getElementById('obs-trl-val').textContent = 'TRL ' + this.value;" />
             </div>
 
             <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Статус КПП / Допуск:</label>
-              <select id="obs-input-access" class="benchmark-select" style="width:100%; max-width:none;">
+              <label for="obs-input-access" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Статус КПП / Допуск:</label>
+              <select id="obs-input-access" name="access_checkpoint_status" class="benchmark-select" style="width:100%; max-width:none;">
                 <option value="open">🟢 Открытый (open — свободный проход)</option>
                 <option value="mixed" selected>🟡 Смешанный (mixed — регистрация/бейдж)</option>
                 <option value="restricted">🔴 Закрытый (restricted — спецпропуск / CAS)</option>
@@ -1301,48 +1382,67 @@
             </div>
           </div>
 
-          <!-- 4-step checklist -->
+          <!-- Verification mode switch (remote_osint vs onsite_field) -->
+          <fieldset class="obs-mode-fieldset">
+            <legend>Режим проверки объекта (Verification Mode):</legend>
+            <div class="obs-mode-options">
+              <label class="obs-mode-option" for="obs-mode-remote">
+                <input type="radio" id="obs-mode-remote" name="obs-verification-mode" value="remote_osint" checked onchange="onVerificationModeChange()" />
+                <span>🌐 Дистанционная проверка (remote_osint — кабинетный OSINT)</span>
+              </label>
+              <label class="obs-mode-option" for="obs-mode-onsite">
+                <input type="radio" id="obs-mode-onsite" name="obs-verification-mode" value="onsite_field" onchange="onVerificationModeChange()" />
+                <span>📍 Очный визит (onsite_field — КПП и полевое интервью)</span>
+              </label>
+            </div>
+            <div id="obs-mode-hint" style="font-size:10.5px; color:var(--text-muted); margin-top:5px;">
+              При дистанционной проверке (remote_osint) отмечайте шаги 1–4 ниже только по тем фактам, которые реально проверены по источникам.
+            </div>
+          </fieldset>
+
+          <!-- 4-step checklist (honest defaults: all false) -->
           <div style="background:rgba(0,0,0,0.2); border:1px solid var(--border); border-radius:6px; padding:8px 10px; margin-bottom:10px;">
             <div style="font-size:11px; font-weight:700; color:#cbd5e1; margin-bottom:6px;">
-              Алгоритм Лю Лихуа — Даниловича (2026):
+              Алгоритм Лю Лихуа — Даниловича (2026) — отмечайте только выполненные шаги:
             </div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:6px; font-size:11.5px;">
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="obs-chk-step1" checked /> Шаг 1: Фильтр витрины (Showroom)
+              <label for="obs-chk-step1" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="obs-chk-step1" name="step1_showroom_filter" /> Шаг 1: Фильтр витрины (Showroom)
               </label>
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="obs-chk-step2" checked /> Шаг 2: Стресс-тест субсидий (IDE A)
+              <label for="obs-chk-step2" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="obs-chk-step2" name="step2_subsidy_stress_test" /> Шаг 2: Стресс-тест субсидий (IDE A)
               </label>
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="obs-chk-step3" checked /> Шаг 3: Тест на Neijuan / Lock-in
+              <label for="obs-chk-step3" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="obs-chk-step3" name="step3_neijuan_test" /> Шаг 3: Тест на Neijuan / Lock-in
               </label>
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="obs-chk-step4" /> Шаг 4: Ханчжоу-бенчмарк (Anti-IDE)
+              <label for="obs-chk-step4" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="obs-chk-step4" name="step4_hangzhou_benchmark" /> Шаг 4: Ханчжоу-бенчмарк (Anti-IDE)
               </label>
             </div>
           </div>
 
           <!-- Notes textarea -->
           <div style="margin-bottom:10px;">
-            <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Полевые заметки и фактологические наблюдения:</label>
-            <textarea id="obs-input-notes" class="benchmark-select" style="width:100%; max-width:none; height:60px; font-family:inherit; resize:vertical;" placeholder="Опишите наблюдаемые технологические факты, происхождение алгоритма, наличие коммерческих заказчиков, условия допуска..."></textarea>
+            <label for="obs-input-notes" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Полевые заметки и фактологические наблюдения: <span style="color:#fca5a5;">*</span></label>
+            <textarea id="obs-input-notes" name="notes" class="benchmark-select" style="width:100%; max-width:none; height:64px; font-family:inherit; resize:vertical;" placeholder="Опишите наблюдаемые технологические факты, условия допуска КПП, ссылки на источники..." required aria-invalid="false" data-error="obs-notes-error"></textarea>
+            <div id="obs-notes-error" class="field-error-msg">Добавьте фактологическое описание наблюдения или проверки КПП (минимум 5 символов).</div>
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <label style="font-size:11.5px; color:#fca5a5; display:flex; align-items:center; gap:6px; cursor:pointer;">
-              <input type="checkbox" id="obs-chk-compliance" checked />
+            <label for="obs-chk-compliance" style="font-size:11.5px; color:#fca5a5; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="obs-chk-compliance" name="compliance_confirmed" checked />
               <span>🛡️ Подтверждаю соблюдение «Шаг 0» (0 шильдиков, 0 yield, 0 скрейпинга)</span>
             </label>
-            <button class="btn btn-green" onclick="saveCurrentFieldObservation()" style="padding:6px 14px;">💾 Сохранить наблюдение</button>
+            <button type="submit" class="btn btn-green" style="padding:6px 14px;">💾 Сохранить наблюдение</button>
           </div>
-        </div>
+        </form>
 
         <!-- Saved observations list -->
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <div style="font-size:13px; font-weight:700; color:#f1f5f9;">
             📋 Сохраненные наблюдения (<span id="obs-counter">0</span>)
           </div>
-          <button class="btn btn-danger" onclick="clearAllFieldObservations()" style="padding:3px 8px; font-size:11px;">Очистить все</button>
+          <button type="button" class="btn btn-danger" onclick="clearAllFieldObservations()" style="padding:3px 8px; font-size:11px;">Очистить все</button>
         </div>
 
         <div id="obs-list-container" style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto; padding-right:4px;">
@@ -1424,12 +1524,13 @@
       <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div style="font-size:11.5px; color:var(--text-muted);" id="field-footer-status">
           Автономное локальное хранение (Safe-by-Design Offline-First)
+          <div id="obs-export-empty-hint" style="color:#fbbf24; margin-top:2px;">⚠️ Для экспорта JSON-патча сначала сохраните хотя бы одно наблюдение.</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-green" onclick="exportFieldObservationsMarkdown()">📄 Экспорт .MD</button>
-          <button class="btn" style="border-color:#06b6d4; color:#67e8f9;" onclick="exportFieldObservationsJsonPatch()">🩹 Патч .JSON</button>
-          <button class="btn" onclick="exportFieldBackup()">💾 Бэкап</button>
-          <button class="btn" onclick="closeModal('modal-field-logger')">Закрыть</button>
+          <button type="button" class="btn btn-green" onclick="exportFieldObservationsMarkdown()">📄 Экспорт .MD</button>
+          <button type="button" id="btn-export-json-patch" class="btn" style="border-color:#06b6d4; color:#67e8f9;" onclick="exportFieldObservationsJsonPatch()" disabled aria-disabled="true" title="Сначала сохраните хотя бы одно наблюдение">🩹 Патч .JSON</button>
+          <button type="button" class="btn" onclick="exportFieldBackup()">💾 Бэкап</button>
+          <button type="button" class="btn" onclick="closeModal('modal-field-logger')">Закрыть</button>
         </div>
       </div>
     </div>
@@ -1451,7 +1552,7 @@
         { node_id: "GEO_TIER1_XUHUI", short_name: "Сюйхуэй (Xuhui)", tier_code: "TIER1", tier: "Tier 1: Генераторы физики и алгоритмического фронтира (TRL 1–3)", district: "Xuhui (Сюйхуэй, West Bund & ул. Юэян)", city: "Shanghai", x: 280, y: 195, functional_role: "Столица суверенного ИИ, фундаментальной нейробиологии клетки и кортикальных нейроинтерфейсов", anchor_institutions: ["Shanghai AI Laboratory (West Bund)", "Shanghai Qizhi Institute (Яо Цичжи)", "CAS CEBSIT (Институт нейронаук / ул. Юэян 320)", "CAS CEMCS (Молекулярная биология клетки / ул. Юэян 320)", "Huashan Hospital Neurosurgery Clinical Center", "Fudan University Medical College"], score_profile: { trl_focus: [1, 3], density_frontier: 10, death_valley_conversion: 7, showroom_noise: 2, ide_strength: 8, risk_neijuan: 4, risk_chokepoints: 8, visit_priority: 10 } },
         { node_id: "GEO_TIER1_ZHANGJIANG", short_name: "Чжанцзян (Zhangjiang)", tier_code: "TIER1", tier: "Tier 1: Генераторы физики и алгоритмического фронтира (TRL 1–3)", district: "Pudong / Zhangjiang Science City (Чжанцзян)", city: "Shanghai", x: 425, y: 185, functional_role: "Фотонный комплекс Mega-Science, кремниевая фотоника, пилотные полупроводниковые линии и ИИ-фармакология", anchor_institutions: ["SSRF Phase II (Шанхайский синхротрон)", "SHINE (3.1 км XFEL) & SEL (100 ПВт лазер)", "SARI CAS & ShanghaiTech University Campus", "Zhangjiang 895 Silicon Photonics Incubator", "Zhangjiang Gene Island (Центр синтибиологии)", "Zhangjiang AI Island"], score_profile: { trl_focus: [1, 4], density_frontier: 10, death_valley_conversion: 9, showroom_noise: 5, ide_strength: 10, risk_neijuan: 5, risk_chokepoints: 10, visit_priority: 10 } },
         { node_id: "GEO_TIER1_JIADING", short_name: "Цзядин (Jiading)", tier_code: "TIER1", tier: "Tier 1: Генераторы физики и алгоритмического фронтира (TRL 1–3)", district: "Jiading (Цзядин)", city: "Shanghai", x: 215, y: 90, functional_role: "Тяжелая прецизионная оптика, мощные лазеры и ядерная энергетика IV поколения", anchor_institutions: ["SIOM CAS (Институт оптики и точной механики)", "SINAP CAS (Ториевые жидкосолевые реакторы TMSR)", "SICCAS CAS (Институт керамики и кристаллов)"], score_profile: { trl_focus: [1, 4], density_frontier: 10, death_valley_conversion: 6, showroom_noise: 4, ide_strength: 9, risk_neijuan: 2, risk_chokepoints: 9, visit_priority: 9 } },
-        { node_id: "GEO_TIER2_MINHANG", short_name: "Миньхан (Grand NeoBay)", tier_code: "TIER2", tier: "Tier 2: Инженерия долины смерти и университетский трансфер (TRL 4–6)", district: "Minhang (Миньхан / Grand NeoBay 大零号湾)", city: "Shanghai", x: 255, y: 285, functional_role: "Сквозной академический трансфер, университетские deep-tech спин-оффы, коммерческий HTS-термояд и робототехника", anchor_institutions: ["Grand NeoBay Global Sci-Tech Innovation Center", "Shanghai Jiao Tong University (SJTU Main Campus)", "East China Normal University (ECNU Science Park)", "Energy Singularity HQ & HH70 Tokamak Testbed", "SJTU Robotics & Smart Manufacturing Institute"], score_profile: { trl_focus: [3, 6], density_frontier: 8, death_valley_conversion: 9, showroom_noise: 4, ide_strength: 8, risk_neijuan: 5, risk_chokepoints: 7, visit_priority: 9 } },
+        { node_id: "GEO_TIER2_MINHANG", short_name: "Миньхан (Grand NeoBay)", tier_code: "TIER2", tier: "Tier 2: Инженерия долины смерти и университетский трансфер (TRL 4–6)", district: "Minhang (Миньхан / Grand NeoBay 大零号湾)", city: "Shanghai", x: 255, y: 285, functional_role: "Сквозной академический трансфер, университетские deep-tech спин-оффы, коммерческий HTS-термояд и робототехника", anchor_institutions: ["Grand NeoBay Global Sci-Tech Innovation Center", "Shanghai Jiao Tong University (SJTU Main Campus)", "SJTU Institute of Medical Robotics (800 Dongchuan Rd)", "East China Normal University (ECNU Science Park)", "Energy Singularity HQ & HH70 Tokamak Testbed", "SJTU Robotics & Smart Manufacturing Institute"], score_profile: { trl_focus: [3, 6], density_frontier: 8, death_valley_conversion: 9, showroom_noise: 4, ide_strength: 8, risk_neijuan: 5, risk_chokepoints: 7, visit_priority: 9 } },
         { node_id: "GEO_TIER2_KANGQIAO", short_name: "Канцяо (Robotics)", tier_code: "TIER2", tier: "Tier 2: Инженерия долины смерти и университетский трансфер (TRL 4–6)", district: "Pudong / Kangqiao & Jinqiao (Канцяо - Долина роботов)", city: "Shanghai", x: 410, y: 265, functional_role: "Полигон воплощенного интеллекта, симуляции Sim2Real, сертификация и серийное прототипирование антропоморфных систем", anchor_institutions: ["National Humanoid Robotics Innovation Center", "Fourier Intelligence Global HQ", "AgiBot R&D Base", "SafeVerse Simulation Ground"], score_profile: { trl_focus: [4, 6], density_frontier: 4, death_valley_conversion: 9, showroom_noise: 8, ide_strength: 9, risk_neijuan: 10, risk_chokepoints: 7, visit_priority: 7 } },
         { node_id: "GEO_TIER3_LINGANG", short_name: "Линьган (Lingang MRL)", tier_code: "TIER3", tier: "Tier 3: Производственная макромашина MRL (TRL 7–9)", district: "Lingang Special Area (Линьган)", city: "Shanghai", x: 565, y: 325, functional_role: "Индустриальная витрина масштабирования: крупносерийные фабы, авиастроение, тяжелое энергомашиностроение", anchor_institutions: ["SMIC 12-inch Advanced Fab Base", "COMAC C919 Final Assembly Base", "Tesla Gigafactory 3", "Commercial Fusion Engineering Base"], score_profile: { trl_focus: [7, 9], density_frontier: 2, death_valley_conversion: 5, showroom_noise: 10, ide_strength: 10, risk_neijuan: 8, risk_chokepoints: 8, visit_priority: 3 } },
         { node_id: "GEO_EXTERNAL_HANGZHOU", short_name: "Ханчжоу (Anti-IDE)", tier_code: "EXT", tier: "External Delta Ring: Рыночная контрольная группа (Anti-IDE Benchmark)", district: "Hangzhou (Ханчжоу / Dream Town & Westlake)", city: "Hangzhou", x: 95, y: 335, functional_role: "Контрольная группа против госкапитализма Шанхая: частные прорывы AGI, независимая робототехника и частные институты", anchor_institutions: ["Westlake University (Частный исследовательский вуз, Ши Игун)", "DeepSeek / High-Flyer AI HQ (Лян Вэньфэн)", "Alibaba DAMO Academy & Qwen Lab", "Unitree Robotics HQ (Шагающие и гуманоидные роботы)", "BrainCo (Неинвазивные BCI-системы)"], score_profile: { trl_focus: [1, 6], density_frontier: 8, death_valley_conversion: 9, showroom_noise: 7, ide_strength: 5, risk_neijuan: 7, risk_chokepoints: 7, visit_priority: 9 } },
@@ -1470,7 +1571,7 @@
           name: "Тяжелая фотонная инфраструктура и физика экстремального света (TRL 1–3)",
           strategic_importance: "Создание уникальной исследовательской платформы атомарного разрешения для материаловедения, микроэлектроники и структурной биологии",
           geographic_anchors: ["GEO_TIER1_ZHANGJIANG", "GEO_TIER1_JIADING"],
-          key_facilities_and_actors: ["SHINE (3.1 км подземный сверхпроводящий XFEL на 8 ГэВ, SARI CAS / ShanghaiTech)", "SEL (Station of Extreme Light - 100-петаваттная лазерная станция, SIOM CAS)", "SSRF Phase II (34 пользовательские синхротронные линии)", "ShanghaiTech University School of Physical Science and Technology"],
+          key_facilities_and_actors: ["SHINE (сверхпроводящий XFEL: проектная энергия 8 ГэВ к концу 2027 г., текущий этап 4 ГэВ; SARI CAS / ShanghaiTech)", "SEL (Station of Extreme Light - 100-петаваттная лазерная станция, SIOM CAS)", "SSRF Phase II (38 линий и 55 экспериментальных станций)", "ShanghaiTech University School of Physical Science and Technology"],
           scores: { trl_range: [1, 3], ide_scores: { compression: 7, integration: 9, absorption: 10, composite_ide: 6.30 }, risk_scores: { neijuan: 1, chokepoint: 10, lock_in: 5, ip_friction: 6 } },
           ide_driver_manifestation: { compression: "Прямое подчинение управляющего комитета SHINE объединенному штабу Госсовета КНР и Мэрии Шанхая, параллельное возведение тоннелей и криокомплекса.", integration: "Физическое объединение пучков SSRF, рентгеновского лазера SHINE и чистых комнат кампуса ShanghaiTech в единый полигон.", absorption: "Полное государственное покрытие капитальных затрат мегапроекта (>10 млрд юаней) без коммерческих требований окупаемости." },
           hidden_counter_factors: { neijuan: "Отсутствие рыночного дублирования внутри Шанхая из-за сверхвысокого порога CAPEX, но конкуренция за гранты с синхротроном HEPS в Пекине.", chokepoints: "Критическая зависимость от сверхчистого ниобия для СВЧ-резонаторов, гелиевых криостатов (2K) и прецизионных дифракционных решеток.", lock_in: "Риск зацикливания на гигантских ускорителях при возникновении компактных лазерно-плазменных и квантовых методов зондирования.", ip_frictions: "Жесткий режим госсообственности на результаты измерений на пучках CAS и приоритет статей SCI над выделением приборных спин-оффов." },
@@ -3217,25 +3318,78 @@
     }
 
     // =========================================================================
-    // FIELD OBSERVATION LOGGER & COMPLIANCE LOGIC (MILESTONE 5)
+    // FIELD OBSERVATION LOGGER & COMPLIANCE LOGIC (MILESTONE 5 / HOTFIX 05-2)
     // =========================================================================
     let currentFieldTab = "observations";
+
+    function escapeObsHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function setObsFieldValidation(el, isValid, customMsg) {
+      if (!el) return;
+      el.setAttribute("aria-invalid", isValid ? "false" : "true");
+      el.classList.toggle("field-control-invalid", !isValid);
+      const errId = el.dataset?.error;
+      const errEl = errId ? document.getElementById(errId) : null;
+      if (errEl && customMsg) errEl.textContent = customMsg;
+      if (errId) {
+        if (isValid) el.removeAttribute("aria-describedby");
+        else el.setAttribute("aria-describedby", errId);
+      }
+    }
+
+    function bindObsFormValidation() {
+      const form = document.getElementById("obs-entry-form");
+      if (!form || form.dataset.bound === "1") return;
+      form.dataset.bound = "1";
+
+      const instEl = document.getElementById("obs-input-institution");
+      const notesEl = document.getElementById("obs-input-notes");
+
+      if (instEl) {
+        instEl.addEventListener("input", () => {
+          const val = instEl.value.trim();
+          if (val && val !== "CAS Lab / High-Tech Entity") {
+            setObsFieldValidation(instEl, true);
+          }
+        });
+        instEl.addEventListener("blur", () => {
+          const val = instEl.value.trim();
+          if (val === "CAS Lab / High-Tech Entity") {
+            setObsFieldValidation(instEl, false, "Заглушка «CAS Lab / High-Tech Entity» запрещена — укажите реальное название организации.");
+          }
+        });
+      }
+
+      if (notesEl) {
+        notesEl.addEventListener("input", () => {
+          if (notesEl.value.trim().length >= 5) {
+            setObsFieldValidation(notesEl, true);
+          }
+        });
+      }
+    }
 
     function initFieldLoggerModal() {
       if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
         window.fieldLogger = new FieldObservationLogger();
       }
+      bindObsFormValidation();
+
       const params = new URLSearchParams(window.location.search);
       const stParam = params.get("station");
-      if (stParam) {
-        const select = document.getElementById("obs-input-station");
-        if (select && Array.from(select.options).some(o => o.value === stParam)) {
-          select.value = stParam;
-          onObsStationChange();
-        }
-      } else {
-        onObsStationChange();
+      const select = document.getElementById("obs-input-station");
+      if (stParam && select && Array.from(select.options).some(o => o.value === stParam)) {
+        select.value = stParam;
       }
+      onObsStationChange();
+      onVerificationModeChange();
 
       switchFieldTab(currentFieldTab);
       renderFieldObservations();
@@ -3264,35 +3418,76 @@
       }
     }
 
+    function selectAnchorInstitution(anchorName) {
+      const instEl = document.getElementById("obs-input-institution");
+      if (!instEl) return;
+      instEl.value = anchorName;
+      setObsFieldValidation(instEl, true);
+      instEl.focus();
+    }
+
     function onObsStationChange() {
       const select = document.getElementById("obs-input-station");
       const indicator = document.getElementById("field-station-indicator");
       if (!select) return;
       const val = select.value;
       const text = select.options[select.selectedIndex]?.text || val;
-      if (indicator) indicator.textContent = text;
+
+      const meta = (typeof FieldObservationLogger !== "undefined" && typeof FieldObservationLogger.getStationMetadata === "function")
+        ? FieldObservationLogger.getStationMetadata(val)
+        : null;
+
+      if (indicator) {
+        indicator.textContent = meta?.actual_district ? `${text} • ${meta.actual_district}` : text;
+      }
 
       const clusterSelect = document.getElementById("obs-input-cluster");
-      if (clusterSelect) {
-        if (val.includes("ZHANGJIANG") || val.includes("ZHONGKE") || val.includes("JINKE") || val.includes("GUANGLAN")) {
-          clusterSelect.value = "GEO_TIER1_ZHANGJIANG";
-        } else if (val.includes("DISHUI")) {
-          clusterSelect.value = "GEO_TIER3_LINGANG";
-        } else if (val.includes("JIADING")) {
-          clusterSelect.value = "GEO_TIER1_JIADING";
-        } else if (val.includes("XUJIAHUI") || val.includes("YUNJIN") || val.includes("CHANGSHU")) {
-          clusterSelect.value = "GEO_TIER1_XUHUI";
-        } else if (val.includes("JIANCHUAN") || val.includes("DONGCHUAN")) {
-          clusterSelect.value = "GEO_TIER2_MINHANG";
-        } else if (val.includes("KANGQIAO") || val.includes("KANGXIN")) {
-          clusterSelect.value = "GEO_TIER2_KANGQIAO";
-        } else if (val.includes("HANGZHOU")) {
-          clusterSelect.value = "GEO_EXTERNAL_HANGZHOU";
-        } else if (val.includes("HEFEI")) {
-          clusterSelect.value = "GEO_EXTERNAL_HEFEI";
-        } else if (val.includes("SUZHOU")) {
-          clusterSelect.value = "GEO_EXTERNAL_SUZHOU";
-        }
+      if (clusterSelect && meta?.cluster_id) {
+        clusterSelect.value = meta.cluster_id;
+      }
+
+      const domainSelect = document.getElementById("obs-input-domain");
+      if (domainSelect && meta?.domain_id) {
+        domainSelect.value = meta.domain_id;
+      }
+
+      const accessSelect = document.getElementById("obs-input-access");
+      if (accessSelect && meta?.access_checkpoint_status) {
+        accessSelect.value = meta.access_checkpoint_status;
+      }
+
+      const instInput = document.getElementById("obs-input-institution");
+      const chipsWrap = document.getElementById("obs-anchor-chips");
+      if (instInput && meta?.anchor_institutions?.length) {
+        instInput.placeholder = `напр. ${meta.anchor_institutions[0]}`;
+      }
+      if (chipsWrap) {
+        chipsWrap.innerHTML = "";
+        (meta?.anchor_institutions || []).forEach((anchorName) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "obs-anchor-chip";
+          btn.textContent = `+ ${anchorName}`;
+          btn.title = "Подставить название организации";
+          btn.addEventListener("click", () => selectAnchorInstitution(anchorName));
+          chipsWrap.appendChild(btn);
+        });
+      }
+    }
+
+    function getSelectedVerificationMode() {
+      const checkedRadio = document.querySelector('input[name="obs-verification-mode"]:checked');
+      return checkedRadio && checkedRadio.value === "onsite_field" ? "onsite_field" : "remote_osint";
+    }
+
+    function onVerificationModeChange() {
+      const mode = getSelectedVerificationMode();
+      const hint = document.getElementById("obs-mode-hint");
+      if (!hint) return;
+      if (mode === "onsite_field") {
+        hint.textContent = "Режим очного визита (onsite_field): отметьте шаги 1–4, проверенные непосредственно на объекте или в интервью.";
+      } else {
+        hint.textContent = "При дистанционной проверке (remote_osint) отмечайте шаги 1–4 ниже только по тем фактам, которые реально проверены по источникам.";
       }
     }
 
@@ -3305,26 +3500,59 @@
       const stationName = stationSel ? stationSel.options[stationSel.selectedIndex]?.text : "Zhangjiang Hi-Tech";
 
       const clusterId = document.getElementById("obs-input-cluster")?.value || "GEO_TIER1_ZHANGJIANG";
-      const domainId = document.getElementById("obs-input-domain")?.value || "DOMAIN_01_PHOTONICS_MEGASCIENCE";
-      const institution = document.getElementById("obs-input-institution")?.value || "";
+      const domainId = document.getElementById("obs-input-domain")?.value || "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM";
+      const instEl = document.getElementById("obs-input-institution");
+      const notesEl = document.getElementById("obs-input-notes");
+
+      const institution = instEl ? instEl.value.trim() : "";
+      const notes = notesEl ? notesEl.value.trim() : "";
+
+      let firstInvalid = null;
+      if (!institution || institution === "CAS Lab / High-Tech Entity") {
+        setObsFieldValidation(
+          instEl,
+          false,
+          institution === "CAS Lab / High-Tech Entity"
+            ? "Заглушка «CAS Lab / High-Tech Entity» запрещена — укажите реальное название организации."
+            : "Укажите конкретное название организации или выберите якорную выше (заглушка запрещена)."
+        );
+        firstInvalid = firstInvalid || instEl;
+      } else {
+        setObsFieldValidation(instEl, true);
+      }
+
+      if (notes.length < 5) {
+        setObsFieldValidation(notesEl, false, "Добавьте фактологическое описание наблюдения или проверки КПП (минимум 5 символов).");
+        firstInvalid = firstInvalid || notesEl;
+      } else {
+        setObsFieldValidation(notesEl, true);
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        showIosToast("Заполните обязательные поля организации и заметок");
+        return;
+      }
+
       const trl = parseInt(document.getElementById("obs-input-trl")?.value || "4", 10);
       const accessStatus = document.getElementById("obs-input-access")?.value || "mixed";
-      const notes = document.getElementById("obs-input-notes")?.value || "";
+      const verificationMode = getSelectedVerificationMode();
 
-      const step1 = document.getElementById("obs-chk-step1")?.checked;
-      const step2 = document.getElementById("obs-chk-step2")?.checked;
-      const step3 = document.getElementById("obs-chk-step3")?.checked;
-      const step4 = document.getElementById("obs-chk-step4")?.checked;
-      const compliance = document.getElementById("obs-chk-compliance")?.checked;
+      const step1 = Boolean(document.getElementById("obs-chk-step1")?.checked);
+      const step2 = Boolean(document.getElementById("obs-chk-step2")?.checked);
+      const step3 = Boolean(document.getElementById("obs-chk-step3")?.checked);
+      const step4 = Boolean(document.getElementById("obs-chk-step4")?.checked);
+      const compliance = Boolean(document.getElementById("obs-chk-compliance")?.checked);
 
       const record = {
         station_id: stationId,
         station_name: stationName,
         cluster_id: clusterId,
         domain_id: domainId,
-        institution_name: institution || "CAS Lab / High-Tech Entity",
+        institution_name: institution,
         trl_observed: trl,
         access_checkpoint_status: accessStatus,
+        verification_mode: verificationMode,
         notes: notes,
         verification_protocol: {
           step1_showroom_filter: step1,
@@ -3335,13 +3563,25 @@
         compliance_confirmed: compliance
       };
 
-      window.fieldLogger.saveObservation(record);
-      if (document.getElementById("obs-input-notes")) {
-        document.getElementById("obs-input-notes").value = "";
+      try {
+        window.fieldLogger.saveObservation(record);
+      } catch (err) {
+        showIosToast(err.message || "Ошибка сохранения наблюдения");
+        return;
       }
-      if (document.getElementById("obs-input-institution")) {
-        document.getElementById("obs-input-institution").value = "";
+
+      if (notesEl) {
+        notesEl.value = "";
+        setObsFieldValidation(notesEl, true);
       }
+      if (instEl) {
+        instEl.value = "";
+        setObsFieldValidation(instEl, true);
+      }
+      ["obs-chk-step1", "obs-chk-step2", "obs-chk-step3", "obs-chk-step4"].forEach((chkId) => {
+        const chk = document.getElementById(chkId);
+        if (chk) chk.checked = false;
+      });
 
       showIosToast("Полевая заметка успешно сохранена");
       renderFieldObservations();
@@ -3354,38 +3594,54 @@
       const list = window.fieldLogger ? window.fieldLogger.getObservations() : [];
       const container = document.getElementById("obs-list-container");
       const counter = document.getElementById("obs-counter");
+      const exportPatchBtn = document.getElementById("btn-export-json-patch");
+      const exportEmptyHint = document.getElementById("obs-export-empty-hint");
+
       if (counter) counter.textContent = list.length;
+
+      const hasRecords = list.length > 0;
+      if (exportPatchBtn) {
+        exportPatchBtn.disabled = !hasRecords;
+        exportPatchBtn.setAttribute("aria-disabled", hasRecords ? "false" : "true");
+        exportPatchBtn.title = hasRecords ? "Скачать RFC 6902 JSON Patch" : "Сначала сохраните хотя бы одно наблюдение";
+      }
+      if (exportEmptyHint) {
+        exportEmptyHint.style.display = hasRecords ? "none" : "block";
+      }
+
       if (!container) return;
 
-      if (list.length === 0) {
+      if (!hasRecords) {
         container.innerHTML = `
           <div style="text-align:center; padding:24px; color:var(--text-muted); font-size:12px; background:rgba(255,255,255,0.02); border-radius:6px; border:1px dashed var(--border);">
-            Заметок пока нет. Заполните форму выше при посещении станции или объекта.
+            Заметок пока нет. Заполните форму выше при посещении станции или дистанционном OSINT-аудите.
           </div>
         `;
         return;
       }
 
-      container.innerHTML = list.map((obs, idx) => {
+      container.innerHTML = list.map((obs) => {
         const timeShort = obs.timestamp ? obs.timestamp.replace("T", " ").substring(0, 16) : "";
         const badgeColor = obs.access_checkpoint_status === "open" ? "#10b981" : (obs.access_checkpoint_status === "restricted" ? "#ef4444" : "#f59e0b");
+        const modeBadge = obs.verification_mode === "onsite_field" ? "📍 FIELD" : "🌐 OSINT";
         return `
           <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:6px; padding:10px 12px; position:relative;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px; gap:8px;">
               <div>
-                <span style="font-weight:700; color:#38bdf8; font-size:13px;">${obs.institution_name}</span>
-                <span style="font-size:11px; color:var(--text-muted); margin-left:6px;">(${obs.station_name})</span>
+                <span style="font-weight:700; color:#38bdf8; font-size:13px;">${escapeObsHtml(obs.institution_name)}</span>
+                <span style="font-size:11px; color:var(--text-muted); margin-left:6px;">(${escapeObsHtml(obs.station_name)})</span>
               </div>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                <span style="font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; background:rgba(148,163,184,0.15); color:#cbd5e1;">${modeBadge}</span>
                 <span style="font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; background:rgba(56,189,248,0.15); color:#38bdf8;">TRL ${obs.trl_observed}</span>
-                <span style="font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; border:1px solid ${badgeColor}; color:${badgeColor};">${obs.access_checkpoint_status.toUpperCase()}</span>
-                <button onclick="deleteFieldObservation('${obs.id}')" style="background:none; border:none; color:#ef4444; font-size:14px; cursor:pointer; padding:0 4px;" title="Удалить">✕</button>
+                <span style="font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; border:1px solid ${badgeColor}; color:${badgeColor};">${escapeObsHtml(obs.access_checkpoint_status).toUpperCase()}</span>
+                <button type="button" onclick="deleteFieldObservation('${escapeObsHtml(obs.id)}')" style="background:none; border:none; color:#ef4444; font-size:14px; cursor:pointer; padding:0 4px;" title="Удалить">✕</button>
               </div>
             </div>
             <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">
-              Кластер: <code>${obs.cluster_id}</code> • Домен: <code>${obs.domain_id}</code> • ${timeShort}
+              Кластер: <code>${escapeObsHtml(obs.cluster_id)}</code> • Домен: <code>${escapeObsHtml(obs.domain_id)}</code> • ${escapeObsHtml(timeShort)}
             </div>
-            ${obs.notes ? `<div style="font-size:12px; color:#e2e8f0; background:rgba(255,255,255,0.03); padding:6px 8px; border-radius:4px; border-left:3px solid #06b6d4; margin-bottom:6px;">${obs.notes}</div>` : ''}
+            ${obs.notes ? `<div style="font-size:12px; color:#e2e8f0; background:rgba(255,255,255,0.03); padding:6px 8px; border-radius:4px; border-left:3px solid #06b6d4; margin-bottom:6px; white-space:pre-wrap;">${escapeObsHtml(obs.notes)}</div>` : ''}
             <div style="display:flex; gap:6px; font-size:10.5px; color:var(--text-muted); flex-wrap:wrap;">
               <span style="color:${obs.verification_protocol?.step1_showroom_filter ? '#6ee7b7' : '#94a3b8'}">${obs.verification_protocol?.step1_showroom_filter ? '✓' : '○'} Витрина</span>
               <span style="color:${obs.verification_protocol?.step2_subsidy_stress_test ? '#6ee7b7' : '#94a3b8'}">${obs.verification_protocol?.step2_subsidy_stress_test ? '✓' : '○'} Субсидии</span>
@@ -3442,17 +3698,25 @@
       if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
         window.fieldLogger = new FieldObservationLogger();
       }
-      const patch = window.fieldLogger ? window.fieldLogger.exportJsonPatch() : {};
-      const blob = new Blob([JSON.stringify(patch, null, 2)], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `shanghai_matrix_patch_${new Date().toISOString().split("T")[0]}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showIosToast("Патч JSON сохранен");
+      if (!window.fieldLogger || !window.fieldLogger.canExportJsonPatch()) {
+        showIosToast("Экспорт заблокирован: сначала сохраните хотя бы одно наблюдение");
+        return;
+      }
+      try {
+        const patch = window.fieldLogger.exportJsonPatch();
+        const blob = new Blob([JSON.stringify(patch, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `shanghai_matrix_patch_${new Date().toISOString().split("T")[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showIosToast("Патч JSON сохранен");
+      } catch (err) {
+        showIosToast(err.message || "Ошибка экспорта JSON-патча");
+      }
     }
 
     function exportFieldBackup() {
