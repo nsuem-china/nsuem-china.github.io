@@ -724,18 +724,18 @@
       },
       D05: {
         title: "D05: Инвазивные BCI и нейротехнологии",
-        marker: "Ориентиры по импедансу (10–100 кОм на 1 кГц), silk fibroin / PEDOT:PSS и открытый реестр ChiCTR.",
+        marker: "Ориентиры по импедансу (10–100 кОм на 1 кГц), silk fibroin / PEDOT:PSS, открытый реестр ChiCTR и разделение одобренной NMPA (13.03.2026) беспроводной системы NEO от клинических программ CAS/CEBSIT.",
         ru: [
           "Уровень А (Биоматериалы): В опубликованных исследованиях декодирования путунхуа с гибкими матрицами, какие материалы (фиброин шелка, проводящие полимеры) лучше сохраняют сигнал/шум в долгосрочном периоде?",
-          "Уровень Б (Этика и клиника): Как вы видите сосуществование инвазивных медицинских систем (Сюйхуэй — Хуашань) и неинвазивных интерфейсов (Ханчжоу) с точки зрения клинической этики?"
+          "Уровень Б (Этика и клиника): Как вы видите сосуществование инвазивных медицинских систем (клинические базы Хуашань в Сюйхуэй и Хунцяо/Миньхан) и неинвазивных интерфейсов (Ханчжоу) с точки зрения клинической этики?"
         ],
         en: [
           "Tier A (Biomaterials): In published clinical studies on decoding tonal Mandarin with flexible arrays, which materials (silk fibroin, conductive polymers) best preserve long-term signal-to-noise ratios?",
-          "Tier B (Ethics & Clinical): How do you view the coexistence of invasive clinical BCI (Xuhui–Huashan) and non-invasive interfaces (Hangzhou) regarding clinical ethics and safety?"
+          "Tier B (Ethics & Clinical): How do you view the coexistence of invasive clinical BCI (Huashan clinical hubs in Xuhui & Hongqiao/Minhang) and non-invasive interfaces (Hangzhou) regarding clinical ethics and safety?"
         ],
         zh: [
           "A层（生物材料）：在公开报道的利用柔性皮层电极实现汉语声调实时解码的临床研究中，请问哪些生物材料特性（如丝素蛋白基底或导电聚合物界面修饰）最有助于维持长期植入后的高信噪比？",
-          "B层（临床伦理）：从临床伦理与安全标准来看，您如何看待侵入式医疗脑机接口（上海徐汇—华山医工交叉模式）与非侵入式交互设备（杭州生态）在未来十年的长期共存与分工？"
+          "B层（临床伦理）：从临床伦理与安全标准来看，您如何看待侵入式医疗脑机接口（华山医院徐汇—虹桥/闵行临床集群模式）与非侵入式交互设备（杭州生态）在未来十年的长期共存与分工？"
         ]
       },
       D06: {
@@ -813,10 +813,11 @@
       {
         id: "ST_HONGQIAO", x: 210, y: 270, lx: 0, ly: -19, anchor: "middle", isHub: true,
         en: "Hongqiao Hub", zh: "虹桥枢纽", lines: ["L2", "L10", "HSR"],
-        trl: [2, 4], neijuan: 4, access: "open", lastMile: "🚄 Вокзал HSR / 🚕 12 мин",
+        trl: [2, 6], neijuan: 4, access: "open", lastMile: "🚄 Вокзал HSR / 🚕 12 мин",
         domain: "D05",
+        accessNote: "Вокзал HSR и холл кампуса открыты свободно (open), однако сам Huashan Hospital Hongqiao (район Миньхан, кластер GEO_TIER2_MINHANG) — действующий медкампус (статус mixed): доступ в клинические и BCI-блоки только по согласованию и СКУД, запрещена съемка пациентов и медкарт.",
         sites: [
-          { num: 3, name: "Huashan Hospital Hongqiao (Нац. центр неврологии)", zh: "上海市闵行区金光路958号", en: "958 Jinguang Road, Minhang District, Shanghai", desc: "Западный кампус госпиталя Хуашань (Национальный медицинский центр неврологии, BCI-исследования) + Главный ж/д хаб выезда в Ханчжоу/Сучжоу/Хэфэй." }
+          { num: 3, name: "Huashan Hospital Hongqiao (Нац. центр неврологии, Миньхан)", zh: "上海市闵行区金光路958号", en: "958 Jinguang Road, Minhang District, Shanghai", desc: "Западный кампус Хуашань (958 Jinguang Rd, Миньхан) и главный хаб HSR. Клиническая база инвазивного нейроинтерфейса NEO (Neuracle — одобрение NMPA Class III 13.03.2026) и отдельных испытаний с CAS/CEBSIT (не смешивать программы)." }
         ]
       },
       {
@@ -870,8 +871,9 @@
         en: "Yunjin Rd", zh: "云锦路", lines: ["L11"],
         trl: [2, 4], neijuan: 6, access: "open", lastMile: "🚶 Выход 2 (2 мин)",
         domain: "D02",
+        accessNote: "Свободно открыты ТЦ AI Plaza, парк West Bund и публичная выставка на 5–6 этажах подиума; офисные и R&D-башни (Shanghai AI Lab, корпоративные центры) и коворкинги MOSU Space работают строго по пропуску или регистрации. Прототипы роботов размещены в соседнем инкубаторе MOSU Space.",
         sites: [
-          { num: 1, name: "Shanghai AI Laboratory (AI Tower West Bund)", zh: "上海市徐汇区龙腾大道与云锦路交叉口西岸智塔", en: "AI Tower, West Bund, Longteng Ave & Yunjin Rd, Xuhui", desc: "Модели InternLM/InternVL, платформа InternScience (AI4S), бенчмарк OpenCompass. Открытый зал на 1 этаже; этажи R&D — по приглашению." }
+          { num: 1, name: "Shanghai AI Laboratory & MOSU Space (AI Tower West Bund)", zh: "上海市徐汇区龙腾大道与云锦路交叉口西岸智塔", en: "AI Tower & MOSU Space, West Bund, Longteng Ave & Yunjin Rd, Xuhui", desc: "Модели InternLM / InternVL / Intern-S1, открытая платформа InternScience (Intern-Discovery), бенчмарк OpenCompass и соседний инкубатор LLM/роботов MOSU Space. Выставочный подиум открыт; этажи R&D — по приглашению." }
         ]
       },
       {
@@ -896,20 +898,21 @@
       {
         id: "ST_TONGJI", x: 490, y: 120, lx: 15, ly: 4, anchor: "start",
         en: "Tongji Univ", zh: "同济大学", lines: ["L10", "L18"],
-        trl: [2, 5], neijuan: 4, access: "open", lastMile: "🚶 Выход 1 (главный вход Siping Rd — КПП 06:30–22:00)",
+        trl: [2, 5], neijuan: 4, access: "open", lastMile: "🚶 Выход 5 (ближайший к гл. воротам Siping Rd — КПП 06:30–22:00)",
         domain: "D03",
-        accessNote: "Режим КПП кампуса Сыпинлу: свободный вход на территорию кампуса открыт с 06:30 до 22:00 при обязательном сканировании оригинала паспорта (или ID) на турникете; вход в исследовательские корпуса защищен СКУД.",
+        accessNote: "Режим КПП кампуса Сыпинлу: свободный вход на территорию открыт с 06:30 до 22:00 при обязательном сканировании оригинала паспорта (или ID) на турникете; в сезон сакуры (конец марта — начало апреля) вводится запись в WeChat «同济大学移动门户», корпуса с СКУД. Ближайший выход метро — № 5 (5号口).",
         sites: [
-          { num: 17, name: "Tongji Clean Energy Auto Center & School of Design (D&I)", zh: "上海市杨浦区四平路1239号同济大学四平路校区", en: "1239 Siping Road, Yangpu District, Shanghai (Tongji Univ Campus)", desc: "Национальный инженерный центр водородных топливных элементов и автономного вождения (V2X), Школа дизайна и инноваций D&I. Вход на территорию кампуса свободный (06:30–22:00) по сканированию паспорта на турникете." }
+          { num: 17, name: "Tongji Siping Campus & School of Design (D&I, 281 Fuxin Rd)", zh: "上海市杨浦区四平路1239号同济大学四平路校区", en: "1239 Siping Road / 281 Fuxin Road (D&I), Yangpu District, Shanghai", desc: "Исторический кампус Сыпинлу (гражданская инженерия, архитектура) и Школа дизайна и инноваций D&I (281 Fuxin Rd — проход по паспорту без записи). Примечание — Clean Energy Automotive Engineering Center (водород и V2X) фактически расположен в кампусе Цзядин (4800 Cao'an Road)." }
         ]
       },
       {
         id: "ST_FUDAN", x: 440, y: 75, lx: -15, ly: 4, anchor: "end",
         en: "Fudan Univ", zh: "复旦大学", lines: ["L18"],
-        trl: [1, 3], neijuan: 3, access: "mixed", lastMile: "🚶 Выход 2 (Кампус Ханьдань / Guoquan Rd)",
+        trl: [1, 3], neijuan: 3, access: "mixed", lastMile: "🚶 Выход 1 (ближе к кампусу Ханьдань, Линия 18)",
         domain: "D02",
+        accessNote: "Кампус Ханьдань требует обязательной предварительной записи через официальный WeChat-аккаунт Fudan / мини-приложение и предъявления оригинала паспорта (не свободный вход). Приоритетный выход метро Линии 18 — Выход 1.",
         sites: [
-          { num: 18, name: "State Key Lab of Brain Functional Genomics & Quantum (Фудань)", zh: "上海市杨浦区邯郸路220号复旦大学邯郸校区", en: "220 Handan Road, Yangpu District, Shanghai (Fudan Handan Campus)", desc: "Государственная лаборатория нейробиологии клетки, Центр квантовых материалов и фотоники, лаборатории фундаментального ИИ." }
+          { num: 18, name: "Fudan Handan Campus (ИИ, Квантовые материалы и Микроэлектроника)", zh: "上海市杨浦区邯郸路220号复旦大学邯郸校区", en: "220 Handan Road, Yangpu District, Shanghai (Fudan Handan Campus)", desc: "Кампус Ханьдань — центры квантовых материалов, полупроводниковой микроэлектроники и фундаментального ИИ. Примечание — профильная гослаборатория State Key Lab of Medical Neurobiology расположена в кампусе Фэнлинь (Xuhui), а Key Lab of Brain Functional Genomics относится к ECNU." }
         ]
       },
       {
@@ -944,10 +947,11 @@
       {
         id: "ST_GUANGLAN", x: 790, y: 270, lx: 0, ly: -18, anchor: "middle",
         en: "Guanglan Rd", zh: "广兰路", lines: ["L2"],
-        trl: [3, 5], neijuan: 4, access: "mixed", lastMile: "🚶 Выход 1/2 (800 м)",
+        trl: [3, 5], neijuan: 4, access: "mixed", lastMile: "🚶 Выходы 1/2/4/5 (проверить малый круг до Guanglan Rd)",
         domain: "D06",
+        accessNote: "Офисный кампус резидентов инкубатора под синим логотипом «895» (вход по заявке принимающей стороны; уточнять в Amap перед выходом). Линия 21 ожидается в 2027 г., старый трамвай Чжанцзяна закрыт 01.06.2023 г.",
         sites: [
-          { num: 7, name: "Zhangjiang 895 Silicon Photonics Base", zh: "上海市浦东新区高斯路555号张江895孵化基地", en: "555 Gaosi Road / 2288 Zuchongzhi Road, Zhangjiang", desc: "Инкубатор кремниевой фотоники ($7.7B пул), оптические интерконнекты Lightelligence, чиплеты и отделение SIMIT." }
+          { num: 7, name: "Zhangjiang Hi-Tech 895 Incubator (张江高科895孵化器, 600895.SH)", zh: "上海市浦东新区祖冲之路2305号B幢", en: "Block B, 2305 Zuchongzhi Road / 560–570 Shengxia Road, Pudong", desc: "Бизнес-инкубатор госоператора 600895.SH (интегральные микросхемы, ИИ-чипы и кремниевая фотоника; публичная платформа электронного тестирования CP/FT; резидент Lightelligence, выпускник MetaX; оптическая тест-платформа фотонных чипов в планах)." }
         ]
       },
       {
@@ -972,10 +976,10 @@
       {
         id: "ST_KANGXIN", x: 740, y: 515, lx: 16, ly: 5, anchor: "start",
         en: "Kangxin Hwy", zh: "康新公路", lines: ["L11"],
-        trl: [1, 4], neijuan: 5, access: "restricted", lastMile: "🚐 Шаттл 5 мин / 🚶 12 мин",
+        trl: [1, 4], neijuan: 5, access: "restricted", lastMile: "🚕 Такси 5–10 мин / проверка маршрута в Amap",
         domain: "D07",
         sites: [
-          { num: 8, name: "Shanghai Synthetic Biology Center (Zhangjiang Gene Island)", zh: "上海市浦东新区国际医学园区康新公路3399号张江基因岛", en: "3399 Kangxin Highway, Zhangjiang Gene Island, Pudong", desc: "Центр синтетической биологии: клеточные фабрики, белковый дизайн, биоматериалы и масштабирование биосинтеза. Контролируемый доступ (биобезопасность BSL и охрана ИС; контакты и руководство уточнять по официальному сайту центра)." }
+          { num: 8, name: "Zhangjiang Gene Island & Shanghai Synthetic Biology Innovation Center", zh: "上海市浦东新区紫萍路889弄张江基因岛 / 广青路108号", en: "Lane 889 Ziping Road (Gene Island) / 108 Guangqing Road, Pudong", desc: "Кластер Zhangjiang Gene Island и Центр синтетической биологии (клеточные фабрики, генная инженерия, биопроизводство). Важно — по адресу 3399 Kangxin Hwy расположены отдельные медтех-резиденты (напр. Cryofocus); прямой статус CAS или гостайны для центра не подтвержден." }
         ]
       },
       {
@@ -1094,8 +1098,10 @@
         en: "Hefei (HSR 2h)", zh: "合肥・高铁2小时", lines: ["HSR"],
         trl: [1, 4], neijuan: 4, access: "restricted", lastMile: "🚄 G-train от Хунцяо",
         domain: "D06",
+        accessNote: "Для кампусов USTC действует контролируемый пропускной режим университета с предварительным согласованием принимающей стороны; на площадках ASIPP CAS (токамаки EAST/BEST) действуют регламенты научного института и требования к гостевому пропуску. В одном городе две разные площадки — не путайте районы Baohe и Shushan при заказе такси.",
         sites: [
-          { num: 0, name: "USTC Quantum Hub & ASIPP EAST/BEST Tokamaks", zh: "安徽省合肥市蜀山区金寨路96号中国科学技术大学", en: "USTC & CAS Institute of Plasma Physics, Hefei, Anhui", desc: "Национальный центр квантовых вычислений (Zuchongzhi, акад. Пань Цзяньвэй) и государственного термояда (EAST / BEST)." }
+          { num: 0, name: "USTC East Campus (Квантовый центр Пань Цзяньвэя / Zuchongzhi)", zh: "安徽省合肥市包河区金寨路96号中国科学技术大学", en: "No. 96 Jinzhai Road, Baohe District, Hefei, Anhui (USTC East Campus)", desc: "Восточный кампус и юрадрес USTC в районе Баохэ (包河区), а не Шушань. Национальный центр квантовых вычислений и связи." },
+          { num: 0, name: "ASIPP CAS (Институт физики плазмы — Токамаки EAST & BEST)", zh: "安徽省合肥市蜀山区蜀山湖路350号中国科学院等离子体物理研究所", en: "No. 350 Shushanhu Road, Shushan District, Hefei, Anhui (ASIPP CAS)", desc: "Научный остров Хэфэя в районе Шушань (蜀山区): государственные токамаки EAST и строящийся BEST." }
         ]
       },
       {
@@ -1103,8 +1109,10 @@
         en: "Suzhou (HSR 30m)", zh: "苏州・高铁30分", lines: ["HSR"],
         trl: [4, 8], neijuan: 8, access: "mixed", lastMile: "🚄 G-train 30 мин",
         domain: "D07",
+        accessNote: "Оба объекта расположены в Suzhou Industrial Park по разным адресам. Вход на территории SINANO CAS и BioBAY — по предварительной гостевой регистрации (WeChat/паспорт); вход в чистые комнаты и лабораторные блоки — только с сопровождающим.",
         sites: [
-          { num: 0, name: "Suzhou BioBAY & SINANO CAS", zh: "江苏省苏州市工业园区星湖街218号生物医药产业园", en: "BioBAY & SINANO CAS, Suzhou Industrial Park, Jiangsu", desc: "Масштабирование биореакторов для шанхайской синтетической биологии и нанофотонной упаковки." }
+          { num: 0, name: "Suzhou BioBAY (Биотехнологический кластер и биопроизводство)", zh: "江苏省苏州市工业园区星湖街218号生物医药产业园", en: "No. 218 Xinghu Street, Suzhou Industrial Park, Jiangsu (BioBAY)", desc: "Промышленный биопарк (ТРЛ 4–8): масштабирование биореакторов, мРНК-платформы и контрактное биопроизводство для шанхайских разработок." },
+          { num: 0, name: "SINANO CAS & Nano-X (Институт нанотехнологий и вакуумная платформа)", zh: "江苏省苏州市工业园区若水路398号中国科学院苏州纳米技术与纳米仿生研究所", en: "No. 398 Ruoshui Road, Suzhou Industrial Park, Jiangsu (SINANO CAS)", desc: "НИИ Китайской академии наук по другому адресу (398 Ruoshui Rd): 227-метровая сверхвысоковакуумная платформа Nano-X (纳米真空互联综合实验设施), нанофотоника и 6-дюймовая MEMS-линия." }
         ]
       },
       {
@@ -1168,7 +1176,7 @@
         stations: ["ST_KANGQIAO", "ST_LONGYANG", "ST_HONGQIAO", "ST_HSR_HANGZHOU"]
       },
       r5: {
-        title: "🎓 Маршрут 5 (Академический пояс Янпу и Сюйхуэя): SJTU Xuhui (Jiaotong Univ) → Водород/Автономность (Tongji Univ) → Кванты/Нейронауки (Fudan Univ). В пути ~40 мин.",
+        title: "🎓 Маршрут 5 (Академический пояс Сюйхуэя и Янпу): SJTU Xuhui (Jiaotong Univ) → Кампус Сыпинлу и D&I (Tongji Univ) → ИИ/Кванты Ханьдань (Fudan Univ). В пути ~40 мин.",
         stations: ["ST_JIAODA", "ST_TONGJI", "ST_FUDAN"]
       }
     };
@@ -1466,28 +1474,28 @@
         return `
           <div class="access-card access-restricted">
             <div class="access-head">
-              <span class="access-badge badge-restricted">🚫 Строго по приглашению / Закрытый КПП</span>
+              <span class="access-badge badge-restricted">🚫 Строго по приглашению / Контролируемый КПП</span>
             </div>
-            <div class="access-title">Закрытый периметр КПП (CAS / Гостайна)</div>
+            <div class="access-title">Контролируемый периметр КПП (НИИ / State Key Lab)</div>
             <div class="access-desc">
-              Вход на территорию возможен <strong>исключительно при наличии согласованного официального визита</strong> от профильного института или государственной ключевой лаборатории (State Key Lab).
+              Вход в исследовательские подразделения возможен <strong>при наличии предварительно согласованного официального визита</strong> согласно внутреннему регламенту принимающей организации (конкретные требования уточнять у хоста).
             </div>
             <div class="access-checklist">
               <div class="access-item">
                 <span class="access-icon">🛂</span>
-                <div><strong>Оригинал паспорта:</strong> Обязателен заграничный паспорт РФ. Охрана на КПП фиксирует номер в журнале PSB. Сканы и фото на телефоне не допускаются.</div>
+                <div><strong>Оригинал паспорта:</strong> Действительный заграничный паспорт иностранного посетителя (регистрация на посту охраны / в системе пропусков принимающего института; сканы на телефоне обычно не принимаются).</div>
               </div>
               <div class="access-item">
                 <span class="access-icon">📨</span>
-                <div><strong>Официальное приглашение (Host):</strong> Письмо от директора института или руководителя лаборатории (PI) с круглой печатью (公章) и точной датой визита.</div>
+                <div><strong>Официальное приглашение (Host):</strong> Согласование от директора, руководителя лаборатории (PI) или международного отдела с указанием даты визита (форма письма и необходимость печати уточняются у хоста).</div>
               </div>
               <div class="access-item">
                 <span class="access-icon">📵</span>
-                <div><strong>Режимный контроль (Шаг 0):</strong> Фото/видеосъемка оптических трактов, вакуумных насосов и шильдиков запрещена. Личный ноутбук декларируется на посту охраны.</div>
+                <div><strong>Режимный контроль (Шаг 0):</strong> Фото/видеосъемка оборудования, шильдиков и закрытых установок без разрешения запрещена; пронос и порядок использования ноутбуков определяются регламентом КПП.</div>
               </div>
               <div class="access-item">
                 <span class="access-icon">📶</span>
-                <div><strong>Цифровая гигиена:</strong> Не подключаться к закрытым локальным сетям института. Запрещены любые VPN-туннели во внутренней сети.</div>
+                <div><strong>Цифровая гигиена:</strong> Не подключаться к внутренним локальным сетям института и соблюдать установленные принимающей стороной правила сетевой безопасности.</div>
               </div>
               ${extraNoteHtml}
             </div>
@@ -1524,9 +1532,11 @@
               ${extraNoteHtml}
             </div>
             <div class="access-phrase">
-              <div class="access-phrase-label">🗣️ Фраза на КПП для регистрации:</div>
+              <div class="access-phrase-label">🗣️ Фразы на КПП для регистрации:</div>
               <div class="access-phrase-zh">你好，我来访客登记，这是我的护照。</div>
               <div class="access-phrase-ru">«Здравствуйте, я пришел на регистрацию посетителей, вот мой паспорт».</div>
+              <div class="access-phrase-zh" style="margin-top:6px;">你好，我有预约，这是我的护照和预约码。</div>
+              <div class="access-phrase-ru">«Здравствуйте, у меня есть бронь, вот мой паспорт и QR-код записи».</div>
             </div>
           </div>
         `;

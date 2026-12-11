@@ -64,10 +64,10 @@
           "Shanghai Qizhi Institute (Яо Цичжи)",
           "CAS Center for Excellence in Brain Science and Intelligence Technology (CEBSIT / ул. Юэян 320)",
           "CAS Center for Excellence in Molecular Cell Science (CEMCS / ул. Юэян 320)",
-          "Huashan Hospital Neurosurgery Clinical Center",
-          "Fudan University (Кампус Ханьдань / Квантовые материалы & ИИ) (Линия 18: Fudan Univ)",
+          "Huashan Hospital (Main / Кампус Фэнлинь — Нейробиология & BCI)",
+          "Fudan University (Ханьдань — ИИ/Кванты; Фэнлинь — Medical Neurobiology) (Линия 18: Fudan Univ)",
           "Shanghai Jiao Tong University (SJTU Xuhui Campus, место зарождения с 1896 г.) (Линия 10, 11: Jiaotong Univ)",
-          "Tongji University (School of Design and Innovation & Автономный транспорт) (Линия 10: Tongji Univ)"
+          "Tongji University (Кампус Сыпинлу — School of Design & Innovation D&I; автоцентр в Цзядине) (Линия 10: Tongji Univ)"
         ],
         "metro_anchors": [
           {
@@ -126,8 +126,8 @@
           "SHINE (3.1-km Hard X-ray FEL Linac Tunnel) & Station of Extreme Light (SEL 100PW)",
           "Shanghai Advanced Research Institute (SARI CAS)",
           "ShanghaiTech University Campus",
-          "Zhangjiang 895 Silicon Photonics Incubator",
-          "Zhangjiang Gene Island (Synthetic Biology Innovation Center)",
+          "Zhangjiang Hi-Tech 895 Incubator (Block B, 2305 Zuchongzhi Rd & 560–570 Shengxia Rd)",
+          "Zhangjiang Gene Island (紫萍路889弄) & Shanghai Synthetic Biology Innovation Center (广青路108号)",
           "Zhangjiang AI Island",
           "SMIC Semiconductor Headquarters & 12-inch Advanced Fab Base (Линия 2: Zhangjiang Hi-Tech)",
           "Unisoc & OmniVision Fabless Semiconductor Cluster (Линия 2: Jinke Road)"
@@ -182,7 +182,8 @@
         "anchor_institutions": [
           "Shanghai Institute of Optics and Fine Mechanics (SIOM CAS)",
           "Shanghai Institute of Applied Physics (SINAP CAS - Ториевые реакторы TMSR)",
-          "Shanghai Institute of Ceramics (SICCAS CAS - функциональные кристаллы и керамика)"
+          "Shanghai Institute of Ceramics (SICCAS CAS - функциональные кристаллы и керамика)",
+          "Tongji University Jiading Campus (Clean Energy Automotive Engineering Center, 4800 Cao'an Rd)"
         ],
         "score_profile": {
           "trl_focus": [
@@ -209,7 +210,8 @@
           "Shanghai Jiao Tong University (SJTU Main Campus)",
           "East China Normal University (ECNU Science Park)",
           "Energy Singularity HQ & HH70 Tokamak Testbed",
-          "SJTU Institute of Medical Robotics & Smart Manufacturing (Translational Medicine Building, 800 Dongchuan Rd)"
+          "SJTU Institute of Medical Robotics & Smart Manufacturing (Translational Medicine Building, 800 Dongchuan Rd)",
+          "Huashan Hospital Hongqiao Campus (958 Jinguang Rd, National Center for Neurological Disorders / NEO BCI)"
         ],
         "score_profile": {
           "trl_focus": [
@@ -312,8 +314,8 @@
         "city": "Hefei",
         "functional_role": "Национальный центр квантовой физики и фундаментального государственного термояда",
         "anchor_institutions": [
-          "University of Science and Technology of China (USTC - Квантовый центр Пань Цзяньвэя)",
-          "Institute of Plasma Physics CAS (EAST & BEST Tokamaks)",
+          "University of Science and Technology of China (USTC East Campus, Baohe District / 包河区金寨路96号 — Квантовый центр Пань Цзяньвэя)",
+          "Institute of Plasma Physics CAS (ASIPP, Shushan District / 蜀山区蜀山湖路350号 — EAST & BEST Tokamaks)",
           "Origin Quantum",
           "iFlytek AI Base"
         ],
@@ -338,8 +340,8 @@
         "city": "Suzhou",
         "functional_role": "Контрактное высокоточное приборостроение, наноматериалы и биотехнологическое производство для Шанхая",
         "anchor_institutions": [
-          "BioBAY Innovation Park",
-          "Suzhou Institute of Nano-Tech and Nano-Bionics (SINANO CAS)",
+          "BioBAY Innovation Park (218 Xinghu Street / 星湖街218号)",
+          "Suzhou Institute of Nano-Tech and Nano-Bionics (SINANO CAS & Nano-X, 398 Ruoshui Rd / 若水路398号)",
           "CAS Shanghai Institute of Materia Medica Suzhou Industrialization Base"
         ],
         "score_profile": {
@@ -448,8 +450,8 @@
         "GEO_EXTERNAL_HANGZHOU"
       ],
       "key_facilities_and_actors": [
-        "Shanghai AI Laboratory (West Bund) - Мультимодальные модели InternLM/InternVL, открытые стеки OpenMMLab",
-        "Платформа InternScience - замкнутые циклы генерации научных гипотез",
+        "Shanghai AI Laboratory (West Bund / MOSU Space) - Мультимодальные модели InternLM/InternVL, Intern-S1 и открытые стеки OpenMMLab",
+        "Платформа InternScience / Intern-Discovery - замкнутые циклы генерации научных гипотез",
         "Shanghai Qizhi Institute (Институт Тьюринговского лауреата Яо Цичжи)",
         "Консорциум SJTU (AI Institute) + Fudan University",
         "Hangzhou Anti-IDE Benchmark: DeepSeek / High-Flyer (Лян Вэньфэн) & Alibaba Qwen"
@@ -606,7 +608,7 @@
       "key_facilities_and_actors": [
         "NeuroXess (脑虎科技) - Разработчик гибких имплантируемых кортикальных матриц высокой плотности",
         "CEBSIT / Институт нейронаук CAS (ул. Юэян 320, Сюйхуэй)",
-        "Госпиталь Хуашань при университете Фудань (Национальный медицинский центр неврологии)",
+        "Госпиталь Хуашань при университете Фудань (кампусы Цзинъань и Хунцяо/Миньхан — клинические испытания NEO [одобрено NMPA 13.03.2026] и систем CAS/CEBSIT)",
         "SIMIT CAS (Шанхайский институт микросистем и информтехнологий) - микроэлектродные технологии",
         "Hangzhou Anti-IDE Benchmark: BrainCo (Ханьбинь Кэцзи - неинвазивные BCI-системы)"
       ],
@@ -658,7 +660,7 @@
       ],
       "key_facilities_and_actors": [
         "SIMIT CAS (Шанхайский институт микросистем и информационных технологий)",
-        "Zhangjiang 895 Silicon Photonics Incubator ($7.7B инвестиционный пул)",
+        "Zhangjiang Hi-Tech 895 Incubator (2305 Zuchongzhi Rd, Block B — ИС, ИИ-чипы и кремниевая фотоника)",
         "SJTU Wuxi Photonic Chip Research Institute (Первая пилотная линия фотонных чипов 17,000 кв. м)",
         "Lightelligence Global R&D Center (Оптические процессоры и интерконнекты Photonic OOC)",
         "USTC Quantum Hub (Хэфэй - квантовые процессоры Zuchongzhi и однофотонные детекторы SNSPD SIMIT)"
@@ -709,7 +711,7 @@
         "GEO_EXTERNAL_SUZHOU"
       ],
       "key_facilities_and_actors": [
-        "Shanghai Synthetic Biology Innovation Center (Zhangjiang Gene Island, академик Чжао Гопин)",
+        "Shanghai Synthetic Biology Innovation Center (广青路108号) & Zhangjiang Gene Island (紫萍路889弄)",
         "Center for Excellence in Molecular Cell Science (CEMCS CAS / ул. Юэян 320, Сюйхуэй)",
         "State Key Laboratory of Genetic Engineering at Fudan University",
         "CAS Shanghai Institute of Materia Medica (SIMM - 32 ИИ-фармкомпании Чжанцзяна)",
@@ -1157,6 +1159,321 @@
         },
         "compliance_confirmed": true,
         "source_patch": "Чернышов Пиксаев Дудин Макарьев.json"
+      },
+      {
+        "id": "OBS-20261207-HUASHAN-HQ-001",
+        "timestamp": "2026-12-07T03:29:00.000Z",
+        "station_id": "ST_HONGQIAO",
+        "station_name": "Hongqiao Hub / Huashan Hospital Hongqiao Campus (虹桥枢纽 / 复旦大学附属华山医院虹桥院区)",
+        "cluster_id": "GEO_TIER2_MINHANG",
+        "domain_id": "DOMAIN_05_NEUROTECH_INVASIVE_BCI",
+        "trl_observed": 9,
+        "institution_name": "Huashan Hospital Hongqiao Campus, Fudan University (复旦大学附属华山医院虹桥院区)",
+        "notes": "Режим проверки: [DESK/OSINT] | Дата: 2026-12-07\nТип объекта: Клинический и медицинский R&D-комплекс (неврология, нейрохирургия, нейрореабилитация, Brain-Computer Interface / BCI).\n\n1. ВЕРИФИКАЦИЯ КАРТОЧКИ И ОШИБКИ МАТРИЦЫ\n- Подтверждено: Huashan Hospital Hongqiao Campus входит в структуру Huashan Hospital, affiliated with Fudan University.\n- Официальный адрес: 上海市闵行区金光路958号 / No. 958 Jinguang Road, Minhang District, Shanghai. Адрес подтверждён официальным объявлением больницы от 2026-06-25.\n- География: Minhang District. Кластер GEO_TIER2_MINHANG соответствует географическому положению кампуса.\n- station_id ST_HONGQIAO сохранён, но требует сверки с исходной матрицей: автоматическое соответствие станции и кластера дистанционно не подтверждено.\n- Подтверждено: 2024-11-06 на кампусе Hongqiao проведена первая в Шанхае операция по имплантации системы NEO BCI в рамках клинического исследования. Правительство Шанхая подтвердило событие 2024-12-10.\n- Отдельное событие: в марте 2025 года Huashan Hospital совместно с Center for Excellence in Brain Science and Intelligence Technology (CEBSIT, Chinese Academy of Sciences) провёл имплантацию другой инвазивной BCI-системы. Это первое клиническое испытание данного типа в Китае. Не смешивать с программой NEO 2024 года.\n- Исправление классификации: NEO и система CAS/CEBSIT представляют разные технологические разработки и имеют разные стадии зрелости.\n\n2. ТЕХНОЛОГИЧЕСКИЙ ПРОФИЛЬ И ОЦЕНКА TRL/IDE\n- Специализация: неврология, нейрохирургия, нейрореабилитация и клиническая трансляция нейротехнологий, включая инвазивные и полуинвазивные интерфейсы мозг-компьютер.\n- Технология NEO: имплантируемая BCI-система для компенсации двигательной функции кисти, разработанная Neuracle Medical Technology (Shanghai) Co., Ltd. (博睿康医疗科技).\n- Регуляторное подтверждение: 2026-03-13 NMPA одобрило регистрацию NEO. Это первая в мире имплантируемая BCI-система III класса медицинских изделий, получившая такое одобрение.\n- Клиническое применение: 2026-07-13 в Huashan Hospital выполнена первая операция после регистрационного одобрения системы NEO. Переход от регуляторного одобрения к клиническому применению подтверждён материалами Fudan University от 2026-07-16.\n- Оценка TRL: trl_observed = 9 применяется исключительно к зарегистрированной системе NEO, для которой подтверждены регуляторное одобрение и клиническое применение. Это не оценка всех BCI-разработок госпиталя.\n- Отдельная программа CAS/CEBSIT: инвазивная система с электродами, имплантируемыми непосредственно в моторную кору, в 2025 году находилась на стадии клинического испытания. В публикации CAS от 2025-06-16 ожидалось получение регуляторного одобрения к 2028 году. Поэтому присваивать этой разработке TRL 9 нельзя.\n- Дополнительный контекст: Huashan Hospital участвует в развитии BCI-индустриального кластера Hongqiao International Medical Center. В 2025 году в Шанхае началось формирование специализированной BCI-экосистемы с участием больницы, государственных структур и исследовательских организаций.\n- Оценка Neijuan 4/10 из исходного описания не имеет подтверждённой методики расчёта и независимой количественной верификации. Не использовать как установленный показатель.\n- Протокол Лю Лихуа — Даниловича: шаги 1–4 не проводились (все false). Сравнение с Hangzhou Anti-IDE не выполнялось.\n\n3. ЛОГИСТИКА, ДОСТУП И БЕЗОПАСНОСТЬ\n- Адрес для такси: 上海市闵行区金光路958号 / 958 Jinguang Road, Minhang District, Shanghai, China.\n- Транспортный ориентир: Hongqiao Hub (虹桥枢纽) — крупный транспортный узел, объединяющий международный аэропорт, высокоскоростную железную дорогу и метро.\n- Конкретный выход метро, номер автобуса и время пешего маршрута до кампуса требуют дополнительной проверки в актуальном Amap.\n- Тип объекта: действующий медицинский кампус, а не открытый технологический парк. Клиническая инфраструктура предназначена прежде всего для медицинского обслуживания и научно-клинической деятельности.\n- Допуск: статус mixed. Медицинские услуги предоставляются пациентам в установленном порядке; посещение исследовательских подразделений, лабораторий и клинических помещений требует предварительного согласования с администрацией.\n- Доступ к операционным, медицинским документам, оборудованию и данным пациентов без специального разрешения не допускается.\n- Безопасность: не фотографировать пациентов, медицинские документы, экраны, оборудование и внутренние помещения без явного разрешения. Не запрашивать конфиденциальные клинические данные.\n- Рекомендуемая формулировка для обращения: «您好，我是一名学生，正在进行学术研究。请问如何申请正式参观或学术交流？» (Здравствуйте! Я студент и занимаюсь академическим исследованием. Подскажите, пожалуйста, как можно подать заявку на официальное посещение или научный обмен?).\n\n4. ИСТОЧНИКИ И ПОДТВЕРЖДЕНИЯ\n- Официальный сайт Huashan Hospital: https://www.huashan.org.cn/\n- Huashan Hospital, официальное подтверждение адреса Hongqiao Campus, 2026-06-25: https://www.huashan.org.cn/info/1051/226101.htm\n- Shanghai Municipal Government, первая операция NEO BCI на кампусе Hongqiao, 2024-12-10: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20241210/51d35ee49f2349f9a8d80396a9f72b44.html\n- Chinese Academy of Sciences, клиническое испытание отдельной инвазивной BCI-системы совместно с Huashan Hospital, 2025-06-16: https://english.cas.cn/newsroom/cas_media/202506/t20250616_1045625.shtml\n- Fudan University, регистрационное одобрение NEO, 2026-03-17: https://www.fudan.edu.cn/en/2026/0317/c344a148424/page.htm\n- Fudan University, первое клиническое применение NEO после регистрации, 2026-07-16: https://shmc.fudan.edu.cn/eng/2026/0716/c1849a149856/page.htm\n- Shanghai Municipal Government, развитие BCI-кластера Hongqiao International Medical Center, 2025-06-30: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250630/736e19473c2b445a861e831b7a9f67dc.html",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Королятин и Гусев.json"
+      },
+      {
+        "id": "OBS-1796613683055-603",
+        "timestamp": "2026-12-07T03:21:23.054Z",
+        "station_id": "ST_GUANGLAN",
+        "station_name": "Guanglan Road / 895 Incubator (广兰路, L2)",
+        "cluster_id": "GEO_TIER1_ZHANGJIANG",
+        "domain_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+        "trl_observed": 4,
+        "institution_name": "Zhangjiang Hi-Tech 895 Incubator (张江高科895孵化器, 600895.SH)",
+        "notes": "Режим проверки: [DESK/OSINT] | Дата: 2026-12-07\nТип объекта: R&D-платформа (инкубатор, многопрофильный объект); станция Guanglan Rd (广兰路, L2)\n\n1. ВЕРИФИКАЦИЯ КАРТОЧКИ И ОШИБКИ МАТРИЦЫ\n- Подтверждено: объект #7 — инкубатор Zhangjiang Hi-Tech (600895.SH), якорь для чипов вычислительного класса и кремниевой фотоники в Zhangjiang Science City.\n- Исправить: БЫЛО: 555 Gaosi Road / 2288 Zuchongzhi Road → ДОЛЖНО БЫТЬ: 祖冲之路2305号B幢 (Block B, 2305 Zuchongzhi Road); часть площадей — 盛夏路560/570号. Сумма $7.7B и отделение SIMIT в открытых источниках не найдены.\n\n2. ТЕХНОЛОГИЧЕСКИЙ ПРОФИЛЬ И ОЦЕНКА TRL/IDE\n- Технологические факты: фокус инкубатора — чипы для вычислений и кремниевая фотоника. На 1-м этаже работает публичная платформа тестирования электронных чипов (CP, FT); платформа для оптических и электрических испытаний фотонных чипов пока в планах, а не в наличии.\n- Происхождение технологии: резидент Lightelligence (曦智科技) строит фотонные вычисления на подходе, опубликованном основателем Shen Yichen (MIT, Nature Photonics, 2017; DOI сверить). Оптические интерконнекты уже коммерческие (~70% выручки за 2025 г.), чип оптических вычислений для инференса LLM только анонсирован на 2026–2027 гг. — это витрина, а не серия.\n- Коммерческие заказчики и связи: сообщается о связях с центрами вычислений (H3C, Inspur, Sugon) и спутниковым интернетом (China Satnet) — как о площадках проверки, подтверждённых контрактов не видно. Выпускник сезона 10 — MetaX (沐曦, 688802.SH), уже на бирже.\n- Роль государства: инкубатор принадлежит госкомпании, есть фонд 895 Angel Fund (2024); Pudong Venture инвестировал в MetaX — риск-поглощение идёт через государственный капитал.\n- Контекст: IC Design Park в Zhangjiang — 137,1 млрд юаней (2025), 600+ дизайн-компаний; идёт строительство версии 2.0.\n- Оценка TRL: не калибровалась (дистанционный аудит / многопрофильный объект). Шаги протокола 1–4 не проводились (все false).\n\n3. ЛОГИСТИКА, ДОСТУП И БЕЗОПАСНОСТЬ\n- Метро: линия 2, Guanglan Rd (выходы №1, 2, 4, 5); какой ближе к 895 и время пешком — проверить в Amap. Часть поездов в часы пик — малый круг Songhong Rd – Guanglan Rd, смотреть конечную. Линия 21 пока закрыта (запуск 2027 г.). Zhangjiang Tram закрыт 01.06.2023.\n- Адрес для такси: 上海市浦东新区祖冲之路2305号B幢 / Zuchongzhi Lu 2305, Block B / 2305 Zuchongzhi Road, Pudong. Главный вход — под синим логотипом «895».\n- Допуск: офисный кампус резидентов; вход по заявке принимающей стороны, остальное по карточке навигатора (mixed: паспорт / WeChat) не подтверждено — уточнить на месте.\n- Безопасность (Шаг 0): без съёмки шильдиков и оборудования, без вопросов про yield rate и обход санкций; вопросы только по открытым публикациям.\n\n4. ИСТОЧНИКИ И ПОДТВЕРЖДЕНИЯ\n- https://www.600895.com/Home/Index\n- https://www.thepaper.cn/newsDetail_forward_33547721\n- https://www.yicai.com/epaper/pc/202604/29/content_51285.html\n- https://wap.eastmoney.com/a/202609033863929746.html\n- https://new.sh-italent.com/ServiceGuide/SpaceDetail.aspx?ID=NDEyMw%3D%3D",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Коляда, Сильченко, Жданова.json"
+      },
+      {
+        "id": "OBS-1796615014488-989",
+        "timestamp": "2026-12-07T03:43:34.488Z",
+        "station_id": "ST_HONGQIAO",
+        "station_name": "Hongqiao Hub / HSR (虹桥火车站, L2/10)",
+        "cluster_id": "GEO_TIER2_MINHANG",
+        "domain_id": "DOMAIN_05_NEUROTECH_INVASIVE_BCI",
+        "trl_observed": 6,
+        "institution_name": "Huashan Hospital Hongqiao Campus — National Center for Neurological Disorders (复旦大学附属华山医院虹桥院区 / 国家神经疾病医学中心)",
+        "notes": "Режим проверки: [DESK/OSINT] | Дата: 2026-12-07 | Тип объекта: R&D (клинический и нейротехнологический центр) | Фактический район: Minhang District (Hongqiao)\n\n1. ВЕРИФИКАЦИЯ КАРТОЧКИ И ОШИБКИ МАТРИЦЫ\n- Подтверждено: западный кампус госпиталя Хуашань при Университете Фудань (Huashan Hospital Hongqiao Campus, 958 Jinguang Road, Minhang District) является базой Национального медицинского центра неврологии (National Center for Neurological Disorders) и ключевой клинической площадкой испытаний инвазивных нейроинтерфейсов BCI (совместно с NeuroXess / 脑虎科技) в Шанхае.\n- Исправить (карточка объекта #3 в навигаторе):\n  БЫЛО: В карточке объекта указано «Свободный доступ / Открытая территория» при одновременном наличии турникетов со СКУД в исследовательский и клинический контур, а также в тексте упоминается локация Сюйхуэй в вопросе Уровня Б.\n  ДОЛЖНО БЫТЬ: Уточнить статус допуска в матрице как mixed (свободный доступ в общественные зоны и холл амбулаторного корпуса, строгий пропускной режим по СКУД в клинические отделения и BCI-лаборатории) и закрепить территориальную привязку кампуса Хунцяо к району Миньхан (GEO_TIER2_MINHANG, станция ST_HONGQIAO).\n\n2. ТЕХНОЛОГИЧЕСКИЙ ПРОФИЛЬ И ОЦЕНКА TRL/IDE\n- Специализация и ключевые установки: инвазивные нейроинтерфейсы (BCI) на базе гибких электродных матриц (фиброин шёлка / silk fibroin, проводящие полимеры PEDOT:PSS), интраоперационное картирование мозга, декодирование тональной речи (путунхуа) и нейрореабилитация.\n- Обоснование TRL: выставлен уровень TRL 6 на основании открытых данных о проведении клинических испытаний инвазивных BCI-систем с участием пациентов (регистрация в открытом реестре клинических исследований ChiCTR, публикации команды Huashan Hospital / NeuroXess 2024–2025 гг.).\n- Протокол Лю Лихуа — Даниловича: при дистанционной проверке [DESK/OSINT] очные шаги 1–4 не проводились (все флаги выставлены в false). Для возможного очного интервью зафиксированы открытые научные маркеры (импеданс электродов 10–100 кОм на 1 кГц, биосовместимость silk fibroin / PEDOT:PSS).\n\n3. ЛОГИСТИКА, ДОСТУП И БЕЗОПАСНОСТЬ\n- Маршрут «последней мили»: транспортный хаб Hongqiao Railway Station (虹桥火车站, линии метро L2 / L10 / L17, выход к восточному/северному трансферу) -> далее на такси (~10–15 мин) или автобусе (маршруты района Хуацао / Миньхан) до 958 Jinguang Road. Точный адрес для таксиста: 上海市闵行区金光路958号 / Jinguang Lu 958 / 958 Jinguang Road, Minhang District.\n- КПП и бронирование: статус mixed — проход на прилегающую территорию и в общественные зоны свободный, доступ в исследовательские и хирургические блоки только по согласованию с принимающей стороной и СКУД.\n- Специфика безопасности: строгий медицинский и этический комплаенс (Шаг 0) — запрет на фото- и видеосъёмку пациентов, медицинских карт, шильдиков диагностического оборудования и непубличных протоколов клинических испытаний.\n\n4. ИСТОЧНИКИ И ПОДТВЕРЖДЕНИЯ\n- https://www.huashan.org.cn/ (официальный портал Huashan Hospital, Fudan University)\n- https://www.chictr.org.cn/ (Китайский реестр клинических исследований ChiCTR — открытые протоколы испытаний BCI)\n- https://www.neuroxess.com/ (публикации о совместных клинических испытаниях гибких BCI на базе Huashan Hospital)",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Михайленко, Терпугова, Монина, Кондратенко, Вохидова, Смыслова.json"
+      },
+      {
+        "id": "OBS-1796615169811-900",
+        "timestamp": "2026-12-07T03:46:09.811Z",
+        "station_id": "ST_KANGXIN",
+        "station_name": "Kangxin Hwy / Gene Island (康新公路, L11)",
+        "cluster_id": "GEO_TIER2_KANGQIAO",
+        "domain_id": "DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING",
+        "trl_observed": 4,
+        "institution_name": "Shanghai Synthetic Biology Innovation Center & Zhangjiang Gene Island (张江基因岛)",
+        "notes": "В результате проверки информации установлено, что Shanghai Synthetic Biology Innovation Center и научный кластер Zhangjiang Gene Island действительно существуют и относятся к научно-технологической инфраструктуре Шанхая. Их деятельность связана с развитием синтетической биологии, генной инженерии, клеточных технологий, биомедицинских исследований и коммерциализацией научных разработок. Существование центра и его связь с Zhangjiang Gene Island подтверждаются официальными публикациями правительства Шанхая и администрации района Пудун. Вместе с тем выявлено расхождение в географической привязке объекта: на информационном экране указан адрес 3399 Kangxin Highway, Pudong, Shanghai, однако официальные источники не подтверждают его как адрес Shanghai Synthetic Biology Innovation Center. При этом по адресу 3399 Kangxin Highway зарегистрированы другие медицинские и биотехнологические организации, в том числе Cryofocus Medtech. Следовательно, возможно смешение адреса отдельных организаций с местоположением исследовательского центра. Также не удалось подтвердить принадлежность центра к Chinese Academy of Sciences (CAS), наличие статуса State Key Laboratory или отнесение его территории к объектам государственной тайны. Указанные требования о предъявлении оригинала российского загранпаспорта, приглашения с круглой печатью, регистрации в журнале PSB, запрете фото- и видеосъёмки, декларировании ноутбуков и ограничениях на использование VPN также не подтверждены официальными регламентами учреждения. Предварительное согласование посещений и контроль доступа являются обычной практикой научных организаций, однако это не доказывает наличие перечисленных специальных требований. С точки зрения R&D, Zhangjiang Gene Island представляет собой реальную научно-промышленную площадку, ориентированную на развитие генной и клеточной терапии, синтетической биологии, биотехнологических платформ и внедрение результатов исследований в промышленность. Данные направления соответствуют плану развития синтетической биологии Шанхая на 2023–2025 годы. Таким образом, научная основа информации достоверна, однако точный адрес центра, его институциональная принадлежность к CAS и заявленный закрытый пропускной режим документально не подтверждены. Основное выявленное несоответствие заключается в возможном смешении географической привязки Zhangjiang Gene Island с адресом 3399 Kangxin Highway без доказательств нахождения конкретного исследовательского центра по этому адресу.\nОсновные источники:\n1. https://english.pudong.gov.cn/ — администрация района Пудун, сведения о Zhangjiang Synthetic Biology Center.\n2.https://english.shanghai.gov.cn/ — правительство Шанхая, открытие Shanghai Synthetic Biology Innovation Center и развитие Zhangjiang Gene Island.\n3.  https://english.www.gov.cn/ — Государственный совет КНР, материалы о развитии биотехнологий\n4. https://www.cryofocus.com/ — Cryofocus Medtech, корпоративные сведения об адресе 3399 Kangxin Highway.\n[Примечание нормализации 2026-12-11: лишние пп. 5–6 про Hefei Institutes/ASIPP исключены из записи ST_KANGXIN и учтены в записи ST_HSR_HEFEI; domain_id исправлен на DOMAIN_07.]",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Макарьев Чернышов Дудин Пиксаев.json"
+      },
+      {
+        "id": "OBS-1796613595047-487",
+        "timestamp": "2026-12-07T03:19:55.046Z",
+        "station_id": "ST_HSR_HEFEI",
+        "station_name": "Hefei South HSR (合肥南站)",
+        "cluster_id": "GEO_EXTERNAL_HEFEI",
+        "domain_id": "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM",
+        "trl_observed": 4,
+        "institution_name": "USTC East Campus (Баохэ, 金寨路96号) & ASIPP CAS (Шушань, 蜀山湖路350号)",
+        "notes": "В ходе проверки информации, выявлена существенная ошибка в географической привязке University of Science and Technology of China (USTC). В указанном китайском адресе университета — 安徽省合肥市蜀山区金寨路96号 — неправильно обозначен административный район. Адрес No. 96 Jinzhai Road относится к восточному кампусу USTC, расположенному в районе Baohe (包河区), а не Shushan (蜀山区). Корректная запись адреса: 安徽省合肥市包河区金寨路96号, Hefei, Anhui, China.\n\nПри этом Institute of Plasma Physics Chinese Academy of Sciences (ASIPP) действительно расположен в районе Shushan по адресу No. 350 Shushanhu Road, Hefei, Anhui, China. Таким образом, на информационном экране смешаны географические данные двух самостоятельных научных организаций, расположенных в разных частях города Хэфэй.\nИсточники для проверки:\nUSTC — официальный сайт: https://en.ustc.edu.cn/\nASIPP — официальный сайт: https://english.ipp.cas.cn/\nHefei Institutes of Physical Science: https://english.hf.cas.cn/au/Contact/\nen.ustc.edu.cn\nUniversity of Science and Technology of China\n皖ICP备05002528号     皖公网安备34011102001530号\nОтдельного внимания заслуживает информация о пропускном режиме. В ней говорится об обязательном наличии оригинала российского заграничного паспорта, официального приглашения от руководителя института или лаборатории, круглой печати, регистрации посетителя на КПП, запрете фото- и видеосъёмки оборудования, декларировании ноутбуков и ограничениях на использование VPN. Часть этих требований соответствует общим принципам безопасности научных объектов и процедурам приёма иностранных исследователей. Например, USTC действительно использует систему контролируемого доступа на территорию кампуса и предусматривает предварительное согласование посещений принимающей стороной. Для официальных визитов также могут потребоваться приглашения и документы, оформленные университетом. Однако утверждения об обязательности именно российского загранпаспорта, наличии исключительно круглой печати, специальном журнале PSB, декларировании каждого ноутбука и полном запрете VPN не удалось подтвердить официальными документами USTC или ASIPP. Кроме того, наличие у учреждения статуса организации Китайской академии наук или государственной ключевой лаборатории само по себе не означает, что вся его территория является закрытым объектом или объектом государственной тайны. Поэтому формулировка «Закрытый периметр КПП (CAS / Гостайна)» выглядит чрезмерно обобщённой и требует официального подтверждения.",
+        "access_checkpoint_status": "restricted",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Макарьев Чернышов Дудин Пиксаев.json (dedup shanghai_matrix_patch_2026-12-07.json)"
+      },
+      {
+        "id": "OBS-1796615347619-839",
+        "timestamp": "2026-12-07T03:49:07.619Z",
+        "station_id": "ST_HSR_SUZHOU",
+        "station_name": "Suzhou Industrial Park HSR (苏州工业园区)",
+        "cluster_id": "GEO_EXTERNAL_SUZHOU",
+        "domain_id": "DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING",
+        "trl_observed": 4,
+        "institution_name": "BioBAY (星湖街218号生物纳米园) и SINANO CAS (若水路398号)",
+        "notes": "Режим проверки: [ HYBRID ] | Дата: 2026-12-07\nТип объекта: [ R&D / Инфраструктура (TRL 4-6) ]\n1. Верификация карточки и ошибки матрицы\nПодтверждено: Кластер Suzhou Nanotech Hub (Nanopolis) и BioBAY действительно являются ключевыми точками R&D в Сучжоу. Локация SINANO (Ruoshui Road) подтверждена.\nИсправить (ID объекта): В карточке на скриншоте указан ошибочный адрес «218 Xinghu Street» для SINANO. Это адрес BioBAY.\nБыло: «BioBAY & SINANO CAS, Suzhou Industrial Park, Jiangsu» (218 Xinghu Street)\nДолжно быть: Для SINANO - 398 Ruoshui Road, Suzhou Industrial Park . Для BioBAY - 218 Xinghu Street.\nТакже: Термин «D01: Фотонные мегаустановки (SSRF, SHINE)» технически относится к Шанхаю, а не к Сучжоу. В Сучжоу фокус на Nano-X (вакуумно-интегрированная платформа) и нанофотонику .\n\n2. Технологический профиль и оценка TRL\nСпециализация и ключевые установки: Основной фокус R&D - синтетическая биология, наноматериалы и вакуумные платформы. Ключевая установка - Nano-X (227-метровая линия сверхвысокого вакуума для атомно-слоевого производства) . В BioBAY - масштабирование биореакторов и разработка мРНК-препаратов.\nОбоснование TRL: Наблюдаемый TRL 4 (лабораторные прототипы) корректен для ранних стадий. Однако наличие пилотных линий (6-дюймовый MEMS-платформа в Nanopolis) и коммерческих производств в BioBAY позволяет оценить общий профиль кластера как TRL 4-6 (от прототипа до пилотной линии).\nРезультаты шагов: Шаг 1 (Фильтр витрины) - подтвержден (Nanopolis Exhibition Center). Шаг 2 (Стресс-тест субсидий) - подтвержден (господдержка SINANO и BioBAY).\n\n3. Логистика, доступ и безопасность\nМаршрут последней мили: От станции метро Suzhou Industrial Park HSR (苏州园区站) (линии 3/8). До SINANO (Ruoshui Road) можно добраться на такси (~15-20 мин) или автобусе. Для BioBAY (Xinghu Street) - короткая поездка на такси.\nКПП и бронирование: Вход в SINANO и BioBAY строго по предварительной регистрации. Используйте WeChat Mini-app для гостевой регистрации или паспортный контроль на стойке охраны. Фраза: «你好，我来访客登记，这是我的护照» (Здравствуйте, я на регистрацию посетителей, вот мой паспорт).\nСпецифика безопасности: Запрещена фотосъемка оборудования и внутренних помещений лабораторий (Шаг 0). Для входа в чистые комнаты (BioBAY/Nanopolis) требуется сопровождение сотрудника и ключ-карта.\n\n4. Источники и подтверждения\nURL 1: Официальный сайт SINANO (sinano.cas.cn) - подтверждение адреса (398 Ruoshui Road) и описания Nano-X .\nURL 2: Официальный сайт BioBAY (biobay.com.cn) - подтверждение статуса кластера и специализации на синтетической биологии .\nURL 3: Карта Nanopolis Suzhou (nanopolis.cn) - подтверждение наличия пилотных платформ и чистых комнат .",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Подгорная Иванова Лушова.json"
+      },
+      {
+        "id": "OBS-1796613220087-435",
+        "timestamp": "2026-12-07T03:13:40.087Z",
+        "station_id": "ST_YUNJIN",
+        "station_name": "Yunjin Road / West Bund AI (云锦路, L11)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+        "trl_observed": 4,
+        "institution_name": "West Bund International AI Center",
+        "notes": "1.Универсальные аллеи и открытый кампус не подтверждены для этой станции. Коворкинги обычно требуют регистрации. \n2. \"InterScince\" - неверное название, реальное \"Inter-S1\" (открытая научная мультимодальная модель Shanghai AI Lab и платформа Intern-Discovery.\n3. Свободный вход: торговый центр AI Plaza, парк вокруг башен и выставочная зона на 5,6 этажах. Закрытый вход: башни с офисами и лабораториями, пройти можно только по пропуску сотрудника или по предварительному приглашению.\n4. Внутри комплекса нет заводов или испытательных полигонов для роботов, это офисные R&D-центры (Alibaba, Huawei, Microsoft Research. На 5-6 этажах подиума работает открытая выставка, где показывают Soft для умного города, компьютерное зрение, медицинскую диагностику. Именно роботы-андроиды находятся в соседних зданиях инкубатора MOSU Space.\nДобавить: \n1. В кластере West Bund сосредоточены арт-пространства, прогулочные зоны у воды и рестораны: West Bund Art Center, West Bund Museum, Long Museum West Bund, Tank Shanghai, West Bund Riverside/ Runway Park, GATE M West Bund Dream Center.",
+        "access_checkpoint_status": "open",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Подгорная Лушова Иванова 30.11.26.json"
+      },
+      {
+        "id": "OBS-1796615097194-919",
+        "timestamp": "2026-12-07T03:44:57.194Z",
+        "station_id": "ST_XUJIAHUI",
+        "station_name": "Xujiahui / Tech Hub (徐家汇, L1/9/11)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+        "trl_observed": 1,
+        "institution_name": "[INFRA/LOGISTICS] Xujiahui Metro Station / SJTU Gate Proximity (徐家汇站)",
+        "notes": "Режим проверки: [DESK/OSINT] | Дата: 2026-12-07\n\nТип объекта: Инфраструктура (TRL: N/A)\n\nОбъект: Xujiahui Metro Station (徐家汇站), Shanghai, China.\n\n1. ВЕРИФИКАЦИЯ КАРТОЧКИ И ОШИБКИ МАТРИЦЫ\n\n* Подтверждено: станция Xujiahui (徐家汇) — пересадочный узел линий метро 1, 9 и 11.\n* Исправить: объект является транспортной инфраструктурой, а не лабораторией.\n* Организация поблизости: Shanghai Jiao Tong University (上海交通大学, SJTU).\n* Адрес кампуса: 上海市徐汇区华山路1954号 / 1954 Huashan Road, Xuhui District, Shanghai, China.\n\n2. ТЕХНОЛОГИЧЕСКИЙ ПРОФИЛЬ И ОЦЕНКА TRL/IDE\n\n* Специализация: транспортная инфраструктура; рядом расположен университетский исследовательский кампус.\n* Обоснование TRL: N/A — не применимо к транспортному объекту.\n* Результаты протокола: N/A.\n\n3. ЛОГИСТИКА, ДОСТУП И БЕЗОПАСНОСТЬ\n\n* Маршрут последней мили: метро Xujiahui, линии 1/9/11. Выход 18 — направление к району Gongcheng Road и университетскому кампусу (Gate 5).\n* Адрес для такси: 上海市徐汇区华山路1954号 / 1954 Huashan Road, Xuhui District, Shanghai.\n* КПП и бронирование: университетский кампус; Gate 5 — 55 West Guangyuan Road. Условия посещения и предварительной регистрации необходимо уточнять у университета.\n* Специфика безопасности: станция метро общедоступна; доступ в университетские и лабораторные корпуса может быть ограничен. Требования к пропуску не подтверждены.\n\n4. ИСТОЧНИКИ И ПОДТВЕРЖДЕНИЯ\n\n* URL 1 — Официальный сайт Shanghai Jiao Tong University https://en.sjtu.edu.cn/\n* URL 2 — Карта выходов и инфраструктуры станции Xujiahui  https://ditietong.cn/\n* URL 3 — Официальный транспортный справочник SJTU    https://ichinese.sjtu.edu.cn/en",
+        "access_checkpoint_status": "open",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Любивая Подольская Мешкова.json (без пустой записи OBS-1796614992020-390)"
+      },
+      {
+        "id": "OBS-1796613787603-512",
+        "timestamp": "2026-12-07T03:23:07.603Z",
+        "station_id": "ST_JIAODA",
+        "station_name": "Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+        "trl_observed": 1,
+        "institution_name": "[INFRA/LOGISTICS] SJTU Xuhui Campus — WeChat-бронирование, выход 1/5 и музей Цянь Сюэсэня",
+        "notes": "Здесь главная проблема — Институт медицинской робототехники указан не в том кампусе. Если оставить станцию как точку входа в исторический кампус Xuhui, вот что стоит добавить:\n\nПравила входа (критически важно)\nВход в кампус Xuhui SJTU строго по предварительной записи через официальный WeChat-аккаунт «上海交通大学» → меню «参观交大». Запись открывается в 7:00 и 13:00 на текущий день, места разбирают очень быстро . Иностранному студенту при входе нужно предъявить паспорт (не китайский ID). Вход рекомендуется через 5-е ворота (广元西路55号) — они работают дольше всего .\n\nМаршрут «последней мили» (уточнение)\nСтанция «Jiaotong University» (линии 10/11), Выход 1 — ближайший к воротам на Huashan Road. Но если идти к 5-м воротам, удобнее выйти из метро и пройти пешком около 5–8 минут.\n\nЧто посмотреть (бесплатно, но с нюансами)\n\n· 钱学森图书馆 (Qian Xuesen Library) — находится прямо у ворот на Huashan Road, до входа в кампус. Вход свободный, без записи. Работает вт–вс 9:00–17:00 (16:30停止入馆), понедельник — выходной. Для российских студентов это особенно интересно: Цянь Сюэсэнь учился в СССР/России, в музее есть настоящая ракета «Дунфэн-2А» . Это то, что можно посетить, даже если не удалось забронировать вход в кампус.\n· Внутри кампуса: маршрут «南洋寻踪线» — старые ворота 1935 года, памятник «饮水思源», старая библиотека (сейчас там музей, но в 2026 году может быть закрыта на ремонт) .\n\nГде поесть (для гостей)\nВ кампусе Xuhui для посетителей работают KFC и 教师活动中心 (Teachers' Activity Center), принимают WeChat/Alipay .",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796613756236-184",
+        "timestamp": "2026-12-07T03:22:36.236Z",
+        "station_id": "ST_TONGJI",
+        "station_name": "Tongji University (同济大学, L10/L18)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_03_EMBODIED_AI_ROBOTICS",
+        "trl_observed": 1,
+        "institution_name": "[INFRA/LOGISTICS] Tongji University — Кампус Сыпинлу (выход 5, D&I, сезонная запись)",
+        "notes": "Сейчас на карточке указан неверный адрес (объект водородных технологий на самом деле в Цзядине). Если оставить станцию как точку входа в кампус Siping Road, стоит добавить:\n\nПравила входа и бронирование\nВ обычное время кампус Siping Road открыт для посетителей, но в особые периоды (например, сезон сакуры с конца марта по начало апреля) вводится обязательная предварительная запись через систему «同济大学移动门户» в WeChat. В этот период вход возможен только пешком, автомобили не пускают . Для российского студента важно указать: иностранцу при входе нужен паспорт, а не китайское удостоверение.\n\nМаршрут «последней мили» (уточнение)\nСтанция «Tongji University» линии 10 — правильная. Но на карточке указан «Выход 1», хотя ближайший к главным воротам — Выход 5 (5号口) . Для таксиста: адрес 上海市杨浦区四平路1239号 (No. 1239 Siping Road).\n\nЧто посмотреть (бесплатно и по делу)\n\n· Школа дизайна и инноваций D&I (阜新路281号, рядом с кампусом). Это не DeepTech-лаборатория, но для студентов из России может быть интересна как пример креативной индустрии. Вход для индивидуальных посетителей — без записи, по паспорту .\n· Библиотека и главное здание — классические точки для фото, но внутрь учебных корпусов туристов не пускают.\n\nГде поесть\nВ кампусе Siping Road есть столовые, но для гостей они могут быть закрыты. Рядом с воротами на Siping Road есть сетевые кафе и рестораны быстрого питания, принимающие WeChat Pay/Alipay.",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796613609859-746",
+        "timestamp": "2026-12-07T03:20:09.859Z",
+        "station_id": "ST_JIAODA",
+        "station_name": "Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_03_EMBODIED_AI_ROBOTICS",
+        "trl_observed": 1,
+        "institution_name": "Shanghai Jiao Tong University — Xuhui Campus (разделение с Med Robotics Миньхан)",
+        "notes": "Критические ошибки \n1. Рассинхронизация географии: Институт медицинской робототехники указан не в том кампусе\nНа карточке объект «SJTU Xuhui Campus & Medical Robotics» привязан к адресу 1954 Huashan Road (кампус Сюйхуэй). Однако, согласно официальному сайту Института медицинской робототехники SJTU, его фактический адрес — «Трансляционный медицинский корпус, улица Дунчуань 800» (кампус Миньхан).\nНарушение: PDF, стр. 4, Hard Gate №4 — объект и адрес не совпадают. Патч будет отклонён.\n\n2. Фиктивные метрики TRL\nНа карточке указан «TRL 2–5». Согласно PDF (стр. 10), для университетских исследовательских центров без подтверждения конкретной технологии/продукта следует указывать «Оценка TRL: не калибровалась», а все флаги step1–step4 должны быть false.\nНарушение: PDF, стр. 4, Hard Gate №5.\n\nОшибки метаданных и логистики\n3. Статус доступа указан неверно\nНа карточке: «Свободный доступ / Вход без КПП». Фактически: вход в кампус Сюйхуэй SJTU требует предварительной записи через официальный аккаунт «上海交通大学» в WeChat (слоты разбирают в 7:00 и 13:00), при входе необходимо предъявить паспорт (иностранцам) или китайское удостоверение личности.\nИсправление: access_checkpoint_status → mixed, в notes указать: «Требуется запись через WeChat, вход по паспорту».\n\n4. Ошибка в указании выхода метро\nНа карточке: «Выход 1/7». Согласно данным метро, станция «Цзяотунский университет» имеет 7 выходов (1–7), и выход 1 находится на пересечении Хуашань-роуд и Хуайхай-чжун-лу, что действительно ближе к кампусу Сюйхуэй. Указание «Выход 1/7» допустимо, но для иностранного студента лучше уточнить: выход 1 — ближайший к воротам на Хуашань-роуд.\n\n5. Ошибка в названии объекта (неполное/неточное)\n«SJTU Xuhui Campus & Medical Robotics» — смешивает исторический кампус и институт, который физически находится в Миньхане. Согласно PDF, стр. 6, действует принцип атомарности: «1 объект = 1 запись». Если аудит проводится по кампусу Сюйхуэй, Институт медицинской робототехники следует исключить или оформить отдельной записью для кампуса Миньхан.\n\n Верно предоставленные данные:\n· Адрес кампуса Сюйхуэй: 1954 Huashan Road — верно.\n· Линии метро: 10 и 11 — верно, станция «Цзяотунский университет» является пересадочной.\n· Год основания SJTU (1896): верно, университет основан как Наньянская публичная школа.\n\n Рекомендации по исправлению \nБЫЛО: Medical Robotics (в карточке кампуса Сюйхуэй)\nДОЛЖНО БЫТЬ: Исключить из карточки Сюйхуэй; при необходимости оформить отдельную запись для кампуса Миньхан (东川路800号)\n\nБЫЛО: TRL 2–5\nДОЛЖНО БЫТЬ: Оценка TRL: не калибровалась (все step1-4: false)\n\nБЫЛО: Свободный доступ / Вход без КПП\nДОЛЖНО БЫТЬ: mixed (запись через WeChat «上海交通大学», вход по паспорту)\n\nБЫЛО: Выход 1/7\nДОЛЖНО БЫТЬ: Выход 1 (ближайший к воротам Хуашань-роуд); для такси: 华山路1954号",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796612847694-721",
+        "timestamp": "2026-12-07T03:07:27.694Z",
+        "station_id": "ST_FUDAN",
+        "station_name": "Fudan University (复旦大学, L18)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+        "trl_observed": 1,
+        "institution_name": "Fudan University — Профильная классификация домена и Neijuan",
+        "notes": "Проблемы с TRL-профилем и классификацией домена\n\n7. Домен указан неверно или смешан\n\n· На странице объект отнесён к «TRL 1–3» и «нейронауки + квант», но PDF-файл стр. 8 требует соответствия domain_id профилю объекта.\n· Факт: если объект действительно является «лабораторией функциональной геномики мозга», он должен относиться к DOMAIN_05 (нейротехнологии/BCI) или DOMAIN_07 (синтетическая биология), а не к фотонной меганауке (DOMAIN_01). Если включён «квант», следует отнести к DOMAIN_06 (посткремниевая фотоника/квант).\n· Нарушение: PDF-файл стр. 4 Hard Gate №4 (рассинхронизация домена); стр. 15, антипаттерн «Gene Island в DOMAIN_01».\n· Исправить: уточнить фактический профиль объекта, выбрать один domain_id или разделить на две записи.\n\n8. Противоречие в оценке Neijuan\n\n· На странице указано «Риск Neijuan: 3/10», но в описании объекта — государственная ключевая лаборатория, не подверженная рыночной конкуренции. Присвоение оценки Neijuan университетской лаборатории не имеет смысла (PDF-файл стр. 12 запрещает «субъективные туристические впечатления» и «оценки Neijuan»).\n· Исправить: удалить оценку Neijuan или указать «Не применимо (государственная лаборатория)».",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796612825870-659",
+        "timestamp": "2026-12-07T03:07:05.870Z",
+        "station_id": "ST_FUDAN",
+        "station_name": "Fudan University (复旦大学, L18)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_02_SOVEREIGN_AI4S",
+        "trl_observed": 1,
+        "institution_name": "[INFRA/LOGISTICS] Fudan University Handan Campus — Выход 1, запись WeChat и фраза для КПП",
+        "notes": "ошибки в метаданных и логистике \nОшибка в описании выхода метро\n\n· На странице: «Выход 2 (Кампус Ханьдань / Guoquan Rd)».\n· Факт: согласно результатам поиска, станция «Fudan University» линии 18 имеет несколько выходов, ближайший к кампусу Ханьдань — выход 1 (а не выход 2) . Выход 2 может вести в другом направлении.\n· Исправить: изменить на «Выход 1 (ближе к кампусу Ханьдань)».\n\n5. Режим доступа описан неверно\n\n· На странице: «КПП: Вход по паспорту / QR-регистрация», но далее написано «Свободный доступ / Открытая территория».\n· Факт: кампус Ханьдань Фудань требует предварительной записи (через мини-программу WeChat или официальный аккаунт), а не просто «свободный вход» . На странице упоминается QR-регистрация, но статус указан как «Свободный доступ», что противоречиво.\n· Исправить: установить access_checkpoint_status в mixed, в notes указать: «Требуется предварительная запись через официальный WeChat Фудань; при входе необходим паспорт».\n\n6. Неточность китайской фразы\n\n· На странице: «你好，我来访客登记，这是我的护照。» («Здравствуйте, я пришёл зарегистрироваться как посетитель, вот мой паспорт».)\n· Проблема: грамматически допустимо, но в реальной ситуации на КПП охранник скорее скажет «请出示您的预约码和护照» (Покажите QR-код записи и паспорт). Фраза на странице недостаточно конкретна.\n· Рекомендация: изменить на: «你好，我有预约，这是我的护照和预约码。» (Здравствуйте, у меня есть запись, вот мой паспорт и QR-код записи.)",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796612757143-245",
+        "timestamp": "2026-12-07T03:05:57.143Z",
+        "station_id": "ST_FUDAN",
+        "station_name": "Fudan University (复旦大学, L18)",
+        "cluster_id": "GEO_TIER1_XUHUI",
+        "domain_id": "DOMAIN_05_NEUROTECH_INVASIVE_BCI",
+        "trl_observed": 1,
+        "institution_name": "Fudan University — Верификация нейролаборатории (Ханьдань vs Фэнлинь / ECNU)",
+        "notes": "Критические ошибки\n\n1. Привязка объекта к неверному кампусу (рассинхронизация географии)\n\n· На странице указан адрес 220 Handan Road (кампус Ханьдань), но объект называется «State Key Lab of Brain Functional Genomics & Quantum».\n· Факт: Государственная ключевая лаборатория функциональной геномики мозга (State Key Lab of Brain Functional Genomics) исторически связана с кампусом Фэнлинь, а не с Ханьдань. Кроме того, в результатах поиска не обнаружено подтверждения существования единой «State Key Lab» с названием «Quantum» по адресу Ханьдань 220.\n· Нарушение: PDF-файл стр. 4, Hard Gate №4 «Рассинхронизация географии»; стр. 15, антипаттерн «смешение кампусов SJTU» имеет ту же логику.\n· Исправить: изменить адрес на фактическое местоположение лаборатории или удалить объект «Quantum» и оставить только реально существующую лабораторию.\n\n2. Фиктивные метрики верификации (TRL/флаги)\n\n· На странице указано «TRL 1–3», но PDF-файл стр. 10 требует: для университетов/многопрофильных парков при отсутствии подтверждающих доказательств следует указывать «Оценка TRL: не калибровалась».\n· Нарушение: PDF-файл стр. 4, Hard Gate №5 «Фиктивные метрики верификации»; стр. 15, антипаттерн «trl_observed: 4 и step1..3: true для ворот кампуса или KFC».\n· Исправить:  удалить значение TRL, указать в notes «Оценка TRL: не калибровалась», установить все step1–step4 в false.\n\n3. Заглушка в названии объекта (потенциальная проблема)\n\n· Название «State Key Lab of Brain Functional Genomics & Quantum» содержит несвязанные домены (геномика мозга + квант), что выглядит как искусственное объединение, а не официальное название. PDF-файл стр. 4 Hard Gate №3 запрещает заглушки.\n· Исправить: указать официальное полное название лаборатории или разделить на две отдельные записи (если действительно существуют две отдельные организации).",
+        "access_checkpoint_status": "mixed",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "verification_mode": "remote_osint",
+        "source_patch": "JSON/Сорока Ирина.json"
+      },
+      {
+        "id": "OBS-1796615872727-985",
+        "timestamp": "2026-12-07T03:57:52.727Z",
+        "station_id": "ST_JIADING_N",
+        "station_name": "Jiading North / SIOM (嘉定北, L11)",
+        "cluster_id": "GEO_TIER1_JIADING",
+        "domain_id": "DOMAIN_01_PHOTONICS_MEGASCIENCE",
+        "trl_observed": 4,
+        "institution_name": "Shanghai Institute of Optics and Fine Mechanics (SIOM CAS / 中国科学院上海光机所)",
+        "notes": "OSINT-анализ и фактологическая проверка информации о SIOM CAS\n\nВ рамках исследования проведён фактологический анализ информационной карточки Шанхайского института оптики и точной механики Китайской академии наук (SIOM CAS) на основании открытых официальных источников и научных публикаций.\n\nИнститут основан в мае 1964 года. Представленная научная специализация в целом соответствует его официальному профилю. Основными направлениями деятельности являются лазерные технологии высокой и сверхвысокой мощности, физика сильных полей, квантовая и прецизионная оптика, разработка оптических материалов и лазерных кристаллов. Участие института в проекте Station of Extreme Light (SEL) также подтверждается научными публикациями.\n\nНаибольшее количество неточностей выявлено в описании пропускного режима. Классификация всей территории института как закрытого объекта, связанного с государственной тайной, не имеет достаточного документального обоснования. Институт проводит публичные научно-просветительские мероприятия, однако это не свидетельствует о свободном доступе в исследовательские подразделения.\n\nУтверждения об обязательном предъявлении именно российского заграничного паспорта, регистрации паспортных данных в журнале PSB, наличии приглашения с круглой печатью, декларировании ноутбуков, запрете VPN и конкретных ограничениях на фотосъёмку не имеют достаточного подтверждения в открытых источниках. Поэтому корректнее обозначить режим доступа как «посещение в соответствии с регламентом принимающей организации». Конкретные административные требования необходимо уточнять непосредственно у администрации института.\n\nОтдельного внимания заслуживают количественные показатели. Согласно методологии NASA, TRL (Technology Readiness Level) характеризует степень технологической готовности конкретной разработки, поэтому присвоение всему институту уровня TRL 1–3 методологически некорректно. Оценка Neijuan (内卷) на уровне 2/10 также не имеет достаточного обоснования. Данный термин характеризует чрезмерную внутреннюю конкуренцию, сопровождающуюся увеличением трудозатрат без соразмерного роста результативности. Без определённой методики расчёта, критериев и эмпирических данных подобная количественная оценка не может считаться объективной.\n\nТаким образом, научно-техническая характеристика SIOM CAS преимущественно соответствует официальным источникам, тогда как описание пропускного режима содержит неподтверждённые сведения, а количественные показатели имеют методологические недостатки. Рекомендуется исключить необоснованные утверждения, разграничить фактическую и оценочную информацию, указывать первичные источники, дату проверки и уровень достоверности сведений.\n\nОграничением исследования является отсутствие доступа к внутренней нормативной документации института. Отсутствие публичного подтверждения отдельных требований не означает отсутствия соответствующих ограничений.",
+        "access_checkpoint_status": "restricted",
+        "verification_mode": "remote_osint",
+        "verification_protocol": {
+          "step1_showroom_filter": false,
+          "step2_subsidy_stress_test": false,
+          "step3_neijuan_test": false,
+          "step4_hangzhou_benchmark": false
+        },
+        "compliance_confirmed": true,
+        "source_patch": "JSON/Мельничук Захаров Бутырин.md (конвертировано в JSON)"
       }
     ]
   }

@@ -48,8 +48,8 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM',
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'Zhangjiang Hi-Tech 895 Incubator (张江高科895孵化基地)',
-      'Lightelligence / Silicon Photonics Cluster'
+      'Zhangjiang Hi-Tech 895 Incubator (张江高科895孵化器, 祖冲之路2305号B幢)',
+      'Lightelligence / Silicon Photonics & AI Chips'
     ]
   },
   ST_LONGYANG: {
@@ -151,7 +151,8 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_02_SOVEREIGN_AI4S',
     access_checkpoint_status: 'open',
     anchor_institutions: [
-      'Shanghai AI Laboratory — AI Tower West Bund (上海人工智能实验室)'
+      'Shanghai AI Laboratory — AI Tower West Bund (上海人工智能实验室)',
+      'West Bund International AI Center & MOSU Space (西岸智塔 / 模速空间)'
     ]
   },
   ST_JIANCHUAN: {
@@ -193,7 +194,8 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING',
     access_checkpoint_status: 'restricted',
     anchor_institutions: [
-      'Shanghai Synthetic Biology Innovation Center (Zhangjiang Gene Island / 张江基因岛)'
+      'Zhangjiang Gene Island (张江基因岛, 紫萍路889弄)',
+      'Shanghai Synthetic Biology Innovation Center (上海合成生物学创新中心, 广青路108号)'
     ]
   },
   ST_TONGJI: {
@@ -204,7 +206,8 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_03_EMBODIED_AI_ROBOTICS',
     access_checkpoint_status: 'open',
     anchor_institutions: [
-      'Tongji Clean Energy Auto Center & School of Design D&I (同济大学四平路校区)'
+      'Tongji Siping Campus & School of Design D&I (同济大学四平路校区, 阜新路281号)',
+      '[NOTE] Tongji Clean Energy Auto Center находится в кампусе Цзядин (曹安公路4800号)'
     ]
   },
   ST_FUDAN: {
@@ -215,19 +218,20 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_02_SOVEREIGN_AI4S',
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'Fudan University Handan Campus — Brain Genomics & Quantum (复旦大学邯郸校区)'
+      'Fudan University Handan Campus — AI, Quantum Materials & Microelectronics (复旦大学邯郸校区)',
+      '[NOTE] State Key Lab of Medical Neurobiology находится на кампусе Фэнлинь (Xuhui)'
     ]
   },
   ST_HONGQIAO: {
     station_id: 'ST_HONGQIAO',
     station_name: 'Hongqiao Hub / HSR (虹桥枢纽, L2/L10/HSR)',
-    cluster_id: 'GEO_TIER1_XUHUI',
-    actual_district: 'Minhang / Hongqiao Hub',
+    cluster_id: 'GEO_TIER2_MINHANG',
+    actual_district: 'Minhang District (Hongqiao)',
     domain_id: 'DOMAIN_05_NEUROTECH_INVASIVE_BCI',
-    access_checkpoint_status: 'open',
+    access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'Huashan Hospital Hongqiao Campus (华山医院虹桥院区)',
-      '[INFRA/LOGISTICS] Hongqiao Railway Hub'
+      'Huashan Hospital Hongqiao Campus (复旦大学附属华山医院虹桥院区, 金光路958号)',
+      '[INFRA/LOGISTICS] Hongqiao Railway & Metro Hub (открытая зона)'
     ]
   },
   ST_HSR_HANGZHOU: {
@@ -249,8 +253,8 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM',
     access_checkpoint_status: 'restricted',
     anchor_institutions: [
-      'USTC Quantum Hub (中国科学技术大学)',
-      'ASIPP CAS EAST/BEST Tokamak'
+      'USTC East Campus Quantum Hub (中国科学技术大学东校区, 包河区金寨路96号)',
+      'ASIPP CAS EAST/BEST Tokamak (中科院等离子体所, 蜀山区蜀山湖路350号)'
     ]
   },
   ST_HSR_SUZHOU: {
@@ -260,8 +264,8 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING',
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'Suzhou BioBAY (苏州生物医药产业园)',
-      'SINANO CAS'
+      'Suzhou BioBAY (苏州生物医药产业园, 星湖街218号)',
+      'SINANO CAS & Nano-X (中科院苏州纳米所, 若水路398号)'
     ]
   }
 };
