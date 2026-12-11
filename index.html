@@ -100,6 +100,7 @@
       font-family: var(--font-mono);
       font-weight: 600;
       border: 1px solid transparent;
+      text-box: trim-both cap alphabetic;
     }
 
     .badge-primary {
@@ -112,6 +113,205 @@
       background: rgba(16, 185, 129, 0.1);
       border-color: rgba(16, 185, 129, 0.3);
       color: var(--accent-green);
+    }
+
+    button.badge-about {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    button.badge-about:hover {
+      background: rgba(168, 85, 247, 0.28);
+      border-color: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    button.badge-about:active {
+      transform: scale(0.97);
+    }
+
+    .footer-about-btn {
+      background: none;
+      border: none;
+      color: var(--accent-blue);
+      font: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 0;
+      margin-left: 6px;
+    }
+
+    .footer-about-btn:hover {
+      color: #93c5fd;
+    }
+
+    /* ABOUT PROJECT NATIVE DIALOG */
+    dialog.about-dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      max-width: min(740px, calc(100vw - 24px));
+      max-height: 86dvh;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    dialog.about-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.about-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.about-dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    .about-dialog-header {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .about-dialog-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .about-dialog-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+    }
+
+    .about-close-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: rgba(30, 41, 59, 0.8);
+      color: var(--text-main);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-close-icon:hover {
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      background: #334155;
+    }
+
+    .about-dialog-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 18px 22px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .about-section {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .about-section h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .about-contributions {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .about-contributions li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .about-contributions li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .about-contributions strong {
+      color: #f8fafc;
+    }
+
+    .about-facts-list {
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+
+    .about-dates-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .about-dialog-footer {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-color);
+      background: rgba(15, 23, 42, 0.72);
+      flex-wrap: wrap;
     }
 
     main {
@@ -381,7 +581,8 @@
       <div class="badges">
         <span class="badge badge-primary">15-я пятилетка (2026–2030)</span>
         <span class="badge badge-success">Safe-by-Design Offline</span>
-        <span class="badge badge-primary">v5.1 PWA Expedition</span>
+        <span class="badge badge-primary" id="build-version-badge" title="Версия PWA-кеша и калибровки">v5.1.3 • 2026-12-11</span>
+        <button type="button" id="about-project-btn" class="badge badge-about" command="show-modal" commandfor="about-project-dialog">ℹ️ О проекте</button>
       </div>
     </div>
   </header>
@@ -530,7 +731,7 @@
       <div class="module-card featured" style="border-top: 3px solid #06b6d4;">
         <div>
           <span class="module-icon">📝</span>
-          <div class="module-title">Экспедиционный оффлайн-комплекс (v5.1)</div>
+          <div class="module-title">Экспедиционный оффлайн-комплекс (v5.1.3)</div>
           <div class="module-desc">
             Автономный инструментарий полевого исследователя: Service Worker PWA для глубоких станций метро и лабораторий, бортовой журнал заметок и чек-лист комплаенса КНР 2026.
           </div>
@@ -554,10 +755,102 @@
   </main>
 
   <footer>
-    <p>Проект «Навигатор по инновационному Китаю» • Safe-by-Design Offline-First • 2026</p>
+    <p>
+      Проект «Навигатор по инновационному Китаю» • v5.1.3 (2026-12-11 • 27 записей матрицы) • Safe-by-Design Offline-First •
+      <button type="button" class="footer-about-btn" command="show-modal" commandfor="about-project-dialog">О проекте</button>
+    </p>
   </footer>
 
+  <!-- ВСПЛЫВАЮЩЕЕ ОКНО «О ПРОЕКТЕ» (Native <dialog>, Safe-by-Design Offline-First) -->
+  <dialog id="about-project-dialog" class="about-dialog" closedby="any" aria-labelledby="about-project-title">
+    <div class="about-dialog-header">
+      <div>
+        <h1 id="about-project-title" class="about-dialog-title">Навигатор по инновационному Китаю (Шанхай)</h1>
+        <div class="about-dialog-meta">
+          <span>Версия v5.1.3</span>
+          <span>•</span>
+          <span>11.12.2026 (2026-12-11)</span>
+          <span>•</span>
+          <span>Safe-by-Design Offline-First</span>
+        </div>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="about-close-icon" aria-label="Закрыть окно «О проекте»" autofocus>✕</button>
+      </form>
+    </div>
+
+    <div class="about-dialog-body">
+      <section class="about-section">
+        <h2>👤 А.Л. Ивлев — архитектура, разработка и верификация проекта</h2>
+        <ul class="about-contributions">
+          <li><strong>Архитектура, онтология и комплаенс:</strong> проектирование архитектуры комплекса и регламента <em>Safe-by-Design Offline-First</em> (<code>ADR-001</code>, 0 внешних CDN и телеметрии), протокол полевого комплаенса КНР 2026, нормализация калибровочной матрицы Шанхая и Дельты Янцзы (<code>v2.2</code>), JSON-схема Draft-07 и консольный валидатор онтологии (<code>validate_matrix.py</code>).</li>
+          <li><strong>Портал и векторная картография метро:</strong> единый веб-хаб (<code>index.html</code>) и интерактивная SVG-карта инновационного метро Шанхая <code>v3.0</code> (10 линий L2–L18 и HSR, 28 станций, 21 объект, маршруты R1–R5, тепловые слои TRL / <em>Neijuan</em> / потоков конверсии, двуязычные такси-карточки, карточки доступа КПП, светлая и тёмная темы, безопасные вопросы <code>v3.0</code> на RU/EN/ZH).</li>
+          <li><strong>Аналитический движок IDE и дихотомия:</strong> математическая модель институциональной скорости <i>v</i><sub>eff</sub> = (<i>C</i> × <i>I</i> × <i>A</i>) / (100 × <i>D</i><sub>counter</sub>) (<code>ide_engine.js</code>), двухполусферный радар-паук 2.0, 5 сценарных стресс-тестов, Студия дихотомии «Шанхай (IDE) vs Ханчжоу (Anti-IDE)» (4 дуэли, 3 стресс-шока) и мобильный генератор отчётов для iOS (Brief, Markdown KaTeX, JSON Patch, AirDrop/Share/PDF).</li>
+          <li><strong>Кросс-региональное масштабирование и документация:</strong> онтология и компаратор 3 макрорегионов КНР — Дельта Янцзы, Большой Залив (GBA) и Пекин (<code>cross_region_engine.js</code>, 6-осевой триполярный радар, советник <em>DeepTech Matcher</em>, модель «Золотого треугольника» и регуляторных песочниц Хэтао, Линьган, Чжунгуаньцунь), монография сравнения макрорегионов и руководство пользователя (<code>USER_GUIDE.md</code>, <code>user_guide.html</code>).</li>
+          <li><strong>Экспедиционный офлайн-комплекс, LAN-сервер и дистрибуция:</strong> PWA Service Worker (<code>sw.js</code>, <code>manifest.json</code>), бортовой журнал полевых наблюдений (<code>field_logger.js</code>) с автоподстановкой метаданных и экспортом RFC 6902 JSON Patch, предрейсовый чеклист комплаенса КНР 2026, утилита патчинга матрицы (<code>patch_matrix.py</code>), автономный Python LAN-сервер с генератором QR-кодов ISO/IEC 18004 (<code>serve_teamlead.py</code>), сборка и санитарный аудит 3 дистрибутивов (<code>build_distribution.py</code>), деплой GitHub Pages (<code>deploy_pages.py</code>) и комплект автотестов.</li>
+          <li><strong>Аудит и калибровка полевых данных:</strong> методическое руководство по созданию патчей (<code>PATCH_CREATION_GUIDE.md</code>), разбор двух волн студенческих выгрузок, перекрёстная фактологическая калибровка карточек объектов и интеграция 27 верифицированных наблюдений в матрицу <code>v2.2</code>.</li>
+        </ul>
+      </section>
+
+      <section class="about-section">
+        <h2>🔍 Проверка фактов</h2>
+        <p class="about-facts-list">
+          Бутырин, Вохидова, Гусев, Дудин, Жданова, Захаров, Иванова, Коляда, Кондратенко, Королятин, Лих, Лушова, Любивая, Макарьев, Мельничук, Мешкова, Михайленко, Монина, Пиксаев, Подгорная, Подольская, Сильченко, Смыслова, Сорока Ирина, Терпугова, Фетисова, Чернышов.
+        </p>
+      </section>
+
+      <div class="about-dates-row">
+        <span><strong>Дата начала проекта:</strong> 27.11.2026</span>
+        <span><strong>Дата версии v5.1.3:</strong> 11.12.2026</span>
+      </div>
+    </div>
+
+    <div class="about-dialog-footer">
+      <span style="font-size:12px; color:var(--text-dim);">Навигатор по инновационному Китаю (Шанхай), v5.1.3 • 2026-12-11</span>
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary">Закрыть</button>
+      </form>
+    </div>
+  </dialog>
+
   <script>
+    // Инициализация прогрессивных фоллбэков для <dialog> (commandfor и closedby="any")
+    (function initAboutDialog() {
+      const aboutDialog = document.getElementById('about-project-dialog');
+      if (!aboutDialog) return;
+
+      aboutDialog.addEventListener('close', () => {
+        aboutDialog.returnValue = '';
+      });
+
+      if (!('commandForElement' in HTMLButtonElement.prototype)) {
+        document.querySelectorAll('[command="show-modal"][commandfor="about-project-dialog"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!aboutDialog.open) {
+              aboutDialog.showModal();
+            }
+          });
+        });
+      }
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        aboutDialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = outside(e, aboutDialog);
+        });
+        aboutDialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e, aboutDialog)) {
+            aboutDialog.close();
+          }
+          pressedOutside = false;
+        });
+      }
+    })();
+
     // Регистрация Service Worker для оффлайн-автономии (Safe-by-Design Offline-First)
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {

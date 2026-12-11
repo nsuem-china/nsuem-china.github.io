@@ -64,6 +64,8 @@
       border-radius: 4px;
       font-size: 10.5px;
       flex-shrink: 0;
+      white-space: nowrap;
+      text-box: trim-both cap alphabetic;
     }
     .brand-title {
       font-size: 14px;
@@ -766,7 +768,7 @@
       <div class="brand" style="display:flex;align-items:center;gap:8px;">
         <a href="index.html" style="color:#94a3b8;text-decoration:none;font-size:12px;border:1px solid #334155;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);">← Хаб</a>
         <a href="shanghai_metro.html" style="color:#38bdf8;text-decoration:none;font-size:12px;border:1px solid rgba(56,189,248,0.3);padding:3px 8px;border-radius:6px;background:rgba(56,189,248,0.1);">🚇 Метро</a>
-        <span class="brand-badge">v5.1 PWA Offline</span>
+        <span class="brand-badge" id="build-version-badge" title="Версия сборки и калибровки матрицы">v5.1.3 • 2026-12-11</span>
         <span id="pwa-status-badge" style="font-size:11px; padding:3px 8px; border-radius:12px; background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); font-weight:600;">🟢 PWA Ready</span>
         <div>
           <div class="brand-title">Навигатор разведки: Шанхай и Дельта Янцзы</div>
