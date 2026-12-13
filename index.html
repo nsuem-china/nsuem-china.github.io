@@ -12,7 +12,9 @@
     (function () {
       try {
         var t = localStorage.getItem('shanghai_metro_theme');
-        var theme = t === 'dark' ? 'dark' : 'light';
+        var theme = (t === 'dark' || t === 'light')
+          ? t
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         var m = document.getElementById('meta-theme-color');
         if (m) m.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f4f6f8');
@@ -20,82 +22,121 @@
     })();
   </script>
   <link rel="stylesheet" href="theme.css" />
+  <script src="app_shell.js" defer></script>
+  <script src="runtime_adapter.js" defer></script>
 </head>
 <body class="page-hub">
 
-  <!-- Единая шапка -->
-  <header class="app-header">
-    <div class="app-header-inner">
-      <a href="index.html" class="app-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg class="ico ico-lg" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"></circle>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-          </svg>
+  <!-- Единая адаптивная шапка App Shell -->
+  <div id="app-header-slot"
+       data-page="hub"
+       data-title="Навигатор по инновационному Китаю"
+       data-subline="SHANGHAI CORE • 15-Я ПЯТИЛЕТКА (2026–2030) • v6.0 PWA"></div>
+
+  <main class="bento-shell-main">
+    <div class="bento-grid">
+
+      <!-- Ряд 1 (левая колонка): Статус-карточка комплекса -->
+      <section class="bento-card bento-hero-card bento-span-5" aria-label="Статус исследовательского комплекса">
+        <div class="bento-hero-meta">
+          <span class="bento-pill tabular" id="build-version-badge" title="Версия PWA-кеша и калибровки">v6.0 • 2026-12-13</span>
+          <span class="bento-pill bento-pill-neutral">15-я пятилетка (2026–2030)</span>
         </div>
-        <div class="brand-text">
-          <div class="brand-name">Навигатор по инновационному Китаю</div>
-          <div class="brand-subline">SHANGHAI CORE • 15-Я ПЯТИЛЕТКА (2026–2030) • v5.2 PWA</div>
+        <div>
+          <h1 class="bento-hero-title">Исследовательский комплекс глубоких инноваций</h1>
+          <p class="bento-hero-desc">
+            Автономная цифровая среда технологической разведки в Шанхае и Дельте Янцзы на основе модели Лю Лихуа и Майка Даниловича (2026): мультипликатор IDE (<span class="math-inline"><i>C</i> × <i>I</i> × <i>A</i></span>), разделение TRL 1–3 / MRL 7–9, контрфакторы и сравнительный бенчмарк трёх макрорегионов.
+          </p>
         </div>
-      </a>
+      </section>
 
-      <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="index.html" class="nav-link active">Хаб</a>
-        <a href="shanghai_metro.html" class="nav-link">Метро</a>
-        <a href="shanghai_navigator.html" class="nav-link">Навигатор</a>
-        <a href="shanghai_navigator.html#field-logger" class="nav-link">Журнал</a>
-        <a href="user_guide.html" class="nav-link">Руководство</a>
-      </nav>
+      <!-- Ряд 1 (правая колонка): 2x2 живые виджеты прогресса стажёра -->
+      <section class="bento-span-7" aria-label="Живые показатели экспедиции">
+        <div class="bento-metrics-grid">
+          <a href="shanghai_metro.html" class="bento-metric-tile">
+            <div class="bento-metric-top">
+              <span class="bento-metric-label">Паспорт станций</span>
+              <span class="bento-metric-ico" aria-hidden="true">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"></rect><path d="M4 11h16M12 3v8M8 18l-2 3M16 18l2 3"></path></svg>
+              </span>
+            </div>
+            <div class="bento-metric-val tabular" id="metric-passport-val">0/21</div>
+            <div class="bento-metric-bar" aria-hidden="true">
+              <div class="bento-metric-fill" id="metric-passport-bar"></div>
+            </div>
+            <div class="bento-metric-sub">Посещённые объекты метро</div>
+          </a>
 
-      <div class="header-controls">
-        <span class="version-pill" id="build-version-badge" title="Версия PWA-кеша и калибровки">v5.2 • 2026-12-13</span>
-        <span class="status-pill" id="pwa-live-pill" title="Режим автономности Safe-by-Design Offline-First">
-          <span class="status-dot"></span>
-          <span id="pwa-live-text">Offline Ready</span>
-        </span>
-        <button type="button" id="about-project-btn" class="about-btn" command="show-modal" commandfor="about-project-dialog">ℹ️ О проекте</button>
-        <button class="theme-btn" id="theme-toggle-btn" type="button" onclick="toggleSiteTheme()" aria-label="Переключить тему">
-          <svg class="ico ico-sm" id="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-          <svg class="ico ico-sm" id="theme-ico-moon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <span class="theme-label" id="theme-toggle-label">Тёмная</span>
-        </button>
+          <a href="field_journal.html#compliance" class="bento-metric-tile">
+            <div class="bento-metric-top">
+              <span class="bento-metric-label">Комплаенс КНР</span>
+              <span class="bento-metric-ico tone-green" aria-hidden="true">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              </span>
+            </div>
+            <div class="bento-metric-val tabular" id="metric-compliance-val">0%</div>
+            <div class="bento-metric-bar" aria-hidden="true">
+              <div class="bento-metric-fill tone-green" id="metric-compliance-bar"></div>
+            </div>
+            <div class="bento-metric-sub" id="metric-compliance-sub">0 из 8 пунктов чеклиста</div>
+          </a>
+
+          <a href="field_journal.html" class="bento-metric-tile">
+            <div class="bento-metric-top">
+              <span class="bento-metric-label">Наблюдения</span>
+              <span class="bento-metric-ico tone-purple" aria-hidden="true">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+              </span>
+            </div>
+            <div class="bento-metric-val tabular" id="metric-observations-val">0</div>
+            <div class="bento-metric-sub">Локальные записи журнала</div>
+          </a>
+
+          <a href="data/shanghai_internship_calibration_matrix-v2.2.json" target="_blank" rel="noopener" class="bento-metric-tile">
+            <div class="bento-metric-top">
+              <span class="bento-metric-label">База матрицы v2.2</span>
+              <span class="bento-metric-ico tone-amber" aria-hidden="true">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              </span>
+            </div>
+            <div class="bento-metric-val tabular">221</div>
+            <div class="bento-metric-sub">3 макрорегиона • 6 осей • 48ч HQB</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Ряд 2: Компактная сворачиваемая памятка комплаенса (Шаг 0) -->
+      <div class="bento-span-12">
+        <details class="compliance-banner">
+          <summary>
+            <span class="compliance-summary-left">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4M12 16h.01"></path></svg>
+              <span>Шаг 0: Полевой комплаенс и цифровая гигиена в КНР (2026) — открыть памятку</span>
+            </span>
+            <svg class="ico ico-sm compliance-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="compliance-body">
+            <strong>СТРОГИЙ ЗАПРЕТ:</strong> Никакой физической инспекции маркировок насосов, спектрометров и криостатов в тоннелях SHINE и институтах CAS. Категорический запрет на вопросы об обходе экспортного контроля и yield rate чипов. Запрещён автоматизированный скрейпинг китайских сервисов (Data Security Law КНР). Все полевые выводы формулируются исключительно через призму открытых научных публикаций (IEEE, Nature, CNKI) и публичных патентов (CNIPA).
+          </div>
+        </details>
       </div>
-    </div>
-  </header>
 
-  <main class="hub-main">
-
-    <!-- Компактная верхняя плашка комплаенса (Шаг 0) -->
-    <details class="compliance-banner">
-      <summary>
-        <span class="compliance-summary-left">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4M12 16h.01"></path></svg>
-          <span>Шаг 0: Полевой комплаенс и цифровая гигиена в КНР (2026) — открыть памятку</span>
-        </span>
-        <svg class="ico ico-sm compliance-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
-      </summary>
-      <div class="compliance-body">
-        <strong>СТРОГИЙ ЗАПРЕТ:</strong> Никакой физической инспекции маркировок насосов, спектрометров и криостатов в тоннелях SHINE и институтах CAS. Категорический запрет на вопросы об обходе экспортного контроля и yield rate чипов. Запрещён автоматизированный скрейпинг китайских сервисов (Data Security Law КНР). Все полевые выводы формулируются исключительно через призму открытых научных публикаций (IEEE, Nature, CNKI) и публичных патентов (CNIPA).
+      <!-- Ряд 3: Заголовок секции рабочих модулей -->
+      <div class="bento-span-12 section-head">
+        <div class="section-heading">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          Рабочие модули экспедиции
+        </div>
+        <span class="section-meta tabular">4 инструмента</span>
       </div>
-    </details>
 
-    <!-- Быстрый запуск (2x2 на первом экране) -->
-    <div class="section-head">
-      <div class="section-heading">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-        Рабочие модули экспедиции
-      </div>
-      <span class="section-meta">4 инструмента</span>
-    </div>
-
-    <div class="launch-grid">
       <!-- Модуль 1: Карта метро -->
-      <article class="launch-card tone-blue">
+      <article class="launch-card tone-blue bento-span-6">
         <div class="launch-top">
           <div class="launch-icon" aria-hidden="true">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"></rect><path d="M4 11h16M12 3v8M8 18l-2 3M16 18l2 3M8.5 14.5h.01M15.5 14.5h.01"></path></svg>
           </div>
-          <span class="launch-ver">v3.0 SVG</span>
+          <span class="launch-ver tabular">v3.0 SVG</span>
         </div>
         <div>
           <div class="launch-title">Карта инновационного метро</div>
@@ -106,7 +147,7 @@
         <details class="card-details">
           <summary>
             <span>Подробнее о возможностях</span>
-            <svg class="ico ico-sm detail-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <svg class="ico ico-sm detail-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <ul class="feature-list">
             <li>Тепловые слои: TRL-зрелость, риск Neijuan (内卷), потоки знаний и режим КПП</li>
@@ -117,28 +158,28 @@
         </details>
         <a href="shanghai_metro.html" class="launch-action">
           <span>Запустить карту метро</span>
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </article>
 
       <!-- Модуль 2: Полевой навигатор -->
-      <article class="launch-card tone-indigo">
+      <article class="launch-card tone-indigo bento-span-6">
         <div class="launch-top">
           <div class="launch-icon" aria-hidden="true">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
           </div>
-          <span class="launch-ver">v5.2 PWA</span>
+          <span class="launch-ver tabular">v6.0 PWA</span>
         </div>
         <div>
           <div class="launch-title">Полевой навигатор и IDE-калькулятор</div>
           <p class="launch-summary">
-            4-панельный дашборд: радар-паук модели <span class="math-inline"><i>Velocity</i> = <i>C</i> × <i>I</i> × <i>A</i></span>, стресс-тесты субсидий и генератор отчётов для iOS.
+            Аналитический дашборд: радар-паук модели <span class="math-inline"><i>Velocity</i> = <i>C</i> × <i>I</i> × <i>A</i></span>, дихотомия Шанхай vs Ханчжоу и генератор отчётов для iOS.
           </p>
         </div>
         <details class="card-details">
           <summary>
             <span>Подробнее о возможностях</span>
-            <svg class="ico ico-sm detail-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <svg class="ico ico-sm detail-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <ul class="feature-list">
             <li>Радар-паук IDE vs контрфакторы для каждого из 9 пространственных кластеров</li>
@@ -147,19 +188,19 @@
             <li>Сравнение моделей: Шанхайский госсимбиоз vs Ханчжоуский рыночный драйв</li>
           </ul>
         </details>
-        <a href="shanghai_navigator.html" class="launch-action">
+        <a href="shanghai_navigator.html#ide" class="launch-action">
           <span>Запустить полевой навигатор</span>
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </article>
 
       <!-- Модуль 3: Компаратор 3 макрорегионов -->
-      <article class="launch-card tone-green">
+      <article class="launch-card tone-green bento-span-6">
         <div class="launch-top">
           <div class="launch-icon" aria-hidden="true">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon><line x1="12" y1="22" x2="12" y2="12"></line><line x1="22" y1="8.5" x2="12" y2="12"></line><line x1="2" y1="8.5" x2="12" y2="12"></line></svg>
           </div>
-          <span class="launch-ver">v2.3.0</span>
+          <span class="launch-ver tabular">v2.3.0</span>
         </div>
         <div>
           <div class="launch-title">Компаратор 3 макрорегионов</div>
@@ -170,7 +211,7 @@
         <details class="card-details">
           <summary>
             <span>Подробнее о возможностях</span>
-            <svg class="ico ico-sm detail-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <svg class="ico ico-sm detail-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <ul class="feature-list">
             <li>6-осевой триполярный SVG-радар: <span class="math-inline"><i>C</i>, <i>I</i>, <i>A</i>, <i>H</i><sub>proto</sub>, <i>F</i><sub>sc</sub>, <i>X</i><sub>cross</sub></span></li>
@@ -179,19 +220,19 @@
             <li>Регуляторные песочницы: Хэтао (Шэньчжэнь — Гонконг), Линьган и Чжунгуаньцунь</li>
           </ul>
         </details>
-        <a href="shanghai_navigator.html" onclick="try{localStorage.setItem('open_macro_modal','true')}catch(e){}" class="launch-action">
+        <a href="shanghai_navigator.html#macro-regions" class="launch-action">
           <span>Открыть компаратор макрорегионов</span>
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </article>
 
       <!-- Модуль 4: Экспедиционный полевой журнал -->
-      <article class="launch-card tone-cyan">
+      <article class="launch-card tone-cyan bento-span-6">
         <div class="launch-top">
           <div class="launch-icon" aria-hidden="true">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
           </div>
-          <span class="launch-ver">v5.2 • Веха 5</span>
+          <span class="launch-ver tabular">v6.0 • Веха 5</span>
         </div>
         <div>
           <div class="launch-title">Полевой журнал и оффлайн-комплекс</div>
@@ -202,32 +243,59 @@
         <details class="card-details">
           <summary>
             <span>Подробнее о возможностях</span>
-            <svg class="ico ico-sm detail-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <svg class="ico ico-sm detail-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <ul class="feature-list">
             <li>Автономный Service Worker (App Shell кеширование, 0 CDN, Safe-by-Design)</li>
-            <li>Бортовой журнал с привязкой к станциям метро (ST_ZHANGJIANG, ST_DISHUI и др.)</li>
+            <li>Бортовой журнал с привязкой к станциям метро (ST_ZHANGJIANG_HT, ST_DISHUI и др.)</li>
             <li>Интерактивный чек-лист комплаенса КНР (4 запрета Шаг 0 + 4 проверки готовности)</li>
             <li>Экспорт в RFC 6902 JSON Patch (для <code>patch_matrix.py</code>) и экспедиционный Markdown</li>
           </ul>
         </details>
-        <a href="shanghai_navigator.html#field-logger" class="launch-action">
+        <a href="field_journal.html" class="launch-action">
           <span>Открыть полевой журнал</span>
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </article>
-    </div>
 
-    <!-- Вспомогательные материалы: База JSON и Руководство -->
-    <div class="section-head">
-      <div class="section-heading">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-        База данных и документация
+      <!-- Ряд 4: Интерактивный инспектор макрорегионов -->
+      <div class="bento-span-12 section-head">
+        <div class="section-heading">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Инновационные макрорегионы (15-я пятилетка)
+        </div>
       </div>
-    </div>
 
-    <div class="utility-row">
-      <article class="utility-card">
+      <section class="regions-panel bento-span-12" aria-label="Инновационные макрорегионы Китая">
+        <div class="region-chips" role="tablist">
+          <button class="region-chip active" type="button" role="tab" aria-selected="true" data-region="yrd" data-tone="blue" onclick="selectRegion('yrd')">
+            <span class="region-dot" aria-hidden="true"></span>Шанхай и Дельта Янцзы
+          </button>
+          <button class="region-chip" type="button" role="tab" aria-selected="false" data-region="hz" data-tone="purple" onclick="selectRegion('hz')">
+            <span class="region-dot" aria-hidden="true"></span>Ханчжоу (Anti-IDE)
+          </button>
+          <button class="region-chip" type="button" role="tab" aria-selected="false" data-region="gba" data-tone="green" onclick="selectRegion('gba')">
+            <span class="region-dot" aria-hidden="true"></span>Большой Залив (GBA)
+          </button>
+          <button class="region-chip" type="button" role="tab" aria-selected="false" data-region="bj" data-tone="red" onclick="selectRegion('bj')">
+            <span class="region-dot" aria-hidden="true"></span>Пекин (Jing-Jin-Ji)
+          </button>
+        </div>
+        <div class="region-insight" id="region-insight-box">
+          <div><strong>Шанхай и Дельта Янцзы:</strong> госсимбиоз, меганаука (SHINE / SSRF), фотоника Чжанцзяна и серийное масштабирование Линьгана.</div>
+          <a href="shanghai_metro.html">Открыть схему метро →</a>
+        </div>
+      </section>
+
+      <!-- Ряд 5: База данных и документация -->
+      <div class="bento-span-12 section-head">
+        <div class="section-heading">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          База данных и документация
+        </div>
+      </div>
+
+      <article class="utility-card bento-span-6">
         <div class="utility-head">
           <div class="utility-icon" aria-hidden="true">
             <svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
@@ -239,11 +307,11 @@
         </div>
         <a href="data/shanghai_internship_calibration_matrix-v2.2.json" target="_blank" rel="noopener" class="utility-btn">
           <span>Открыть JSON матрицы</span>
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
       </article>
 
-      <article class="utility-card">
+      <article class="utility-card bento-span-6">
         <div class="utility-head">
           <div class="utility-icon" aria-hidden="true">
             <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -255,174 +323,85 @@
         </div>
         <a href="user_guide.html" class="utility-btn">
           <span>Читать руководство</span>
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
       </article>
+
     </div>
-
-    <!-- Интерактивный инспектор макрорегионов -->
-    <div class="section-head">
-      <div class="section-heading">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-        Инновационные макрорегионы (15-я пятилетка)
-      </div>
-    </div>
-
-    <section class="regions-panel" aria-label="Инновационные макрорегионы Китая">
-      <div class="region-chips" role="tablist">
-        <button class="region-chip active" type="button" data-region="yrd" data-tone="blue" onclick="selectRegion('yrd')">
-          <span class="region-dot"></span>Шанхай и Дельта Янцзы
-        </button>
-        <button class="region-chip" type="button" data-region="hz" data-tone="purple" onclick="selectRegion('hz')">
-          <span class="region-dot"></span>Ханчжоу (Anti-IDE)
-        </button>
-        <button class="region-chip" type="button" data-region="gba" data-tone="green" onclick="selectRegion('gba')">
-          <span class="region-dot"></span>Большой Залив (GBA)
-        </button>
-        <button class="region-chip" type="button" data-region="bj" data-tone="red" onclick="selectRegion('bj')">
-          <span class="region-dot"></span>Пекин (Jing-Jin-Ji)
-        </button>
-      </div>
-      <div class="region-insight" id="region-insight-box">
-        <div><strong>Шанхай и Дельта Янцзы:</strong> госсимбиоз, меганаука (SHINE / SSRF), фотоника Чжанцзяна и серийное масштабирование Линьгана.</div>
-        <a href="shanghai_metro.html">Открыть схему метро →</a>
-      </div>
-    </section>
-
-    <!-- Контекст исследования и ключевые метрики -->
-    <section class="context-card">
-      <div>
-        <h1>Исследовательский комплекс глубоких инноваций: Шанхай и Дельта Янцзы</h1>
-        <p>
-          Автономная цифровая среда технологической разведки и полевой верификации на основе модели Лю Лихуа и Майка Даниловича (2026) <em>«The Transformation of China»</em>:
-          мультипликатор IDE (<span class="math-inline"><i>C</i> × <i>I</i> × <i>A</i></span>), разделение TRL 1–3 и MRL 7–9, учёт институциональных контрфакторов (Neijuan, Chokepoints, Lock-in) и сравнительный бенчмарк трёх макрорегионов.
-        </p>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-val">3</div>
-          <div class="kpi-lbl">Инновационных макрорегиона</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-val">21+</div>
-          <div class="kpi-lbl">Пространственных узлов</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-val">6</div>
-          <div class="kpi-lbl">Осей компаратора возможностей</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-val">48ч</div>
-          <div class="kpi-lbl">Спринт прототипирования (HQB)</div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="app-footer">
-    Проект «Навигатор по инновационному Китаю» • v5.2 (2026-12-13 • 221 запись матрицы) • Safe-by-Design Offline-First •
+    Проект «Навигатор по инновационному Китаю» • v6.0 (2026-12-13 • 221 запись матрицы) • Safe-by-Design Offline-First •
     <button type="button" class="footer-about-btn" command="show-modal" commandfor="about-project-dialog">О проекте</button>
   </footer>
 
-  <!-- Мобильный нижний Tab Bar -->
-  <nav class="app-bottom-nav" aria-label="Мобильная навигация">
-    <a href="index.html" class="bnav-item active">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-      <span>Хаб</span>
-    </a>
-    <a href="shanghai_metro.html" class="bnav-item">
-      <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"></rect><path d="M4 11h16M12 3v8M8 18l-2 3M16 18l2 3"></path></svg>
-      <span>Метро</span>
-    </a>
-    <a href="shanghai_navigator.html" class="bnav-item">
-      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-      <span>Навигатор</span>
-    </a>
-    <a href="shanghai_navigator.html#field-logger" class="bnav-item">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-      <span>Журнал</span>
-    </a>
-    <a href="user_guide.html" class="bnav-item">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-      <span>Гид</span>
-    </a>
-  </nav>
-
-  <!-- ВСПЛЫВАЮЩЕЕ ОКНО «О ПРОЕКТЕ» (Native <dialog>, Safe-by-Design Offline-First) -->
-  <dialog id="about-project-dialog" class="about-dialog" closedby="any" aria-labelledby="about-project-title">
-    <div class="about-dialog-header">
-      <div>
-        <h1 id="about-project-title" class="about-dialog-title">Навигатор по инновационному Китаю (Шанхай)</h1>
-        <div class="about-dialog-meta">
-          <span>Версия v5.2</span>
-          <span>•</span>
-          <span>13.12.2026 (2026-12-13)</span>
-          <span>•</span>
-          <span>Safe-by-Design Offline-First</span>
-        </div>
-      </div>
-      <form method="dialog">
-        <button type="submit" class="about-close-icon" aria-label="Закрыть окно «О проекте»" autofocus>✕</button>
-      </form>
-    </div>
-
-    <div class="about-dialog-body">
-      <section class="about-section">
-        <h2>👤 А.Л. Ивлев — архитектура, разработка и верификация проекта</h2>
-        <ul class="about-contributions">
-          <li><strong>Архитектура, онтология и комплаенс:</strong> проектирование архитектуры комплекса и регламента <em>Safe-by-Design Offline-First</em> (<code>ADR-001</code>, 0 внешних CDN и телеметрии), протокол полевого комплаенса КНР 2026, нормализация калибровочной матрицы Шанхая и Дельты Янцзы (<code>v2.2</code>), JSON-схема Draft-07 и консольный валидатор онтологии (<code>validate_matrix.py</code>).</li>
-          <li><strong>Портал и векторная картография метро:</strong> единый веб-хаб (<code>index.html</code>) и интерактивная SVG-карта инновационного метро Шанхая <code>v3.0</code> (10 линий L2–L18 и HSR, 28 станций, 21 объект, маршруты R1–R5, тепловые слои TRL / <em>Neijuan</em> / потоков конверсии, двуязычные такси-карточки, карточки доступа КПП, светлая и тёмная темы, безопасные вопросы <code>v3.0</code> на RU/EN/ZH).</li>
-          <li><strong>Аналитический движок IDE и дихотомия:</strong> математическая модель институциональной скорости <i>v</i><sub>eff</sub> = (<i>C</i> × <i>I</i> × <i>A</i>) / (100 × <i>D</i><sub>counter</sub>) (<code>ide_engine.js</code>), двухполусферный радар-паук 2.0, 5 сценарных стресс-тестов, Студия дихотомии «Шанхай (IDE) vs Ханчжоу (Anti-IDE)» (4 дуэли, 3 стресс-шока) и мобильный генератор отчётов для iOS (Brief, Markdown KaTeX, JSON Patch, AirDrop/Share/PDF).</li>
-          <li><strong>Кросс-региональное масштабирование и документация:</strong> онтология и компаратор 3 макрорегионов КНР — Дельта Янцзы, Большой Залив (GBA) и Пекин (<code>cross_region_engine.js</code>, 6-осевой триполярный радар, советник <em>DeepTech Matcher</em>, модель «Золотого треугольника» и регуляторных песочниц Хэтао, Линьган, Чжунгуаньцунь), монография сравнения макрорегионов и руководство пользователя (<code>USER_GUIDE.md</code>, <code>user_guide.html</code>).</li>
-          <li><strong>Экспедиционный офлайн-комплекс, LAN-сервер и дистрибуция:</strong> PWA Service Worker (<code>sw.js</code>, <code>manifest.json</code>), бортовой журнал полевых наблюдений (<code>field_logger.js</code>) с автоподстановкой метаданных и экспортом RFC 6902 JSON Patch, предрейсовый чеклист комплаенса КНР 2026, утилита патчинга матрицы (<code>patch_matrix.py</code>), автономный Python LAN-сервер с генератором QR-кодов ISO/IEC 18004 (<code>serve_teamlead.py</code>), сборка и санитарный аудит 3 дистрибутивов (<code>build_distribution.py</code>), деплой GitHub Pages (<code>deploy_pages.py</code>) и комплект автотестов.</li>
-          <li><strong>Аудит и калибровка полевых данных:</strong> методическое руководство по созданию патчей (<code>PATCH_CREATION_GUIDE.md</code>), разбор трёх волн студенческих выгрузок (включая независимую экспертизу и QA-аудит Волны 3 группы ВБК501), перекрёстная фактологическая калибровка карточек объектов и интеграция 221 верифицированного наблюдения в матрицу <code>v2.2</code>.</li>
-        </ul>
-      </section>
-
-      <section class="about-section">
-        <h2>🔍 Проверка фактов</h2>
-        <p class="about-facts-list">
-          Ананьев, Бакулина, Борисова, Бутырин, Вохидова, Голикова, Громыкин, Гусев, Дудин, Жданова, Захаров, Иванова, Кашко, Кириченова, Коляда, Кондратенко, Королятин, Лих, Лушова, Любивая, Макарьев, Мельничук, Мешкова, Михайленко, Монина, Пиксаев, Плоцкая, Подгорная, Подольская, Сильченко, Смыслова, Сорока Ирина, Суслова, Терпугова, Фетисова, Чернышов.
-        </p>
-      </section>
-
-      <div class="about-dates-row">
-        <span><strong>Дата начала проекта:</strong> 27.11.2026</span>
-        <span><strong>Дата версии v5.2:</strong> 13.12.2026</span>
-      </div>
-    </div>
-
-    <div class="about-dialog-footer">
-      <span class="about-footer-meta">Навигатор по инновационному Китаю (Шанхай), v5.2 • 2026-12-13</span>
-      <form method="dialog">
-        <button type="submit" class="about-primary-btn">Закрыть</button>
-      </form>
-    </div>
-  </dialog>
+  <!-- Единый 5-вкладочный Mobile Bottom Tab Bar -->
+  <div id="app-tabbar-slot" data-page="hub"></div>
 
   <script>
-    // 1. Синхронизация Светлой / Тёмной темы (единый ключ shanghai_metro_theme)
-    function syncThemeUI() {
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var lbl = document.getElementById('theme-toggle-label');
-      var sun = document.getElementById('theme-ico-sun');
-      var moon = document.getElementById('theme-ico-moon');
-      var meta = document.getElementById('meta-theme-color');
-      if (lbl) lbl.textContent = isDark ? 'Светлая' : 'Тёмная';
-      if (sun) sun.style.display = isDark ? 'inline-block' : 'none';
-      if (moon) moon.style.display = isDark ? 'none' : 'inline-block';
-      if (meta) meta.setAttribute('content', isDark ? '#0f1115' : '#f4f6f8');
+    // 1. Живые виджеты прогресса экспедиции из localStorage (read-only)
+    function hydrateHubMetrics() {
+      var TOTAL_STATIONS = 21;
+      var COMPLIANCE_KEYS = [
+        'no_hardware_inspection',
+        'no_yield_inquiry',
+        'no_scraping',
+        'no_cloud_telemetry',
+        'offline_pwa_ready',
+        'data_hygiene_mode',
+        'taxi_bilingual_ready',
+        'checkpoint_protocol'
+      ];
+
+      // Паспорт станций (shanghai_metro_v30_visited)
+      var visitedCount = 0;
+      try {
+        var visitedRaw = localStorage.getItem('shanghai_metro_v30_visited');
+        if (visitedRaw) {
+          var parsedVisited = JSON.parse(visitedRaw);
+          if (Array.isArray(parsedVisited)) visitedCount = parsedVisited.length;
+        }
+      } catch (e) {}
+      var passportVal = document.getElementById('metric-passport-val');
+      var passportBar = document.getElementById('metric-passport-bar');
+      if (passportVal) passportVal.textContent = visitedCount + '/' + TOTAL_STATIONS;
+      if (passportBar) passportBar.style.width = Math.min(100, Math.round((visitedCount / TOTAL_STATIONS) * 100)) + '%';
+
+      // Комплаенс КНР (chinanav_compliance_checklist_v1)
+      var checkedCount = 0;
+      try {
+        var clRaw = localStorage.getItem('chinanav_compliance_checklist_v1');
+        if (clRaw) {
+          var parsedCl = JSON.parse(clRaw);
+          if (parsedCl && typeof parsedCl === 'object') {
+            COMPLIANCE_KEYS.forEach(function (k) {
+              if (parsedCl[k] === true) checkedCount += 1;
+            });
+          }
+        }
+      } catch (e) {}
+      var compliancePct = Math.round((checkedCount / COMPLIANCE_KEYS.length) * 100);
+      var compVal = document.getElementById('metric-compliance-val');
+      var compBar = document.getElementById('metric-compliance-bar');
+      var compSub = document.getElementById('metric-compliance-sub');
+      if (compVal) compVal.textContent = compliancePct + '%';
+      if (compBar) compBar.style.width = compliancePct + '%';
+      if (compSub) compSub.textContent = checkedCount + ' из ' + COMPLIANCE_KEYS.length + ' пунктов чеклиста';
+
+      // Наблюдения бортового журнала (chinanav_field_observations_v1)
+      var obsCount = 0;
+      try {
+        var obsRaw = localStorage.getItem('chinanav_field_observations_v1');
+        if (obsRaw) {
+          var parsedObs = JSON.parse(obsRaw);
+          if (Array.isArray(parsedObs)) obsCount = parsedObs.length;
+        }
+      } catch (e) {}
+      var obsVal = document.getElementById('metric-observations-val');
+      if (obsVal) obsVal.textContent = String(obsCount);
     }
 
-    function toggleSiteTheme() {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('shanghai_metro_theme', next); } catch (e) {}
-      syncThemeUI();
-    }
-
-    // 2. Интерактивный инспектор макрорегионов
+    // 2. Интерактивный инспектор макрорегионов (нативные URL-хэши)
     var REGION_INFO = {
       yrd: {
         html: '<strong>Шанхай и Дельта Янцзы:</strong> госсимбиоз, меганаука (SHINE / SSRF), фотоника Чжанцзяна и серийное масштабирование Линьгана.',
@@ -431,99 +410,45 @@
       },
       hz: {
         html: '<strong>Ханчжоу (Anti-IDE группа):</strong> рыночный венчурный драйв — DeepSeek, Unitree Robotics, Westlake University, BrainCo.',
-        href: 'shanghai_navigator.html',
+        href: 'shanghai_navigator.html#dichotomy',
         cta: 'Сравнить в навигаторе →'
       },
       gba: {
         html: '<strong>Большой Залив (GBA: Шэньчжэнь / Гонконг):</strong> аппаратный спринт прототипирования 48ч и трансграничная песочница Хэтао.',
-        href: 'shanghai_navigator.html',
-        cta: 'Открыть 6-осевой компаратор →',
-        openMacro: true
+        href: 'shanghai_navigator.html#macro-regions',
+        cta: 'Открыть 6-осевой компаратор →'
       },
       bj: {
         html: '<strong>Пекин (Jing-Jin-Ji):</strong> фундаментальная наука CAS, синхротрон HEPS, суверенный ИИ (BAAI) и нацпроекты MOST.',
-        href: 'shanghai_navigator.html',
-        cta: 'Открыть 6-осевой компаратор →',
-        openMacro: true
+        href: 'shanghai_navigator.html#macro-regions',
+        cta: 'Открыть 6-осевой компаратор →'
       }
     };
 
     function selectRegion(code) {
       document.querySelectorAll('.region-chip').forEach(function (el) {
-        el.classList.toggle('active', el.getAttribute('data-region') === code);
+        var isActive = el.getAttribute('data-region') === code;
+        el.classList.toggle('active', isActive);
+        el.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
       var info = REGION_INFO[code];
       var box = document.getElementById('region-insight-box');
       if (info && box) {
-        var onClickAttr = info.openMacro ? ' onclick="try{localStorage.setItem(\'open_macro_modal\',\'true\')}catch(e){}"' : '';
-        box.innerHTML = '<div>' + info.html + '</div><a href="' + info.href + '"' + onClickAttr + '>' + info.cta + '</a>';
+        box.innerHTML = '<div>' + info.html + '</div><a href="' + info.href + '">' + info.cta + '</a>';
       }
     }
 
-    // 3. Живой статус сети
-    function updateNetworkBadge() {
-      var pill = document.getElementById('pwa-live-pill');
-      var txt = document.getElementById('pwa-live-text');
-      if (!pill || !txt) return;
-      if (navigator.onLine) {
-        pill.classList.remove('is-offline');
-        txt.textContent = 'PWA Ready';
-      } else {
-        pill.classList.add('is-offline');
-        txt.textContent = 'Offline Mode';
-      }
-    }
+    hydrateHubMetrics();
+    window.addEventListener('storage', hydrateHubMetrics);
+    window.addEventListener('pageshow', hydrateHubMetrics);
 
-    window.addEventListener('online', updateNetworkBadge);
-    window.addEventListener('offline', updateNetworkBadge);
-
-    syncThemeUI();
-    updateNetworkBadge();
-
-    // 4. Прогрессивные фоллбэки для <dialog> (commandfor и closedby="any")
-    (function initAboutDialog() {
-      var aboutDialog = document.getElementById('about-project-dialog');
-      if (!aboutDialog) return;
-
-      aboutDialog.addEventListener('close', function () {
-        aboutDialog.returnValue = '';
-      });
-
-      if (!('commandForElement' in HTMLButtonElement.prototype)) {
-        document.querySelectorAll('[command="show-modal"][commandfor="about-project-dialog"]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            if (!aboutDialog.open) {
-              aboutDialog.showModal();
-            }
-          });
-        });
-      }
-
-      if (!('closedBy' in HTMLDialogElement.prototype)) {
-        var outside = function (e, dialog) {
-          var r = dialog.getBoundingClientRect();
-          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        };
-        var pressedOutside = false;
-        aboutDialog.addEventListener('pointerdown', function (e) {
-          pressedOutside = outside(e, aboutDialog);
-        });
-        aboutDialog.addEventListener('pointerup', function (e) {
-          if (pressedOutside && outside(e, aboutDialog)) {
-            aboutDialog.close();
-          }
-          pressedOutside = false;
-        });
-      }
-    })();
-
-    // 5. Регистрация Service Worker (Safe-by-Design PWA)
+    // 3. Регистрация Service Worker (Safe-by-Design PWA)
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').then(function (reg) {
-          console.log('✅ ServiceWorker зарегистрирован (Safe-by-Design PWA):', reg.scope);
+          console.log('[PWA] ServiceWorker зарегистрирован (Safe-by-Design):', reg.scope);
         }).catch(function (err) {
-          console.log('ℹ️ ServiceWorker offline notice:', err);
+          console.log('[PWA] ServiceWorker offline notice:', err);
         });
       });
     }

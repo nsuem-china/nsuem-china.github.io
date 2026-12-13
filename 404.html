@@ -3,29 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="meta-theme-color" content="#f4f6f8" />
   <meta http-equiv="refresh" content="1; url=./index.html" />
-  <title>Перенаправление на портал...</title>
+  <title>Перенаправление на портал — Навигатор по инновационному Китаю</title>
   <script>
     (function () {
       try {
         var t = localStorage.getItem('shanghai_metro_theme');
-        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        var theme = (t === 'dark' || t === 'light')
+          ? t
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f4f6f8');
       } catch (e) {}
     })();
-    window.location.replace("./index.html");
+    window.location.replace('./index.html');
   </script>
   <link rel="stylesheet" href="theme.css" />
 </head>
-<body class="page-404">
-  <div class="card-404">
-    <div class="brand-mark" style="margin: 0 auto;" aria-hidden="true">
-      <svg class="ico ico-lg" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9"></circle>
-        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-      </svg>
-    </div>
-    <h2>Навигатор по инновационному Китаю</h2>
-    <p>Страница перемещена. Выполняется перенаправление на <a href="./index.html">Главный портал</a>…</p>
-  </div>
+<body class="page-utility page-404">
+  <main class="utility-center-stage">
+    <section class="card-404" aria-label="Перенаправление на главный портал">
+      <div class="app-shell-brand-mark" aria-hidden="true">
+        <svg class="ico ico-lg" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+      </div>
+      <span class="card-404-code tabular">404 • PRJ-CHINANAV</span>
+      <h2>Навигатор по инновационному Китаю</h2>
+      <p>Запрошенная страница перемещена. Выполняется автоматическое перенаправление на главный портал.</p>
+      <a href="./index.html" class="card-404-cta">
+        <span>Перейти на Главный портал</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+    </section>
+  </main>
 </body>
 </html>

@@ -4,13 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" id="meta-theme-color" content="#f4f6f8" />
-  <title>Руководство пользователя — Навигатор по инновационному Китаю (v5.2 PWA)</title>
+  <title>Руководство пользователя — Навигатор по инновационному Китаю (v6.0 PWA)</title>
   <link rel="manifest" href="manifest.json" />
   <script>
     (function () {
       try {
         var t = localStorage.getItem('shanghai_metro_theme');
-        var theme = t === 'dark' ? 'dark' : 'light';
+        var theme = (t === 'dark' || t === 'light')
+          ? t
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         var m = document.getElementById('meta-theme-color');
         if (m) m.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f4f6f8');
@@ -18,41 +20,18 @@
     })();
   </script>
   <link rel="stylesheet" href="theme.css" />
+  <script src="app_shell.js" defer></script>
+  <script src="runtime_adapter.js" defer></script>
 </head>
 <body class="page-guide">
 
-  <header class="app-header">
-    <div class="app-header-inner">
-      <a href="index.html" class="app-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-        </div>
-        <div class="brand-text">
-          <div class="brand-name">Руководство пользователя</div>
-          <div class="brand-subline">НАВИГАТОР ПО ИННОВАЦИОННОМУ КИТАЮ • v5.2 PWA</div>
-        </div>
-      </a>
-
-      <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="index.html" class="nav-link">Хаб</a>
-        <a href="shanghai_metro.html" class="nav-link">Метро</a>
-        <a href="shanghai_navigator.html" class="nav-link">Навигатор</a>
-        <a href="shanghai_navigator.html#field-logger" class="nav-link">Журнал</a>
-        <a href="user_guide.html" class="nav-link active">Руководство</a>
-      </nav>
-
-      <div class="header-controls">
-        <button class="theme-btn" type="button" onclick="toggleSiteTheme()" aria-label="Переключить тему">
-          <svg class="ico ico-sm" id="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-          <svg class="ico ico-sm" id="theme-ico-moon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <span class="theme-label" id="theme-toggle-label">Тёмная</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <div id="app-header-slot"
+       data-page="guide"
+       data-title="Руководство пользователя"
+       data-subline="НАВИГАТОР ПО ИННОВАЦИОННОМУ КИТАЮ • v6.0 PWA"></div>
 
   <div class="guide-layout">
-    <!-- Боковое оглавление (Desktop) -->
+    <!-- Боковое липкое оглавление (Desktop) -->
     <aside class="guide-toc-sidebar" aria-label="Оглавление руководства">
       <div class="toc-heading">Оглавление</div>
       <ul class="toc-list">
@@ -98,15 +77,25 @@
         <h1>Руководство пользователя</h1>
         <p>
           Комплекс полевой технологической разведки (Шанхай, Дельта Янцзы, GBA, Пекин).<br />
-          Версия системы: v5.2 PWA (сборка 2026-12-13 • 15-я пятилетка КНР 2026–2030, горизонт 2045+).
+          Версия системы: v6.0 PWA (сборка 2026-12-13 • 15-я пятилетка КНР 2026–2030, горизонт 2045+).
         </p>
+        <div class="guide-hero-actions">
+          <button type="button" class="guide-action-btn" command="show-modal" commandfor="about-project-dialog">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>О проекте</span>
+          </button>
+          <button type="button" class="guide-action-btn guide-action-btn-primary" data-lan-only="true" data-open-qr="true">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"></path></svg>
+            <span>Показать QR группы</span>
+          </button>
+        </div>
       </div>
 
       <!-- Сворачиваемое оглавление для мобильных -->
       <details class="guide-toc-mobile">
         <summary>
           <span>Оглавление руководства</span>
-          <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </summary>
         <div class="guide-toc-mobile-body">
           <ul class="toc-list">
@@ -122,49 +111,58 @@
       </details>
 
       <!-- Section 1 -->
-      <section class="guide-section" id="sec-1">
-        <h2>1. Введение и архитектурные принципы</h2>
-        <p>«Навигатор по инновационному Китаю» — аналитический инструмент для полевой технологической разведки глубоких технологий (Deep-Tech) в Шанхае и Дельте реки Янцзы. Он деконструирует государственно-рыночную модель Китая по монографии Лю Лихуа и Майка Даниловича (2026) <em>«The Transformation of China»</em>:</p>
-        <ul>
-          <li><strong>Шкала зрелости TRL 1–9:</strong> демаркация фундаментального фронтира (TRL 1–3), инженерии долины смерти (TRL 4–6) и индустриальной сборки MRL (TRL 7–9).</li>
-          <li><strong>Институциональная скорость (IDE Model):</strong> расчёт эффективной скорости инноваций <code>v_eff = (C × I × A) / (100 × D_counter)</code>, где <em>C</em> — сжатие регуляторики, <em>I</em> — вертикальная интеграция, <em>A</em> — государственное поглощение рисков, а <em>D_counter</em> — дисконт институционального сопротивления среды.</li>
-          <li><strong>4 скрытых контрфактора:</strong> ценовая инволюция (<em>Neijuan</em>), технологические уязвимости (<em>Chokepoints</em>), преждевременный директивный выбор стандарта (<em>Premature Lock-in</em>), академическое трение прав на РИД (<em>IP Frictions</em>).</li>
-          <li><strong>Контрольная группа Ханчжоу (Anti-IDE Benchmark):</strong> сопоставление шанхайского госсимбиоза с рыночным предпринимательским венчуром (DeepSeek, Unitree, Westlake University, BrainCo).</li>
-        </ul>
-        <div class="alert-box alert-info">
-          <h4>Принцип Safe-by-Design Offline-First</h4>
-          <p>1. <strong>0 внешних зависимостей:</strong> никаких обращений к внешним CDN (unpkg, cdnjs, Google Fonts).<br />
-          2. <strong>0 сетевой телеметрии:</strong> отсутствие трекеров аналитики, маяков и передачи геопозиции.<br />
-          3. <strong>100% клиентские вычисления:</strong> база данных и математический движок работают полностью в браузере.</p>
+      <details class="guide-accordion" id="sec-1" open>
+        <summary>
+          <span>1. Введение и архитектурные принципы</span>
+          <svg class="ico ico-sm guide-accordion-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="guide-accordion-body">
+          <p>«Навигатор по инновационному Китаю» — аналитический инструмент для полевой технологической разведки глубоких технологий (Deep-Tech) в Шанхае и Дельте реки Янцзы. Он деконструирует государственно-рыночную модель Китая по монографии Лю Лихуа и Майка Даниловича (2026) <em>«The Transformation of China»</em>:</p>
+          <ul>
+            <li><strong>Шкала зрелости TRL 1–9:</strong> демаркация фундаментального фронтира (TRL 1–3), инженерии долины смерти (TRL 4–6) и индустриальной сборки MRL (TRL 7–9).</li>
+            <li><strong>Институциональная скорость (IDE Model):</strong> расчёт эффективной скорости инноваций <code>v_eff = (C × I × A) / (100 × D_counter)</code>, где <em>C</em> — сжатие регуляторики, <em>I</em> — вертикальная интеграция, <em>A</em> — государственное поглощение рисков, а <em>D_counter</em> — дисконт институционального сопротивления среды.</li>
+            <li><strong>4 скрытых контрфактора:</strong> ценовая инволюция (<em>Neijuan</em>), технологические уязвимости (<em>Chokepoints</em>), преждевременный директивный выбор стандарта (<em>Premature Lock-in</em>), академическое трение прав на РИД (<em>IP Frictions</em>).</li>
+            <li><strong>Контрольная группа Ханчжоу (Anti-IDE Benchmark):</strong> сопоставление шанхайского госсимбиоза с рыночным предпринимательским венчуром (DeepSeek, Unitree, Westlake University, BrainCo).</li>
+          </ul>
+          <div class="alert-box alert-info">
+            <h4>Принцип Safe-by-Design Offline-First</h4>
+            <p>1. <strong>0 внешних зависимостей:</strong> никаких обращений к внешним CDN (unpkg, cdnjs, Google Fonts).<br />
+            2. <strong>0 сетевой телеметрии:</strong> отсутствие трекеров аналитики, маяков и передачи геопозиции.<br />
+            3. <strong>100% клиентские вычисления:</strong> база данных и математический движок работают полностью в браузере.</p>
+          </div>
         </div>
-      </section>
+      </details>
 
       <!-- Section 2 -->
-      <section class="guide-section" id="sec-2">
-        <h2>2. Раздел 1. Использование на настольных компьютерах (Desktop)</h2>
-        <p>Настольная версия предназначена для аналитической подготовки к выездам, моделирования сценариев стресс-тестирования и глубокого синтеза полевых материалов на macOS, Windows и Linux.</p>
+      <details class="guide-accordion" id="sec-2" open>
+        <summary>
+          <span>2. Раздел 1. Использование на настольных компьютерах (Desktop)</span>
+          <svg class="ico ico-sm guide-accordion-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="guide-accordion-body">
+          <p>Настольная версия предназначена для аналитической подготовки к выездам, моделирования сценариев стресс-тестирования и глубокого синтеза полевых материалов на macOS, Windows и Linux.</p>
 
-        <h3 id="sec-2-1">1.1 Способы локального запуска</h3>
-        <h4>Способ А: Через встроенный веб-сервер Python (Рекомендуемый)</h4>
-        <pre><code>python3 -m http.server 8080 --directory frontend</code></pre>
-        <p>Затем откройте в браузере: <a href="index.html">http://localhost:8080/index.html</a></p>
+          <h3 id="sec-2-1">1.1 Способы локального запуска</h3>
+          <h4>Способ А: Через встроенный веб-сервер Python (Рекомендуемый)</h4>
+          <pre><code>python3 -m http.server 8080 --directory frontend</code></pre>
+          <p>Затем откройте в браузере: <a href="index.html">http://localhost:8080/index.html</a></p>
 
-        <h4>Способ Б: Прямое открытие файлов без сервера</h4>
-        <p>Благодаря архитектуре Zero-External-Dependencies вы можете дважды кликнуть на файл <code>index.html</code> или открыть его через меню браузера <code>Файл → Открыть файл...</code> (<code>file:///.../index.html</code>). Все скрипты, формулы и стили загружаются мгновенно.</p>
+          <h4>Способ Б: Прямое открытие файлов без сервера</h4>
+          <p>Благодаря архитектуре Zero-External-Dependencies вы можете дважды кликнуть на файл <code>index.html</code> или открыть его через меню браузера <code>Файл → Открыть файл...</code> (<code>file:///.../index.html</code>). Все скрипты, формулы и стили загружаются мгновенно.</p>
 
-        <h4>Остановка локального сервера:</h4>
-        <ul>
-          <li><strong>Штатная остановка:</strong> Перейдите в терминал сервера и нажмите <code>Ctrl + C</code>. Сервер завершит обработку запросов и закроет порт.</li>
-          <li><strong>Освобождение порта при случайном закрытии терминала:</strong>
-            <ul>
-              <li><em>macOS / Linux:</em> <code>lsof -ti:8080 | xargs kill -9</code></li>
-              <li><em>Windows:</em> <code>netstat -ano | findstr :8080</code>, затем <code>taskkill /F /PID &lt;PID&gt;</code></li>
-            </ul>
-          </li>
-        </ul>
+          <h4>Остановка локального сервера:</h4>
+          <ul>
+            <li><strong>Штатная остановка:</strong> Перейдите в терминал сервера и нажмите <code>Ctrl + C</code>. Сервер завершит обработку запросов и закроет порт.</li>
+            <li><strong>Освобождение порта при случайном закрытии терминала:</strong>
+              <ul>
+                <li><em>macOS / Linux:</em> <code>lsof -ti:8080 | xargs kill -9</code></li>
+                <li><em>Windows:</em> <code>netstat -ano | findstr :8080</code>, затем <code>taskkill /F /PID &lt;PID&gt;</code></li>
+              </ul>
+            </li>
+          </ul>
 
-        <h3 id="sec-2-2">1.2 Полноэкранный 4-панельный дашборд</h3>
-        <div class="diagram-box">+------------------------------------+------------------------------------+
+          <h3 id="sec-2-2">1.2 Полноэкранный 4-панельный дашборд</h3>
+          <div class="diagram-box">+------------------------------------+------------------------------------+
 | ПАНЕЛЬ 4: ПЛАНШЕТ СТАЖЕРА          | ПАНЕЛЬ 3: КОМПАС IDE (C × I × A)   |
 | (Mission Card, вопросы, заметки)   | (Радар 2.0, ползунки, стресс-тесты)|
 +------------------------------------+------------------------------------+
@@ -172,49 +170,59 @@
 | (9 географических кластеров)       | (20 узлов онтологии, цепочки R&amp;D)  |
 +------------------------------------+------------------------------------+</div>
 
-        <h3 id="sec-2-3">1.3 Интерактивное инновационное метро Шанхая (v3.0)</h3>
-        <p>В файле <code>shanghai_metro.html</code> представлена топология линий L2, L10, L11, L13, L16, L18 с тепловыми слоями TRL-зрелости, перегрева Neijuan и двуязычными такси-карточками на путунхуа для водителей.</p>
+          <h3 id="sec-2-3">1.3 Интерактивное инновационное метро Шанхая (v3.0)</h3>
+          <p>В файле <code>shanghai_metro.html</code> представлена топология линий L2, L10, L11, L13, L16, L18 с тепловыми слоями TRL-зрелости, перегрева Neijuan и двуязычными такси-карточками на путунхуа для водителей.</p>
 
-        <h3 id="sec-2-4">1.4 Аналитический движок IDE и радар 2.0</h3>
-        <p>Движок <code>ide_engine.js</code> позволяет запускать стресс-тесты в 1 клик:</p>
-        <ul>
-          <li><em>«Госчемпион (15-я пятилетка)»:</em> максимальная господдержка (C=9, I=9, A=10);</li>
-          <li><em>«Санкционная блокада TRL 1–3»:</em> критическое обострение уязвимостей (Chokepoint=10);</li>
-          <li><em>«Обрыв субсидий (A-Shock)»:</em> сворачивание муниципальных дотаций (A=2, Neijuan=9);</li>
-          <li><em>«Рыночный венчур (Ханчжоу)»:</em> частная автономия лабораторий (A=4, Lock-in=3, IP=2).</li>
-        </ul>
-      </section>
+          <h3 id="sec-2-4">1.4 Аналитический движок IDE и радар 2.0</h3>
+          <p>Движок <code>ide_engine.js</code> позволяет запускать стресс-тесты в 1 клик:</p>
+          <ul>
+            <li><em>«Госчемпион (15-я пятилетка)»:</em> максимальная господдержка (C=9, I=9, A=10);</li>
+            <li><em>«Санкционная блокада TRL 1–3»:</em> критическое обострение уязвимостей (Chokepoint=10);</li>
+            <li><em>«Обрыв субсидий (A-Shock)»:</em> сворачивание муниципальных дотаций (A=2, Neijuan=9);</li>
+            <li><em>«Рыночный венчур (Ханчжоу)»:</em> частная автономия лабораторий (A=4, Lock-in=3, IP=2).</li>
+          </ul>
+        </div>
+      </details>
 
       <!-- Section 3 -->
-      <section class="guide-section" id="sec-3">
-        <h2>3. Раздел 2. Использование на мобильных устройствах (iOS / Android)</h2>
-        <p>Мобильный интерфейс специально спроектирован для работы «в поле»: в поездах метро, в такси, в лабораториях и на отраслевых выставках.</p>
+      <details class="guide-accordion" id="sec-3" open>
+        <summary>
+          <span>3. Раздел 2. Использование на мобильных устройствах (iOS / Android)</span>
+          <svg class="ico ico-sm guide-accordion-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="guide-accordion-body">
+          <p>Мобильный интерфейс специально спроектирован для работы «в поле»: в поездах метро, в такси, в лабораториях и на отраслевых выставках.</p>
 
-        <h3 id="sec-3-1">2.1 Запуск на iPhone / iPad и обход песочницы QuickLook</h3>
-        <div class="alert-box alert-warning">
-          <h4>Особенность безопасности iOS</h4>
-          <p>При открытии локального <code>.html</code> файла напрямую через приложение Apple «Файлы» или AirDrop операционная система iOS запускает его в легковесном просмотрщике <strong>QuickLook</strong>, в котором <strong>принудительно отключен JavaScript</strong>.<br /><br />
-          <strong>Решение:</strong> Подключайтесь к полевому серверу руководителя по локальной Wi-Fi сети через Safari, либо используйте приложение <em>Documents by Readdle</em>.</p>
+          <h3 id="sec-3-1">2.1 Запуск на iPhone / iPad и обход песочницы QuickLook</h3>
+          <div class="alert-box alert-warning">
+            <h4>Особенность безопасности iOS</h4>
+            <p>При открытии локального <code>.html</code> файла напрямую через приложение Apple «Файлы» или AirDrop операционная система iOS запускает его в легковесном просмотрщике <strong>QuickLook</strong>, в котором <strong>принудительно отключен JavaScript</strong>.<br /><br />
+            <strong>Решение:</strong> Подключайтесь к полевому серверу руководителя по локальной Wi-Fi сети через Safari, либо используйте приложение <em>Documents by Readdle</em>.</p>
+          </div>
+
+          <h3 id="sec-3-2">2.2 Установка в качестве PWA (Home Screen Web App)</h3>
+          <ol>
+            <li>Откройте <code>index.html</code> в браузере Safari на iPhone/iPad.</li>
+            <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх).</li>
+            <li>Выберите <strong>«На экран "Домой"» (Add to Home Screen)</strong>.</li>
+            <li>Приложение откроется в полноэкранном автономном режиме без рамок браузера.</li>
+          </ol>
+
+          <h3 id="sec-3-4">2.4 Мобильный генератор отчетов для iOS</h3>
+          <p>Нажмите кнопку <strong>«Поделиться / Копия»</strong> в навигаторе для вызова мобильного генератора отчётов (Экранный бриф, Markdown, JSON-патч) с отправкой через AirDrop или печатью в PDF.</p>
         </div>
-
-        <h3 id="sec-3-2">2.2 Установка в качестве PWA (Home Screen Web App)</h3>
-        <ol>
-          <li>Откройте <code>index.html</code> в браузере Safari на iPhone/iPad.</li>
-          <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх).</li>
-          <li>Выберите <strong>«На экран "Домой"» (Add to Home Screen)</strong>.</li>
-          <li>Приложение откроется в полноэкранном автономном режиме без рамок браузера.</li>
-        </ol>
-
-        <h3 id="sec-3-4">2.4 Мобильный генератор отчетов для iOS</h3>
-        <p>Нажмите кнопку <strong>«Поделиться / Копия»</strong> в навигаторе для вызова мобильного генератора отчётов (Экранный бриф, Markdown, JSON-патч) с отправкой через AirDrop или печатью в PDF.</p>
-      </section>
+      </details>
 
       <!-- Section 4 -->
-      <section class="guide-section" id="sec-4">
-        <h2>4. Раздел 3. Работа группы устройств в локальной сети (LAN / Wi-Fi)</h2>
-        <p>Этот режим разработан для сценария полевой экспедиции, когда сотовая связь нестабильна или требуется строгая автономность от внешних сетей.</p>
+      <details class="guide-accordion" id="sec-4" open>
+        <summary>
+          <span>4. Раздел 3. Работа группы устройств в локальной сети (LAN / Wi-Fi)</span>
+          <svg class="ico ico-sm guide-accordion-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="guide-accordion-body">
+          <p>Этот режим разработан для сценария полевой экспедиции, когда сотовая связь нестабильна или требуется строгая автономность от внешних сетей.</p>
 
-        <div class="diagram-box">+-------------------------------------------------------------+
+          <div class="diagram-box">+-------------------------------------------------------------+
 |             НОУТБУК РУКОВОДИТЕЛЯ (Field Host)               |
 |            Комплект: dist/teamlead_lan_server_kit/          |
 |               Локальный IP: 192.168.1.105:8080              |
@@ -228,124 +236,127 @@
 |   Стажер 1    |     |   Стажер 2    |     |   Стажер 3    |
 +---------------+     +---------------+     +---------------+</div>
 
-        <h3 id="sec-4-2">3.2 Запуск полевого сервера руководителя</h3>
-        <p>В комплекте руководителя группы <code>dist/teamlead_lan_server_kit/</code> запустите скрипт:</p>
-        <ul>
-          <li><strong>macOS / Linux:</strong> <code>./start_server.sh</code> или <code>python3 serve_teamlead.py</code></li>
-          <li><strong>Windows:</strong> дважды кликните <code>start_server.bat</code></li>
-        </ul>
-        <p>Сервер автоматически определит ваш Wi-Fi IP, выведет ссылку и сгенерирует терминальный QR-код для камеры смартфона.</p>
+          <h3 id="sec-4-2">3.2 Запуск полевого сервера руководителя</h3>
+          <p>В комплекте руководителя группы <code>dist/teamlead_lan_server_kit/</code> запустите скрипт:</p>
+          <ul>
+            <li><strong>macOS / Linux:</strong> <code>./start_server.sh</code> или <code>python3 serve_teamlead.py</code></li>
+            <li><strong>Windows:</strong> дважды кликните <code>start_server.bat</code></li>
+          </ul>
+          <p>Сервер автоматически определит ваш Wi-Fi IP, выведет ссылку и сгенерирует терминальный QR-код для камеры смартфона.</p>
 
-        <h3 id="sec-4-3">3.3 Остановка полевого веб-сервера и освобождение порта</h3>
-        <p>По завершении полевой экспедиции или при смене локации сервер руководителя необходимо штатно остановить:</p>
-        <ul>
-          <li><strong>Штатная остановка:</strong> Переключитесь в окно терминала с сервером и нажмите <code>Ctrl + C</code>.</li>
-          <li><strong>Аварийная остановка (если окно терминала закрыто):</strong>
-            <ul>
-              <li><em>macOS / Linux:</em> <code>lsof -ti:8080 | xargs kill -9</code></li>
-              <li><em>Windows:</em> <code>netstat -ano | findstr :8080</code> и затем <code>taskkill /F /PID &lt;PID&gt;</code></li>
-            </ul>
-          </li>
-          <li><strong>Сохранность данных:</strong> Все отчёты стажёров в папке <code>incoming_logs/</code> и автономный кеш PWA на устройствах группы остаются неизменными.</li>
-        </ul>
-      </section>
+          <h3 id="sec-4-3">3.3 Остановка полевого веб-сервера и освобождение порта</h3>
+          <p>По завершении полевой экспедиции или при смене локации сервер руководителя необходимо штатно остановить:</p>
+          <ul>
+            <li><strong>Штатная остановка:</strong> Переключитесь в окно терминала с сервером и нажмите <code>Ctrl + C</code>.</li>
+            <li><strong>Аварийная остановка (если окно терминала закрыто):</strong>
+              <ul>
+                <li><em>macOS / Linux:</em> <code>lsof -ti:8080 | xargs kill -9</code></li>
+                <li><em>Windows:</em> <code>netstat -ano | findstr :8080</code> и затем <code>taskkill /F /PID &lt;PID&gt;</code></li>
+              </ul>
+            </li>
+            <li><strong>Сохранность данных:</strong> Все отчёты стажёров в папке <code>incoming_logs/</code> и автономный кеш PWA на устройствах группы остаются неизменными.</li>
+          </ul>
+        </div>
+      </details>
 
       <!-- Section 5 -->
-      <section class="guide-section" id="sec-5">
-        <h2>5. Раздел 4. Полевой комплаенс и безопасность исследователя (КНР 2026)</h2>
-        <p>Работа в технологических кластерах Китая регулируется законодательством о национальной безопасности (Закон КНР о противодействии шпионажу и Закон о безопасности данных).</p>
+      <details class="guide-accordion" id="sec-5" open>
+        <summary>
+          <span>5. Раздел 4. Полевой комплаенс и безопасность исследователя (КНР 2026)</span>
+          <svg class="ico ico-sm guide-accordion-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="guide-accordion-body">
+          <p>Работа в технологических кластерах Китая регулируется законодательством о национальной безопасности (Закон КНР о противодействии шпионажу и Закон о безопасности данных).</p>
 
-        <div class="alert-box alert-danger">
-          <h4>4 абсолютных запрета для исследователя</h4>
-          <ol>
-            <li><strong>Никаких фото заводских табличек (шильдиков):</strong> Категорически запрещено фотографировать таблички насосов, лазеров, спектрометров на фабах SMIC и в тоннелях SHINE.</li>
-            <li><strong>Никаких закрытых промышленных метрик:</strong> Запрещено задавать вопросы о выходе годных чипов (yield rate) и каналах параллельного импорта.</li>
-            <li><strong>Никаких скриптов-парсеров:</strong> Запрещён автоматизированный скрейпинг китайских баз данных (Qichacha, Tianyancha, гостендеры). Разрешён только ручной просмотр.</li>
-            <li><strong>Никакой передачи сырых координат:</strong> Приложение работает полностью офлайн и не передаёт координаты во внешнюю сеть.</li>
-          </ol>
+          <div class="alert-box alert-danger">
+            <h4>4 абсолютных запрета для исследователя</h4>
+            <ol>
+              <li><strong>Никаких фото заводских табличек (шильдиков):</strong> Категорически запрещено фотографировать таблички насосов, лазеров, спектрометров на фабах SMIC и в тоннелях SHINE.</li>
+              <li><strong>Никаких закрытых промышленных метрик:</strong> Запрещено задавать вопросы о выходе годных чипов (yield rate) и каналах параллельного импорта.</li>
+              <li><strong>Никаких скриптов-парсеров:</strong> Запрещён автоматизированный скрейпинг китайских баз данных (Qichacha, Tianyancha, гостендеры). Разрешён только ручной просмотр.</li>
+              <li><strong>Никакой передачи сырых координат:</strong> Приложение работает полностью офлайн и не передаёт координаты во внешнюю сеть.</li>
+            </ol>
+          </div>
+
+          <h3 id="sec-5-2">4.2 4 шага полевого фильтра верификации</h3>
+          <ul>
+            <li><strong>Шаг 1. Фильтр витрины:</strong> Игнорируйте блестящий пластиковый корпус (TRL 8–9), ищите авторов алгоритма и сенсора (TRL 1–3).</li>
+            <li><strong>Шаг 2. Стресс-тест субсидий:</strong> Выживет ли проект, если субсидии сократятся на 50%?</li>
+            <li><strong>Шаг 3. Проверка на Neijuan:</strong> Сколько клонов стартапа существует в радиусе 100 км?</li>
+            <li><strong>Шаг 4. Бенчмарк Ханчжоу:</strong> Сравните госсимбиоз с рыночными лидерами (DeepSeek, Unitree).</li>
+          </ul>
         </div>
-
-        <h3 id="sec-5-2">4.2 4 шага полевого фильтра верификации</h3>
-        <ul>
-          <li><strong>Шаг 1. Фильтр витрины:</strong> Игнорируйте блестящий пластиковый корпус (TRL 8–9), ищите авторов алгоритма и сенсора (TRL 1–3).</li>
-          <li><strong>Шаг 2. Стресс-тест субсидий:</strong> Выживет ли проект, если субсидии сократятся на 50%?</li>
-          <li><strong>Шаг 3. Проверка на Neijuan:</strong> Сколько клонов стартапа существует в радиусе 100 км?</li>
-          <li><strong>Шаг 4. Бенчмарк Ханчжоу:</strong> Сравните госсимбиоз с рыночными лидерами (DeepSeek, Unitree).</li>
-        </ul>
-      </section>
+      </details>
 
       <!-- Section 6 -->
-      <section class="guide-section" id="sec-6">
-        <h2>6. Раздел 5. Кросс-региональный компаратор: Дельта Янцзы vs GBA vs Пекин</h2>
-        <p>Модуль масштабирования сопоставляет три ключевых макрорегиона Китая:</p>
-        <ul>
-          <li><strong>Дельта Янцзы (Шанхай):</strong> серийное масштабирование, гигафабрики Линьгана, меганаучные установки CAS.</li>
-          <li><strong>Большой Залив (GBA / Шэньчжэнь):</strong> сверхбыстрое аппаратное прототипирование за 48 часов, трансграничная интеграция с Гонконгом.</li>
-          <li><strong>Пекин (Jing-Jin-Ji):</strong> фундаментальная математика, суперкомпьютеры суверенного ИИ, институты CAS.</li>
-        </ul>
-        <p>Включает алгоритмический советник <strong>«DeepTech Matcher»</strong> и модель <strong>Инновационного Золотого треугольника</strong> (Пекин → Шэньчжэнь → Шанхай, ускорение ×1.42).</p>
-      </section>
+      <details class="guide-accordion" id="sec-6" open>
+        <summary>
+          <span>6. Раздел 5. Кросс-региональный компаратор: Дельта Янцзы vs GBA vs Пекин</span>
+          <svg class="ico ico-sm guide-accordion-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="guide-accordion-body">
+          <p>Модуль масштабирования сопоставляет три ключевых макрорегиона Китая:</p>
+          <ul>
+            <li><strong>Дельта Янцзы (Шанхай):</strong> серийное масштабирование, гигафабрики Линьгана, меганаучные установки CAS.</li>
+            <li><strong>Большой Залив (GBA / Шэньчжэнь):</strong> сверхбыстрое аппаратное прототипирование за 48 часов, трансграничная интеграция с Гонконгом.</li>
+            <li><strong>Пекин (Jing-Jin-Ji):</strong> фундаментальная математика, суперкомпьютеры суверенного ИИ, институты CAS.</li>
+          </ul>
+          <p>Включает алгоритмический советник <strong>«DeepTech Matcher»</strong> и модель <strong>Инновационного Золотого треугольника</strong> (Пекин → Шэньчжэнь → Шанхай, ускорение ×1.42).</p>
+        </div>
+      </details>
 
       <!-- Section 7 -->
-      <section class="guide-section" id="sec-7">
-        <h2>7. Раздел 6. Экспедиционный оффлайн-комплекс (Веха 5)</h2>
-        <p>Обеспечивает 100% автономность на станциях шанхайского метрополитена и в чистых комнатах:</p>
-        <ul>
-          <li><strong>PWA Service Worker:</strong> полное кэширование App Shell через <code>sw.js</code>.</li>
-          <li><strong>Бортовой журнал заметок:</strong> сохранение полевых наблюдений в <code>localStorage</code> с привязкой к станциям метро.</li>
-          <li><strong>Интерактивный чек-лист комплаенса КНР 2026:</strong> 4 запрета Шаг 0 и 4 проверки готовности.</li>
-          <li><strong>Инкрементальные патчи:</strong> экспорт в RFC 6902 JSON Patch для безопасного обновления матрицы.</li>
-        </ul>
-      </section>
+      <details class="guide-accordion" id="sec-7" open>
+        <summary>
+          <span>7. Раздел 6. Экспедиционный оффлайн-комплекс (Веха 5)</span>
+          <svg class="ico ico-sm guide-accordion-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="guide-accordion-body">
+          <p>Обеспечивает 100% автономность на станциях шанхайского метрополитена и в чистых комнатах:</p>
+          <ul>
+            <li><strong>PWA Service Worker:</strong> полное кэширование App Shell через <code>sw.js</code>.</li>
+            <li><strong>Бортовой журнал заметок:</strong> сохранение полевых наблюдений в <code>localStorage</code> с привязкой к станциям метро.</li>
+            <li><strong>Интерактивный чек-лист комплаенса КНР 2026:</strong> 4 запрета Шаг 0 и 4 проверки готовности.</li>
+            <li><strong>Инкрементальные патчи:</strong> экспорт в RFC 6902 JSON Patch для безопасного обновления матрицы.</li>
+          </ul>
+        </div>
+      </details>
     </article>
   </div>
 
-  <a href="#" class="back-to-top">↑ Наверх</a>
+  <a href="#" class="back-to-top" aria-label="Вернуться наверх">
+    <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    <span>Наверх</span>
+  </a>
 
-  <nav class="app-bottom-nav" aria-label="Мобильная навигация">
-    <a href="index.html" class="bnav-item">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-      <span>Хаб</span>
-    </a>
-    <a href="shanghai_metro.html" class="bnav-item">
-      <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"></rect><path d="M4 11h16M12 3v8M8 18l-2 3M16 18l2 3"></path></svg>
-      <span>Метро</span>
-    </a>
-    <a href="shanghai_navigator.html" class="bnav-item">
-      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-      <span>Навигатор</span>
-    </a>
-    <a href="shanghai_navigator.html#field-logger" class="bnav-item">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-      <span>Журнал</span>
-    </a>
-    <a href="user_guide.html" class="bnav-item active">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-      <span>Гид</span>
-    </a>
-  </nav>
+  <div id="app-tabbar-slot" data-page="guide"></div>
 
   <script>
-    function syncThemeUI() {
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var lbl = document.getElementById('theme-toggle-label');
-      var sun = document.getElementById('theme-ico-sun');
-      var moon = document.getElementById('theme-ico-moon');
-      var meta = document.getElementById('meta-theme-color');
-      if (lbl) lbl.textContent = isDark ? 'Светлая' : 'Тёмная';
-      if (sun) sun.style.display = isDark ? 'inline-block' : 'none';
-      if (moon) moon.style.display = isDark ? 'none' : 'inline-block';
-      if (meta) meta.setAttribute('content', isDark ? '#0f1115' : '#f4f6f8');
-    }
+    // Автораскрытие целевого <details> при переходе по якорной ссылке оглавления
+    (function initGuideTocAccordions() {
+      function openTargetAccordion(hash) {
+        if (!hash || hash.length < 2) return;
+        var target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        var parentDetails = target.tagName === 'DETAILS' ? target : target.closest('details');
+        if (parentDetails) parentDetails.open = true;
+      }
 
-    function toggleSiteTheme() {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('shanghai_metro_theme', next); } catch (e) {}
-      syncThemeUI();
-    }
+      document.querySelectorAll('.toc-list a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          openTargetAccordion(link.getAttribute('href'));
+          var mobileToc = document.querySelector('.guide-toc-mobile');
+          if (mobileToc) mobileToc.open = false;
+        });
+      });
 
-    syncThemeUI();
+      if (window.location.hash) {
+        openTargetAccordion(window.location.hash);
+      }
+      window.addEventListener('hashchange', function () {
+        openTargetAccordion(window.location.hash);
+      });
+    })();
   </script>
 </body>
 </html>

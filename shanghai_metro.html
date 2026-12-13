@@ -12,7 +12,9 @@
     (function () {
       try {
         var t = localStorage.getItem('shanghai_metro_theme');
-        var theme = t === 'dark' ? 'dark' : 'light';
+        var theme = (t === 'dark' || t === 'light')
+          ? t
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         var m = document.getElementById('meta-theme-color');
         if (m) m.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f4f6f8');
@@ -20,95 +22,135 @@
     })();
   </script>
   <link rel="stylesheet" href="theme.css" />
+  <script src="app_shell.js" defer></script>
+  <script src="runtime_adapter.js" defer></script>
 </head>
 <body class="page-metro">
 
   <!-- iOS QUICKLOOK JS-BLOCK DETECTOR -->
   <div id="ios-js-warning" style="background:#7f1d1d; color:#fecaca; padding:12px 14px; font-size:12.5px; border-bottom:2px solid #ef4444;">
-    <strong>⚠️ JavaScript заблокирован просмотрщиком Apple QuickLook!</strong> Откройте карту через <strong>Safari (HTTPS)</strong> или в приложении с WebView (<strong>Documents by Readdle</strong>, <strong>HTML Viewer Q</strong>, <strong>Koder</strong>).
+    <strong>JavaScript заблокирован просмотрщиком Apple QuickLook!</strong> Откройте карту через <strong>Safari (HTTPS)</strong> или в приложении с WebView (<strong>Documents by Readdle</strong>, <strong>HTML Viewer Q</strong>, <strong>Koder</strong>).
   </div>
 
-  <!-- TOP HEADER & LAYER/ROUTE CONTROLS -->
-  <header class="topbar">
-    <div class="top-row">
-      <div class="brand" style="display:flex;align-items:center;gap:8px;">
-        <a href="index.html" style="color:#94a3b8;text-decoration:none;font-size:12px;border:1px solid #334155;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);">← Хаб</a>
-        <a href="shanghai_navigator.html" style="color:#38bdf8;text-decoration:none;font-size:12px;border:1px solid rgba(56,189,248,0.3);padding:3px 8px;border-radius:6px;background:rgba(56,189,248,0.1);">🧭 Навигатор</a>
-        <span class="badge">METRO v3.0</span>
-        <div class="title">Инновационное метро Шанхая и Дельты Янцзы</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span class="build-pill" id="build-version-badge" title="Версия сборки и калибровки матрицы">v5.2 • 2026-12-13</span>
-        <button class="pill-btn" id="theme-toggle" onclick="toggleTheme()" title="Переключить на темную тему">🌙 Темная</button>
-        <div class="passport-pill" id="passport-counter">✓ Пройдено: 0 / 21</div>
-      </div>
-    </div>
+  <!-- Единая адаптивная шапка App Shell -->
+  <div id="app-header-slot"
+       data-page="metro"
+       data-title="Инновационное метро Шанхая"
+       data-subline="METRO v3.0 • L2–L18, HSR • 21 ОБЪЕКТ"></div>
 
-    <!-- Layers & Routes -->
-    <div class="toolbar-scroll" style="margin-bottom:5px;">
-      <button class="pill-btn active" id="lay-metro" onclick="setLayer('metro')">🚇 Схема TRL</button>
-      <button class="pill-btn" id="lay-trl" onclick="setLayer('trl')">🔥 Анти-Витрина (TRL 1–4)</button>
-      <button class="pill-btn" id="lay-neijuan" onclick="setLayer('neijuan')">🌡️ Тепло Neijuan</button>
-      <button class="pill-btn" id="lay-flows" onclick="setLayer('flows')">⚡ Потоки конверсии</button>
-      <button class="pill-btn" id="lay-access" onclick="setLayer('access')">🔓 Доступ на КПП</button>
-      <button class="pill-btn warn" onclick="openCompliance()">🛡️ Шаг 0</button>
+  <!-- HORIZONTAL 44PX LAYER & ROUTE CHIPS -->
+  <section class="metro-toolbar" aria-label="Слои и маршруты карты метро">
+    <div class="toolbar-scroll">
+      <button type="button" class="pill-btn active" id="lay-metro" onclick="setLayer('metro')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"></rect><path d="M4 11h16M12 3v8M8 18l-2 3M16 18l2 3"></path></svg>
+        <span>Схема TRL</span>
+      </button>
+      <button type="button" class="pill-btn" id="lay-trl" onclick="setLayer('trl')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <span>Анти-Витрина (TRL 1–4)</span>
+      </button>
+      <button type="button" class="pill-btn" id="lay-neijuan" onclick="setLayer('neijuan')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+        <span>Тепло Neijuan</span>
+      </button>
+      <button type="button" class="pill-btn" id="lay-flows" onclick="setLayer('flows')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        <span>Потоки конверсии</span>
+      </button>
+      <button type="button" class="pill-btn" id="lay-access" onclick="setLayer('access')">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+        <span>Доступ на КПП</span>
+      </button>
+      <button type="button" class="pill-btn warn" onclick="openCompliance()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <span>Шаг 0</span>
+      </button>
+      <div class="passport-pill tabular" id="passport-counter">✓ Пройдено: 0 / 21</div>
+      <span class="build-pill tabular" id="build-version-badge" title="Версия сборки и калибровки матрицы">v6.0 • 2026-12-13</span>
     </div>
     <div class="toolbar-scroll">
-      <button class="pill-btn route-active" id="rt-all" onclick="setRoute('all')">Все ветки</button>
-      <button class="pill-btn" id="rt-r1" onclick="setRoute('r1')">🗺️ Маршрут 1: Физика и Энергия</button>
-      <button class="pill-btn" id="rt-r2" onclick="setRoute('r2')">🧠 Маршрут 2: Мозг, Клетка и ИИ</button>
-      <button class="pill-btn" id="rt-r3" onclick="setRoute('r3')">🔬 Маршрут 3: Фотоника и Био</button>
-      <button class="pill-btn" id="rt-r4" onclick="setRoute('r4')">⚖️ Маршрут 4: Шанхай vs Ханчжоу</button>
-      <button class="pill-btn" id="rt-r5" onclick="setRoute('r5')">🎓 Маршрут 5: Университеты</button>
+      <button type="button" class="pill-btn route-active" id="rt-all" onclick="setRoute('all')">Все ветки</button>
+      <button type="button" class="pill-btn" id="rt-r1" onclick="setRoute('r1')">R1: Физика и Энергия</button>
+      <button type="button" class="pill-btn" id="rt-r2" onclick="setRoute('r2')">R2: Мозг, Клетка и ИИ</button>
+      <button type="button" class="pill-btn" id="rt-r3" onclick="setRoute('r3')">R3: Фотоника и Био</button>
+      <button type="button" class="pill-btn" id="rt-r4" onclick="setRoute('r4')">R4: Шанхай vs Ханчжоу</button>
+      <button type="button" class="pill-btn" id="rt-r5" onclick="setRoute('r5')">R5: Университеты</button>
     </div>
-  </header>
+  </section>
 
-  <!-- MAIN MAP + STATION DRAWER -->
+  <!-- MAIN MAP + ADAPTIVE BOTTOM SHEET / SIDE DRAWER -->
   <div class="workspace">
     <div class="map-stage" id="map-stage">
       <div class="route-banner" id="route-banner"></div>
-      <div class="zoom-pad">
-        <button class="z-btn" onclick="zoomMap(1.25)">＋</button>
-        <button class="z-btn" onclick="zoomMap(0.8)">－</button>
-        <button class="z-btn" onclick="resetMap()">⟲</button>
+      <div class="zoom-pad" role="group" aria-label="Масштабирование карты">
+        <button type="button" class="z-btn" onclick="zoomMap(1.25)" aria-label="Приблизить карту">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <button type="button" class="z-btn" onclick="zoomMap(0.8)" aria-label="Отдалить карту">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <button type="button" class="z-btn" onclick="resetMap()" aria-label="Сбросить масштаб карты">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
       </div>
-      <svg id="metro-svg" viewBox="0 0 920 600"></svg>
+      <svg id="metro-svg" viewBox="0 0 920 600" role="img" aria-label="Интерактивная схема инновационного метро Шанхая"></svg>
       <div class="map-legend" id="map-legend"></div>
     </div>
 
-    <aside class="drawer" id="station-drawer">
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()" aria-hidden="true"></div>
+    <aside class="drawer" id="station-drawer" aria-label="Карточка выбранной станции">
+      <div class="drawer-handle" aria-hidden="true"></div>
       <div class="drawer-head">
         <div>
-          <div style="font-size:15px; font-weight:800; color:#fff;" id="dr-title">Выберите станцию на схеме</div>
-          <div style="font-size:12px; color:#67e8f9; margin-top:2px;" id="dr-zh">点击地铁站点查看前沿科研机构</div>
+          <div class="drawer-title" id="dr-title">Выберите станцию на схеме</div>
+          <div class="drawer-subtitle" id="dr-zh">点击地铁站点查看前沿科研机构</div>
           <div class="line-badges" id="dr-lines"></div>
         </div>
-        <button class="pill-btn drawer-close" onclick="closeDrawer()">✕ Закрыть</button>
+        <button type="button" class="pill-btn drawer-close" onclick="closeDrawer()" aria-label="Закрыть карточку станции">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span>Закрыть</span>
+        </button>
       </div>
       <div class="drawer-body" id="drawer-body"></div>
     </aside>
   </div>
 
-  <!-- FULLSCREEN TAXI FLASHCARD MODAL -->
-  <div class="taxi-modal" id="taxi-modal">
+  <!-- FULLSCREEN WCAG AAA TAXI FLASHCARD DIALOG -->
+  <dialog class="taxi-modal" id="taxi-modal" closedby="any" aria-labelledby="taxi-site-name">
     <div class="taxi-top">
-      <strong style="font-size:14px; color:#0f172a;">🚕 РЕЖИМ «ПОКАЗАТЬ ТАКСИСТУ»</strong>
-      <span id="taxi-site-name" style="font-size:12px; font-weight:700; color:#0284c7;"></span>
+      <div class="taxi-top-copy">
+        <strong class="taxi-top-label">Режим «Показать таксисту» (WCAG AAA)</strong>
+        <span id="taxi-site-name" class="taxi-top-site"></span>
+      </div>
+      <button type="button" class="taxi-close-icon" onclick="closeTaxiModal()" aria-label="Закрыть карточку такси">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
     <div class="taxi-main">
-      <div class="taxi-greeting">师傅您好，请带我去这里：<br/><span style="font-size:13px; font-weight:500;">(Здравствуйте, довезите, пожалуйста, до этого адреса)</span></div>
+      <div class="taxi-greeting">
+        师傅您好，请带我去这里：
+        <span class="taxi-greeting-ru">(Здравствуйте, довезите, пожалуйста, до этого адреса)</span>
+      </div>
       <div class="taxi-address-big" id="taxi-zh-text"></div>
       <div class="taxi-sub-en" id="taxi-en-text"></div>
     </div>
-    <button class="taxi-close-btn" onclick="closeTaxiModal()">✕ Закрыть карточку такси</button>
-  </div>
+    <button type="button" class="taxi-close-btn" onclick="closeTaxiModal()">
+      <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <span>Закрыть карточку такси</span>
+    </button>
+  </dialog>
 
   <!-- STEP 0 COMPLIANCE MODAL -->
   <div class="modal-bg" id="comp-modal" onclick="if(event.target===this)closeCompliance()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
-        <h3 style="color:var(--red); font-size:15px;">🛡️ Шаг 0: Комплаенс и цифровая гигиена в КНР (2026)</h3>
-        <button class="pill-btn" onclick="closeCompliance()">✕</button>
+        <h3 style="color:var(--red); font-size:15px; display:flex; align-items:center; gap:8px;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>Шаг 0: Комплаенс и цифровая гигиена в КНР (2026)</span>
+        </h3>
+        <button type="button" class="pill-btn" onclick="closeCompliance()" aria-label="Закрыть окно комплаенса">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
       <div class="alert-red" style="margin-bottom:10px;">
         <strong>СТРОЖАЙШИЕ ЗАПРЕТЫ:</strong> (1) Не фотографировать шильдики, серийные номера и маркировки оборудования в тоннелях SHINE и институтах CAS; (2) Не спрашивать про обход санкций, параллельный импорт GPU и yield rate фабов; (3) Не парсить скриптами базы Qichacha/госзакупок.
@@ -693,11 +735,20 @@
     let viewBox = { x: 0, y: 0, w: 920, h: 600 };
 
     try {
+      const attrTheme = document.documentElement.getAttribute("data-theme");
       const savedTheme = window.localStorage && window.localStorage.getItem("shanghai_metro_theme");
       if (savedTheme === "light" || savedTheme === "dark") {
         activeTheme = savedTheme;
+      } else if (attrTheme === "light" || attrTheme === "dark") {
+        activeTheme = attrTheme;
       }
     } catch (e) {}
+
+    function getLineStroke(lineId) {
+      const meta = LINE_META[lineId];
+      const fallback = meta ? meta.color : "#0284c7";
+      return `var(--metro-line-${String(lineId).toLowerCase()}, ${fallback})`;
+    }
 
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", activeTheme);
@@ -705,10 +756,8 @@
       if (metaTheme) {
         metaTheme.setAttribute("content", activeTheme === "dark" ? "#0f1115" : "#f4f6f8");
       }
-      const btn = document.getElementById("theme-toggle");
-      if (btn) {
-        btn.innerHTML = activeTheme === "light" ? "🌙 Темная" : "☀️ Светлая";
-        btn.setAttribute("title", activeTheme === "light" ? "Переключить на темную тему" : "Переключить на светлую тему");
+      if (window.ChinaNavShell && typeof window.ChinaNavShell.syncThemeUI === "function") {
+        window.ChinaNavShell.syncThemeUI();
       }
       renderMap();
       if (selectedStationId) {
@@ -717,6 +766,10 @@
     }
 
     function toggleTheme() {
+      if (window.ChinaNavShell && typeof window.ChinaNavShell.toggleTheme === "function") {
+        activeTheme = window.ChinaNavShell.toggleTheme();
+        return;
+      }
       activeTheme = activeTheme === "dark" ? "light" : "dark";
       try {
         if (window.localStorage) {
@@ -725,6 +778,17 @@
       } catch (e) {}
       applyTheme();
     }
+
+    window.addEventListener("chinanav:theme-changed", function (e) {
+      const next = e && e.detail && e.detail.theme ? e.detail.theme : document.documentElement.getAttribute("data-theme");
+      if (next === "light" || next === "dark") {
+        activeTheme = next;
+        renderMap();
+        if (selectedStationId) {
+          openStation(selectedStationId, false);
+        }
+      }
+    });
 
     let visitedSet = new Set();
     try {
@@ -744,7 +808,8 @@
     function updatePassportCounter() {
       const researchIds = new Set(STATIONS.filter(s => !s.isTransferCard).map(s => s.id));
       const doneCount = [...visitedSet].filter(id => researchIds.has(id)).length;
-      document.getElementById("passport-counter").textContent = `✓ Пройдено: ${doneCount} / ${researchIds.size}`;
+      const el = document.getElementById("passport-counter");
+      if (el) el.textContent = `✓ Пройдено: ${doneCount} / ${researchIds.size}`;
     }
 
     // =========================================================================
@@ -774,7 +839,7 @@
       let opacity = inRoute ? 1 : 0.2;
       const isLight = activeTheme === "light";
       let fill = isLight ? "#ffffff" : "#0f172a";
-      let stroke = LINE_META[st.lines[0]].color;
+      let stroke = getLineStroke(st.lines[0]);
 
       if (activeLayer === "trl") {
         if (st.trl[0] <= 3 && st.trl[1] <= 5) {
@@ -819,16 +884,16 @@
         <text x="530" y="95" fill="${isLight ? '#0369a1' : '#38bdf8'}" fill-opacity="${isLight ? '0.75' : '0.4'}" font-size="11" font-weight="700" transform="rotate(-80 530 95)">р. Хуанпу (Пуси | Пудун)</text>
         <!-- Разделитель Внешнего кольца HSR -->
         <line x1="150" y1="25" x2="150" y2="575" stroke="${isLight ? '#cbd5e1' : '#334155'}" stroke-dasharray="6 6" stroke-width="1.2"/>
-        <text x="75" y="38" fill="${isLight ? '#7c3aed' : '#a78bfa'}" font-size="10.5" font-weight="800" text-anchor="middle">КОЛЬЦО HSR</text>
+        <text x="75" y="38" fill="${isLight ? '#6d28d9' : '#a78bfa'}" font-size="10.5" font-weight="800" text-anchor="middle">КОЛЬЦО HSR</text>
         <text x="340" y="38" fill="${isLight ? '#475569' : '#64748b'}" font-size="10.5" font-weight="700" text-anchor="middle">ПУСИ (ЦЕНТР / ЦЗЯДИН / МИНЬХАН)</text>
         <text x="465" y="52" fill="${isLight ? '#4f46e5' : '#818cf8'}" font-size="9.5" font-weight="700" text-anchor="middle">ЯНПУ (ФУДАНЬ / ТУНЦЗИ)</text>
         <text x="720" y="38" fill="${isLight ? '#475569' : '#64748b'}" font-size="10.5" font-weight="700" text-anchor="middle">ПУДУН (ЧЖАНЦЗЯН / КАНЦЯО / ЛИНЬГАН)</text>
       `;
 
-      // Draw Metro Paths
+      // Draw Metro Paths (isolated --metro-line-* palette)
       const routeOpacity = activeRoute === "all" ? (isLight ? 0.95 : 0.92) : 0.22;
       METRO_PATHS.forEach(p => {
-        const col = LINE_META[p.id].color;
+        const col = getLineStroke(p.id);
         html += `<path d="${p.d}" fill="none" stroke="${col}" stroke-width="${p.w}" stroke-linecap="round" stroke-linejoin="round" opacity="${routeOpacity}" ${p.dashed ? 'stroke-dasharray="8 6"' : ''}/>`;
       });
 
@@ -1114,11 +1179,14 @@
           <div class="box">
             <h4>Экстренный вызов такси от этой станции</h4>
             <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">${st.sites[0].zh}</div>
-            <button class="taxi-btn" onclick="openTaxiModal('${st.id}', 0)">🚕 Показать название станции таксисту</button>
+            <button type="button" class="taxi-btn" onclick="openTaxiModal('${st.id}', 0)">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="8" rx="2"></rect><path d="M5 10l2-4h10l2 4"></path><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="16.5" cy="18" r="1.5"></circle></svg>
+              <span>Показать название станции таксисту</span>
+            </button>
           </div>
         `;
         if (openSheetOnMobile) {
-          document.getElementById("station-drawer").classList.add("open");
+          openDrawer();
         }
         renderMap();
         return;
@@ -1135,7 +1203,10 @@
             <strong>ZH:</strong> ${site.zh}
             <div style="font-size:11px; color:var(--muted); margin-top:2px;">${site.en}</div>
           </div>
-          <button class="taxi-btn" onclick="openTaxiModal('${st.id}', ${idx})">🚕 Показать таксисту (на весь экран)</button>
+          <button type="button" class="taxi-btn" onclick="openTaxiModal('${st.id}', ${idx})">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="8" rx="2"></rect><path d="M5 10l2-4h10l2 4"></path><circle cx="7.5" cy="18" r="1.5"></circle><circle cx="16.5" cy="18" r="1.5"></circle></svg>
+            <span>Карточка такси водителю (AAA)</span>
+          </button>
         </div>
       `).join("");
 
@@ -1143,33 +1214,36 @@
       const qClass = activeLang === "zh" ? "q-text q-zh" : "q-text";
 
       document.getElementById("drawer-body").innerHTML = `
-        <button class="checkin-btn ${isDone ? 'done' : ''}" onclick="toggleCheckin('${st.id}')">
-          ${isDone ? "✓ Станция верифицирована в паспорте стажера" : "○ Отметить объект как посещенный (Check-in)"}
+        <button type="button" class="checkin-btn ${isDone ? 'done' : ''}" onclick="toggleCheckin('${st.id}')">
+          ${isDone
+            ? '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Станция верифицирована в паспорте стажера</span>'
+            : '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle></svg><span>Отметить объект как посещенный (Check-in)</span>'}
         </button>
-        <a href="shanghai_navigator.html?station=${st.id}#field-logger" style="display:flex; width:100%; box-sizing:border-box; justify-content:center; align-items:center; gap:6px; background:rgba(6,182,212,0.15); border:1px solid #06b6d4; color:#67e8f9; padding:8px 10px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:700; margin-bottom:10px;">
-          📝 Записать наблюдение в полевой журнал →
+        <a href="field_journal.html?station=${st.id}" class="drawer-journal-btn" data-journal-station-link="${st.id}">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+          <span>Добавить в журнал</span>
         </a>
         ${renderAccessCard(st)}
         ${sitesHtml}
         <div class="box">
           <h4>Безопасные вопросы v3.0 (${q.title})</h4>
           <div class="lang-tabs">
-            <button class="lang-tab ${activeLang==='ru'?'active':''}" onclick="switchLang('ru')">RU</button>
-            <button class="lang-tab ${activeLang==='en'?'active':''}" onclick="switchLang('en')">EN</button>
-            <button class="lang-tab ${activeLang==='zh'?'active':''}" onclick="switchLang('zh')">中文 (Показать)</button>
+            <button type="button" class="lang-tab ${activeLang==='ru'?'active':''}" onclick="switchLang('ru')">RU</button>
+            <button type="button" class="lang-tab ${activeLang==='en'?'active':''}" onclick="switchLang('en')">EN</button>
+            <button type="button" class="lang-tab ${activeLang==='zh'?'active':''}" onclick="switchLang('zh')">中文 (Показать)</button>
           </div>
           ${qList.map(txt => `<div class="${qClass}">• ${txt}</div>`).join("")}
-          <div style="font-size:11px; color:#6ee7b7; border-top:1px solid var(--border); padding-top:6px; margin-top:6px;">
+          <div style="font-size:11px; color:var(--green); border-top:1px solid var(--border); padding-top:6px; margin-top:6px;">
             <strong>Контрольный маркер ответа:</strong> ${q.marker}
           </div>
         </div>
         <div class="alert-red">
-          <strong>🛡️ Напоминание Шаг 0:</strong> Не фотографировать шильдики оборудования и не спрашивать о каналах обхода санкций или yield rate. Все вопросы — строго по открытым научным публикациям.
+          <strong>Напоминание Шаг 0:</strong> Не фотографировать шильдики оборудования и не спрашивать о каналах обхода санкций или yield rate. Все вопросы — строго по открытым научным публикациям.
         </div>
       `;
 
       if (openSheetOnMobile) {
-        document.getElementById("station-drawer").classList.add("open");
+        openDrawer();
       }
       renderMap();
     }
@@ -1186,7 +1260,19 @@
       openStation(id, true);
     }
 
-    function closeDrawer() { document.getElementById("station-drawer").classList.remove("open"); }
+    function openDrawer() {
+      const dr = document.getElementById("station-drawer");
+      const bd = document.getElementById("drawer-backdrop");
+      if (dr) dr.classList.add("open");
+      if (bd) bd.classList.add("open");
+    }
+
+    function closeDrawer() {
+      const dr = document.getElementById("station-drawer");
+      const bd = document.getElementById("drawer-backdrop");
+      if (dr) dr.classList.remove("open");
+      if (bd) bd.classList.remove("open");
+    }
 
     function openTaxiModal(stId, siteIdx) {
       const st = STATIONS.find(x => x.id === stId);
@@ -1195,9 +1281,23 @@
       document.getElementById("taxi-site-name").textContent = site.name;
       document.getElementById("taxi-zh-text").textContent = site.zh;
       document.getElementById("taxi-en-text").textContent = site.en;
-      document.getElementById("taxi-modal").classList.add("open");
+      const dlg = document.getElementById("taxi-modal");
+      if (!dlg) return;
+      dlg.classList.add("open");
+      if (typeof dlg.showModal === "function" && !dlg.open) {
+        dlg.showModal();
+      }
     }
-    function closeTaxiModal() { document.getElementById("taxi-modal").classList.remove("open"); }
+
+    function closeTaxiModal() {
+      const dlg = document.getElementById("taxi-modal");
+      if (!dlg) return;
+      dlg.classList.remove("open");
+      if (typeof dlg.close === "function" && dlg.open) {
+        dlg.close();
+      }
+    }
+
     function openCompliance() { document.getElementById("comp-modal").classList.add("open"); }
     function closeCompliance() { document.getElementById("comp-modal").classList.remove("open"); }
 
@@ -1262,6 +1362,20 @@
       }, { passive: false });
       window.addEventListener("mouseup", end);
       window.addEventListener("touchend", end);
+
+      const taxiDlg = document.getElementById("taxi-modal");
+      if (taxiDlg) {
+        taxiDlg.addEventListener("close", function () {
+          taxiDlg.classList.remove("open");
+        });
+      }
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeCompliance();
+          closeDrawer();
+        }
+      });
     }
 
     // BOOT
@@ -1286,5 +1400,8 @@
       bootMetroApp();
     }
   </script>
+
+  <!-- Единая мобильная нижняя панель App Shell (5 вкладок) -->
+  <div id="app-tabbar-slot" data-page="metro"></div>
 </body>
 </html>

@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" id="meta-theme-color" content="#f4f6f8" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Полевой журнал и Комплаенс КНР 2026 — PRJ-CHINANAV</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('shanghai_metro_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f4f6f8');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="field_logger.js"></script>
+  <script src="app_shell.js" defer></script>
+  <script src="runtime_adapter.js" defer></script>
+</head>
+<body class="page-journal">
+
+  <div id="ios-js-warning" class="ios-js-warning">
+    <strong>JavaScript заблокирован просмотрщиком iOS (QuickLook).</strong>
+    Откройте страницу через Safari по HTTPS-ссылке или в приложении с WebView (Documents by Readdle, HTML Viewer Q, Koder).
+  </div>
+
+  <div id="app-header-slot" data-page="journal" data-title="Полевой журнал" data-subline="Бортовая фиксация наблюдений • Комплаенс КНР 2026"></div>
+
+  <main class="journal-main">
+    <section class="journal-hero bento-card">
+      <div class="journal-hero-copy">
+        <div class="journal-hero-kicker">
+          <span class="build-pill tabular" id="build-version-badge" title="Версия сборки и калибровки матрицы">v6.0 • 2026-12-13</span>
+          <span class="journal-kicker-note">Safe-by-Design Offline-First • 0 CDN • Локальное хранилище</span>
+        </div>
+        <h1 class="journal-title">Бортовой журнал экспедитора</h1>
+        <p class="journal-lead">
+          Фиксация наблюдений по станциям метро и объектам CAS, предрейсовый аудит комплаенса КНР (8 пунктов) и передача данных руководителю по локальному Wi-Fi или в автономных форматах.
+        </p>
+      </div>
+      <div class="journal-hero-stats">
+        <div class="journal-stat-chip">
+          <span class="journal-stat-label">Записей в журнале</span>
+          <strong class="journal-stat-value tabular" id="journal-hero-obs-count">0</strong>
+        </div>
+        <div class="journal-stat-chip">
+          <span class="journal-stat-label">Комплаенс КНР</span>
+          <strong class="journal-stat-value tabular" id="journal-hero-comp-pct">0%</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="journal-bento-grid">
+      <!-- БЛОК 1: ФОРМА НАБЛЮДЕНИЯ И СПИСОК ЗАПИСЕЙ -->
+      <section class="bento-card journal-card-form" id="observations" aria-labelledby="journal-form-heading">
+        <div class="journal-card-head">
+          <div class="journal-card-title-wrap">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <h2 id="journal-form-heading" class="journal-card-title">Новое полевое наблюдение</h2>
+          </div>
+          <span id="field-station-indicator" class="journal-station-badge">Станция не выбрана</span>
+        </div>
+
+        <form id="obs-entry-form" class="journal-form" novalidate onsubmit="event.preventDefault(); saveCurrentFieldObservation();">
+          <div class="journal-form-grid">
+            <div class="journal-field">
+              <label for="obs-input-station" class="journal-label">Станция метро (Транспортный шлюз)</label>
+              <select id="obs-input-station" name="station_id" class="journal-control" onchange="onObsStationChange()">
+                <option value="ST_ZHANGJIANG_HT">Zhangjiang Hi-Tech (张江高科, L2)</option>
+                <option value="ST_ZHONGKE">Zhongke Road / SHINE (中科路, L13)</option>
+                <option value="ST_JINKE">Jinke Road / Unisoc &amp; OmniVision (金科路, L2)</option>
+                <option value="ST_GUANGLAN">Guanglan Road / 895 Incubator (广兰路, L2)</option>
+                <option value="ST_LONGYANG">Longyang Road / Pudong Hub (龙阳路, L2/7/16/18)</option>
+                <option value="ST_DISHUI">Dishui Lake / Lingang (滴水湖, L16)</option>
+                <option value="ST_JIADING_XC">Jiading Xincheng / SINAP (嘉定新城, L11)</option>
+                <option value="ST_JIADING_N">Jiading North / SIOM (嘉定北, L11)</option>
+                <option value="ST_CHANGSHU">Changshu Road / Huashan (常熟路, L7)</option>
+                <option value="ST_JIAODA">Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)</option>
+                <option value="ST_XUJIAHUI">Xujiahui / Tech Hub (徐家汇, L1/9/11)</option>
+                <option value="ST_ZHAOJIABANG">Zhaojiabang Rd / CAS Yueyang 320 (肇嘉浜路, L7/L9)</option>
+                <option value="ST_ZHONGSHAN">Zhongshan Park / SIMIT CAS (中山公园, L2)</option>
+                <option value="ST_YUNJIN">Yunjin Road / West Bund AI (云锦路, L11)</option>
+                <option value="ST_JIANCHUAN">Jianchuan Road / NeoBay HH70 (剑川路, L5)</option>
+                <option value="ST_DONGCHUAN">Dongchuan Road / SJTU Minhang (东川路, L5)</option>
+                <option value="ST_KANGQIAO">Kangqiao / Robotics (康桥, L18)</option>
+                <option value="ST_KANGXIN">Kangxin Hwy / Gene Island (康新公路, L11)</option>
+                <option value="ST_TONGJI">Tongji University (同济大学, L10/L18)</option>
+                <option value="ST_FUDAN">Fudan University (复旦大学, L18)</option>
+                <option value="ST_HONGQIAO">Hongqiao Hub / HSR (虹桥火车站, L2/10)</option>
+                <option value="ST_HSR_HANGZHOU">Hangzhou East HSR (杭州东站)</option>
+                <option value="ST_HSR_HEFEI">Hefei South HSR (合肥南站)</option>
+                <option value="ST_HSR_SUZHOU">Suzhou Industrial Park HSR (苏州工业园区)</option>
+              </select>
+            </div>
+
+            <div class="journal-field">
+              <label for="obs-input-cluster" class="journal-label">Пространственный кластер</label>
+              <select id="obs-input-cluster" name="cluster_id" class="journal-control">
+                <option value="GEO_TIER1_ZHANGJIANG">Чжанцзян (Zhangjiang, Tier 1)</option>
+                <option value="GEO_TIER1_XUHUI">Сюйхуэй / Янпу — Академический пояс (Xuhui &amp; Yangpu, Tier 1)</option>
+                <option value="GEO_TIER1_JIADING">Цзядин (Jiading, Tier 1)</option>
+                <option value="GEO_TIER2_MINHANG">Минхан (Minhang / NeoBay, Tier 2)</option>
+                <option value="GEO_TIER2_KANGQIAO">Канцяо (Kangqiao Robotics, Tier 2)</option>
+                <option value="GEO_TIER3_LINGANG">Линьган (Lingang Free Trade Zone, Tier 3)</option>
+                <option value="GEO_EXTERNAL_HANGZHOU">Ханчжоу (Hangzhou / Anti-IDE)</option>
+                <option value="GEO_EXTERNAL_HEFEI">Хэфэй (Hefei Quantum Cluster)</option>
+                <option value="GEO_EXTERNAL_SUZHOU">Сучжоу (Suzhou Nanotech Hub)</option>
+              </select>
+            </div>
+
+            <div class="journal-field">
+              <label for="obs-input-domain" class="journal-label">DeepTech домен</label>
+              <select id="obs-input-domain" name="domain_id" class="journal-control">
+                <option value="DOMAIN_01_PHOTONICS_MEGASCIENCE">D01: Фотонные мегаустановки (SSRF, SHINE, SEL)</option>
+                <option value="DOMAIN_02_SOVEREIGN_AI4S">D02: Суверенный AI4S и VLA-модели (Shanghai AI Lab)</option>
+                <option value="DOMAIN_03_EMBODIED_AI_ROBOTICS">D03: Воплощенный ИИ и андроиды (Канцяо / Zhiyuan)</option>
+                <option value="DOMAIN_04_NEXTGEN_DEEP_ENERGY">D04: Термояд и ядерная энергия (TMSR, Energy Singularity)</option>
+                <option value="DOMAIN_05_NEUROTECH_INVASIVE_BCI">D05: Инвазивные нейроинтерфейсы BCI (NeuroXess, Huashan)</option>
+                <option value="DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM">D06: Посткремниевые чипы и квант (SIMIT, SMIC, 895)</option>
+                <option value="DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING">D07: Синтетическая биология (Gene Island, BioBAY)</option>
+              </select>
+            </div>
+
+            <div class="journal-field journal-field-wide">
+              <label for="obs-input-institution" class="journal-label">
+                Организация / Лаборатория <span class="journal-req" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="obs-input-institution"
+                name="institution_name"
+                class="journal-control"
+                placeholder="напр. SMIC Advanced Fab Cluster (中芯国际)"
+                required
+                aria-invalid="false"
+                data-error="obs-institution-error"
+              />
+              <div id="obs-institution-error" class="field-error-msg" role="alert">
+                Укажите конкретное название организации или выберите якорную ниже (заглушка запрещена).
+              </div>
+              <div id="obs-anchor-chips" class="obs-anchor-chips" aria-label="Быстрая вставка якорной организации"></div>
+            </div>
+
+            <div class="journal-field">
+              <label for="obs-input-trl" class="journal-label">
+                Наблюдаемый TRL: <strong id="obs-trl-val" class="journal-trl-val tabular">TRL 4</strong>
+              </label>
+              <input
+                type="range"
+                id="obs-input-trl"
+                name="trl_observed"
+                class="journal-range"
+                min="1"
+                max="9"
+                value="4"
+                oninput="document.getElementById('obs-trl-val').textContent = 'TRL ' + this.value;"
+              />
+              <div class="journal-range-scale tabular" aria-hidden="true">
+                <span>1 (Фронтир)</span>
+                <span>5 (Долина)</span>
+                <span>9 (Серия)</span>
+              </div>
+            </div>
+
+            <div class="journal-field">
+              <label for="obs-input-access" class="journal-label">Статус КПП / Допуск</label>
+              <select id="obs-input-access" name="access_checkpoint_status" class="journal-control">
+                <option value="open">Открытый (open — свободный проход)</option>
+                <option value="mixed" selected>Смешанный (mixed — регистрация / бейдж)</option>
+                <option value="restricted">Закрытый (restricted — спецпропуск / CAS)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Режим проверки -->
+          <fieldset class="obs-mode-fieldset">
+            <legend>Режим проверки объекта (Verification Mode)</legend>
+            <div class="obs-mode-options">
+              <label class="obs-mode-option" for="obs-mode-remote">
+                <input type="radio" id="obs-mode-remote" name="obs-verification-mode" value="remote_osint" checked onchange="onVerificationModeChange()" />
+                <span>Дистанционная проверка (remote_osint — кабинетный OSINT)</span>
+              </label>
+              <label class="obs-mode-option" for="obs-mode-onsite">
+                <input type="radio" id="obs-mode-onsite" name="obs-verification-mode" value="onsite_field" onchange="onVerificationModeChange()" />
+                <span>Очный визит (onsite_field — КПП и полевое интервью)</span>
+              </label>
+            </div>
+            <div id="obs-mode-hint" class="journal-mode-hint">
+              При дистанционной проверке (remote_osint) отмечайте шаги 1–4 ниже только по тем фактам, которые реально проверены по источникам.
+            </div>
+          </fieldset>
+
+          <!-- 4 шага протокола (честные дефолты: все false) -->
+          <div class="journal-protocol-box">
+            <div class="journal-protocol-title">
+              Алгоритм Лю Лихуа — Даниловича (2026) — отмечайте только выполненные шаги:
+            </div>
+            <div class="journal-protocol-grid">
+              <label for="obs-chk-step1" class="journal-check-row">
+                <input type="checkbox" id="obs-chk-step1" name="step1_showroom_filter" />
+                <span>Шаг 1: Фильтр витрины (Showroom)</span>
+              </label>
+              <label for="obs-chk-step2" class="journal-check-row">
+                <input type="checkbox" id="obs-chk-step2" name="step2_subsidy_stress_test" />
+                <span>Шаг 2: Стресс-тест субсидий (IDE A)</span>
+              </label>
+              <label for="obs-chk-step3" class="journal-check-row">
+                <input type="checkbox" id="obs-chk-step3" name="step3_neijuan_test" />
+                <span>Шаг 3: Тест на Neijuan / Lock-in</span>
+              </label>
+              <label for="obs-chk-step4" class="journal-check-row">
+                <input type="checkbox" id="obs-chk-step4" name="step4_hangzhou_benchmark" />
+                <span>Шаг 4: Ханчжоу-бенчмарк (Anti-IDE)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Полевые заметки -->
+          <div class="journal-field">
+            <label for="obs-input-notes" class="journal-label">
+              Полевые заметки и фактологические наблюдения <span class="journal-req" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="obs-input-notes"
+              name="notes"
+              class="journal-control journal-textarea"
+              placeholder="Опишите наблюдаемые технологические факты, условия допуска КПП, ссылки на источники..."
+              required
+              aria-invalid="false"
+              data-error="obs-notes-error"
+            ></textarea>
+            <div id="obs-notes-error" class="field-error-msg" role="alert">
+              Добавьте фактологическое описание наблюдения или проверки КПП (минимум 5 символов).
+            </div>
+          </div>
+
+          <div class="journal-form-footer">
+            <label for="obs-chk-compliance" class="journal-compliance-confirm">
+              <input type="checkbox" id="obs-chk-compliance" name="compliance_confirmed" checked />
+              <span>Подтверждаю соблюдение «Шаг 0» (0 шильдиков, 0 yield, 0 скрейпинга)</span>
+            </label>
+            <button type="submit" class="journal-btn journal-btn-primary">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>Сохранить наблюдение</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Список сохраненных наблюдений -->
+        <div class="journal-list-header">
+          <h3 class="journal-list-title">
+            Сохраненные наблюдения (<span id="obs-counter" class="tabular">0</span>)
+          </h3>
+          <button type="button" class="journal-btn journal-btn-danger-ghost" onclick="clearAllFieldObservations()">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6M14 11v6"></path>
+            </svg>
+            <span>Очистить все</span>
+          </button>
+        </div>
+
+        <div id="obs-list-container" class="journal-obs-list" aria-live="polite">
+          <!-- Рендерится динамически из localStorage -->
+        </div>
+      </section>
+
+      <!-- ПРАВАЯ КОЛОНКА: БЛОК 3 (ЭКСПОРТ / WI-FI) И БЛОК 2 (КОМПЛАЕНС) -->
+      <div class="journal-side-stack">
+        <!-- БЛОК 3: ЦЕНТР ЭКСПОРТА И ПЕРЕДАЧИ ДАННЫХ -->
+        <section class="bento-card journal-card-export" id="export-center" aria-labelledby="journal-export-heading">
+          <div class="journal-card-head">
+            <div class="journal-card-title-wrap">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <h2 id="journal-export-heading" class="journal-card-title">Центр экспорта и передачи</h2>
+            </div>
+          </div>
+
+          <!-- Primary CTA для LAN-режима (видна только при ответе GET /api/version) -->
+          <div class="journal-lan-box" data-lan-only="true">
+            <div class="journal-lan-head">
+              <span class="journal-lan-pill">Wi-Fi LAN Сервер активен</span>
+              <span class="journal-lan-endpoint">POST /api/upload-log</span>
+            </div>
+            <p class="journal-lan-desc">
+              Мгновенная передача наблюдений и RFC 6902 патча на ноутбук руководителя экспедиции по локальному Wi-Fi без интернета.
+            </p>
+            <button type="button" id="btn-upload-lan" class="journal-btn journal-btn-lan" onclick="uploadFieldJournalToLan()" disabled aria-disabled="true">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+              <span>Отправить руководителю (Wi-Fi)</span>
+            </button>
+            <div id="lan-upload-status" class="journal-lan-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div id="field-footer-status" class="journal-export-status">
+            <span>Автономное локальное хранение (Safe-by-Design Offline-First)</span>
+            <div id="obs-export-empty-hint" class="journal-empty-hint">
+              Для экспорта JSON-патча и Wi-Fi отправки сначала сохраните хотя бы одно наблюдение.
+            </div>
+          </div>
+
+          <div class="journal-export-actions">
+            <button type="button" class="journal-btn journal-btn-secondary" onclick="exportFieldObservationsMarkdown()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Отчёт Markdown (.MD)</span>
+            </button>
+
+            <button type="button" id="btn-export-json-patch" class="journal-btn journal-btn-accent" onclick="exportFieldObservationsJsonPatch()" disabled aria-disabled="true" title="Сначала сохраните хотя бы одно наблюдение">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>RFC 6902 JSON Patch</span>
+            </button>
+
+            <button type="button" class="journal-btn journal-btn-secondary" onclick="exportFieldBackup()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Backup JSON (Экспорт)</span>
+            </button>
+
+            <button type="button" class="journal-btn journal-btn-secondary" onclick="triggerFieldBackupImport()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Backup JSON (Импорт)</span>
+            </button>
+            <input type="file" id="backup-import-input" accept="application/json,.json" hidden onchange="importFieldBackupFile(this)" />
+
+            <button type="button" class="journal-btn journal-btn-secondary" onclick="window.print()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Печать / В PDF</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- БЛОК 2: ЧЕКЛИСТ КОМПЛАЕНСА КНР 2026 (8 ПУНКТОВ) -->
+        <section class="bento-card journal-card-compliance" id="compliance" aria-labelledby="journal-compliance-heading">
+          <div class="journal-card-head">
+            <div class="journal-card-title-wrap">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <h2 id="journal-compliance-heading" class="journal-card-title">Чеклист комплаенса КНР (2026)</h2>
+            </div>
+            <span id="compliance-percentage-badge" class="journal-comp-badge tabular">0% ГОТОВ</span>
+          </div>
+
+          <div class="journal-progress-track" aria-hidden="true">
+            <div id="compliance-progress-bar" class="journal-progress-fill"></div>
+          </div>
+
+          <p class="journal-comp-intro">
+            Перед выходом на линии метро Шанхая (L2, L11, L13, L16, L18) и объекты CAS подтвердите 4 категорических запрета и 4 проверки операционной готовности.
+          </p>
+
+          <div class="journal-comp-group journal-comp-danger">
+            <div class="journal-comp-group-title">«Шаг 0»: 4 категорических запрета</div>
+            <label class="journal-comp-item" for="cl-no-hardware">
+              <input type="checkbox" id="cl-no-hardware" onchange="toggleComplianceCheck('no_hardware_inspection')" />
+              <span><strong>Запрет 1:</strong> Никакой фото- и видеофиксации шильдиков оборудования, турбомолекулярных помп и серийных номеров в тоннелях SHINE/CAS.</span>
+            </label>
+            <label class="journal-comp-item" for="cl-no-yield">
+              <input type="checkbox" id="cl-no-yield" onchange="toggleComplianceCheck('no_yield_inquiry')" />
+              <span><strong>Запрет 2:</strong> Никаких вопросов о yield rate полупроводников, цепочках параллельного импорта и обходе санкций.</span>
+            </label>
+            <label class="journal-comp-item" for="cl-no-scraping">
+              <input type="checkbox" id="cl-no-scraping" onchange="toggleComplianceCheck('no_scraping')" />
+              <span><strong>Запрет 3:</strong> Никакого автоматизированного парсинга и скрейпинга баз Qichacha/Tianyancha (Data Security Law).</span>
+            </label>
+            <label class="journal-comp-item" for="cl-no-cloud">
+              <input type="checkbox" id="cl-no-cloud" onchange="toggleComplianceCheck('no_cloud_telemetry')" />
+              <span><strong>Запрет 4:</strong> Никакой передачи сырых полевых заметок в сторонние облачные телеметрии (режим Offline-First).</span>
+            </label>
+          </div>
+
+          <div class="journal-comp-group journal-comp-ok">
+            <div class="journal-comp-group-title">4 проверки операционной готовности</div>
+            <label class="journal-comp-item" for="cl-offline-pwa">
+              <input type="checkbox" id="cl-offline-pwa" onchange="toggleComplianceCheck('offline_pwa_ready')" />
+              <span><strong>PWA готов:</strong> Service Worker и офлайн-кеш страниц и онтологии активны для подземных перегонов метро.</span>
+            </label>
+            <label class="journal-comp-item" for="cl-data-hygiene">
+              <input type="checkbox" id="cl-data-hygiene" onchange="toggleComplianceCheck('data_hygiene_mode')" />
+              <span><strong>Дата-гигиена:</strong> Устройство очищено от персональных данных, включен локальный безопасный режим.</span>
+            </label>
+            <label class="journal-comp-item" for="cl-taxi-ready">
+              <input type="checkbox" id="cl-taxi-ready" onchange="toggleComplianceCheck('taxi_bilingual_ready')" />
+              <span><strong>Такси-карточки:</strong> Подготовлены китайские адреса и иероглифы институтов для посадки у станций.</span>
+            </label>
+            <label class="journal-comp-item" for="cl-checkpoint">
+              <input type="checkbox" id="cl-checkpoint" onchange="toggleComplianceCheck('checkpoint_protocol')" />
+              <span><strong>Режим КПП:</strong> Проверен статус объекта (паспорт, приглашение лаборатории, контакт куратора).</span>
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-tabbar-slot" data-page="journal"></div>
+
+  <div id="ios-toast" class="ios-toast" role="status" aria-live="polite">Сохранено</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let toastTimer = null;
+
+      function ensureLogger() {
+        if (!window.fieldLogger && typeof FieldObservationLogger !== 'undefined') {
+          window.fieldLogger = new FieldObservationLogger();
+        }
+        return window.fieldLogger || null;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('ios-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      function escapeObsHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isForbiddenInstitution(val) {
+        const cleaned = String(val || '').trim().toLowerCase();
+        if (!cleaned) return true;
+        if (cleaned === 'cas lab / high-tech entity') return true;
+        if (typeof FORBIDDEN_INSTITUTION_PLACEHOLDERS !== 'undefined' && Array.isArray(FORBIDDEN_INSTITUTION_PLACEHOLDERS)) {
+          return FORBIDDEN_INSTITUTION_PLACEHOLDERS.some((p) => String(p).toLowerCase() === cleaned);
+        }
+        return false;
+      }
+
+      function setObsFieldValidation(el, isValid, customMsg) {
+        if (!el) return;
+        el.setAttribute('aria-invalid', isValid ? 'false' : 'true');
+        el.classList.toggle('field-control-invalid', !isValid);
+        const errId = el.dataset ? el.dataset.error : null;
+        const errEl = errId ? document.getElementById(errId) : null;
+        if (errEl && customMsg) errEl.textContent = customMsg;
+        if (errId) {
+          if (isValid) el.removeAttribute('aria-describedby');
+          else el.setAttribute('aria-describedby', errId);
+        }
+      }
+
+      function bindObsFormValidation() {
+        const form = document.getElementById('obs-entry-form');
+        if (!form || form.dataset.bound === '1') return;
+        form.dataset.bound = '1';
+
+        const instEl = document.getElementById('obs-input-institution');
+        const notesEl = document.getElementById('obs-input-notes');
+
+        if (instEl) {
+          instEl.addEventListener('input', () => {
+            const val = instEl.value.trim();
+            if (val && !isForbiddenInstitution(val)) {
+              setObsFieldValidation(instEl, true);
+            }
+          });
+          instEl.addEventListener('blur', () => {
+            const val = instEl.value.trim();
+            if (val && isForbiddenInstitution(val)) {
+              setObsFieldValidation(instEl, false, 'Заглушка запрещена — укажите реальное название организации.');
+            }
+          });
+        }
+
+        if (notesEl) {
+          notesEl.addEventListener('input', () => {
+            if (notesEl.value.trim().length >= 5) {
+              setObsFieldValidation(notesEl, true);
+            }
+          });
+        }
+      }
+
+      function selectAnchorInstitution(anchorName) {
+        const instEl = document.getElementById('obs-input-institution');
+        if (!instEl) return;
+        instEl.value = anchorName;
+        setObsFieldValidation(instEl, true);
+        instEl.focus();
+      }
+
+      function onObsStationChange() {
+        const select = document.getElementById('obs-input-station');
+        const indicator = document.getElementById('field-station-indicator');
+        if (!select) return;
+        const val = select.value;
+        const text = select.options[select.selectedIndex] ? select.options[select.selectedIndex].text : val;
+
+        const meta = (typeof FieldObservationLogger !== 'undefined' && typeof FieldObservationLogger.getStationMetadata === 'function')
+          ? FieldObservationLogger.getStationMetadata(val)
+          : null;
+
+        if (indicator) {
+          indicator.textContent = meta && meta.actual_district ? `${text} • ${meta.actual_district}` : text;
+        }
+
+        const clusterSelect = document.getElementById('obs-input-cluster');
+        if (clusterSelect && meta && meta.cluster_id) {
+          clusterSelect.value = meta.cluster_id;
+        }
+
+        const domainSelect = document.getElementById('obs-input-domain');
+        if (domainSelect && meta && meta.domain_id) {
+          domainSelect.value = meta.domain_id;
+        }
+
+        const accessSelect = document.getElementById('obs-input-access');
+        if (accessSelect && meta && meta.access_checkpoint_status) {
+          accessSelect.value = meta.access_checkpoint_status;
+        }
+
+        const instInput = document.getElementById('obs-input-institution');
+        const chipsWrap = document.getElementById('obs-anchor-chips');
+        if (instInput && meta && meta.anchor_institutions && meta.anchor_institutions.length) {
+          instInput.placeholder = `напр. ${meta.anchor_institutions[0]}`;
+        }
+        if (chipsWrap) {
+          chipsWrap.innerHTML = '';
+          ((meta && meta.anchor_institutions) || []).forEach((anchorName) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'obs-anchor-chip';
+            btn.textContent = `+ ${anchorName}`;
+            btn.title = 'Подставить название организации';
+            btn.addEventListener('click', () => selectAnchorInstitution(anchorName));
+            chipsWrap.appendChild(btn);
+          });
+        }
+      }
+
+      function getSelectedVerificationMode() {
+        const checkedRadio = document.querySelector('input[name="obs-verification-mode"]:checked');
+        return checkedRadio && checkedRadio.value === 'onsite_field' ? 'onsite_field' : 'remote_osint';
+      }
+
+      function onVerificationModeChange() {
+        const mode = getSelectedVerificationMode();
+        const hint = document.getElementById('obs-mode-hint');
+        if (!hint) return;
+        if (mode === 'onsite_field') {
+          hint.textContent = 'Режим очного визита (onsite_field): отметьте шаги 1–4, проверенные непосредственно на объекте или в интервью.';
+        } else {
+          hint.textContent = 'При дистанционной проверке (remote_osint) отмечайте шаги 1–4 ниже только по тем фактам, которые реально проверены по источникам.';
+        }
+      }
+
+      function focusFirstObservationForm() {
+        const instEl = document.getElementById('obs-input-institution');
+        if (instEl) {
+          instEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          instEl.focus();
+        }
+      }
+
+      function saveCurrentFieldObservation() {
+        const logger = ensureLogger();
+        if (!logger) return;
+
+        const stationSel = document.getElementById('obs-input-station');
+        const stationId = stationSel ? stationSel.value : 'ST_ZHANGJIANG_HT';
+        const stationName = stationSel && stationSel.options[stationSel.selectedIndex]
+          ? stationSel.options[stationSel.selectedIndex].text
+          : 'Zhangjiang Hi-Tech';
+
+        const clusterId = document.getElementById('obs-input-cluster')?.value || 'GEO_TIER1_ZHANGJIANG';
+        const domainId = document.getElementById('obs-input-domain')?.value || 'DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM';
+        const instEl = document.getElementById('obs-input-institution');
+        const notesEl = document.getElementById('obs-input-notes');
+
+        const institution = instEl ? instEl.value.trim() : '';
+        const notes = notesEl ? notesEl.value.trim() : '';
+
+        let firstInvalid = null;
+        if (!institution || isForbiddenInstitution(institution)) {
+          setObsFieldValidation(
+            instEl,
+            false,
+            institution
+              ? 'Заглушка запрещена — укажите реальное название организации.'
+              : 'Укажите конкретное название организации или выберите якорную выше (заглушка запрещена).'
+          );
+          firstInvalid = firstInvalid || instEl;
+        } else {
+          setObsFieldValidation(instEl, true);
+        }
+
+        if (notes.length < 5) {
+          setObsFieldValidation(notesEl, false, 'Добавьте фактологическое описание наблюдения или проверки КПП (минимум 5 символов).');
+          firstInvalid = firstInvalid || notesEl;
+        } else {
+          setObsFieldValidation(notesEl, true);
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          showToast('Заполните обязательные поля организации и заметок');
+          return;
+        }
+
+        const trl = parseInt(document.getElementById('obs-input-trl')?.value || '4', 10);
+        const accessStatus = document.getElementById('obs-input-access')?.value || 'mixed';
+        const verificationMode = getSelectedVerificationMode();
+
+        const record = {
+          station_id: stationId,
+          station_name: stationName,
+          cluster_id: clusterId,
+          domain_id: domainId,
+          institution_name: institution,
+          trl_observed: trl,
+          access_checkpoint_status: accessStatus,
+          verification_mode: verificationMode,
+          notes: notes,
+          verification_protocol: {
+            step1_showroom_filter: Boolean(document.getElementById('obs-chk-step1')?.checked),
+            step2_subsidy_stress_test: Boolean(document.getElementById('obs-chk-step2')?.checked),
+            step3_neijuan_test: Boolean(document.getElementById('obs-chk-step3')?.checked),
+            step4_hangzhou_benchmark: Boolean(document.getElementById('obs-chk-step4')?.checked)
+          },
+          compliance_confirmed: Boolean(document.getElementById('obs-chk-compliance')?.checked)
+        };
+
+        try {
+          logger.saveObservation(record);
+        } catch (err) {
+          showToast(err.message || 'Ошибка сохранения наблюдения');
+          return;
+        }
+
+        if (notesEl) {
+          notesEl.value = '';
+          setObsFieldValidation(notesEl, true);
+        }
+        if (instEl) {
+          instEl.value = '';
+          setObsFieldValidation(instEl, true);
+        }
+        ['obs-chk-step1', 'obs-chk-step2', 'obs-chk-step3', 'obs-chk-step4'].forEach((chkId) => {
+          const chk = document.getElementById(chkId);
+          if (chk) chk.checked = false;
+        });
+
+        showToast('Полевая заметка успешно сохранена');
+        renderFieldObservations();
+      }
+
+      function renderFieldObservations() {
+        const logger = ensureLogger();
+        const list = logger ? logger.getObservations() : [];
+        const container = document.getElementById('obs-list-container');
+        const counter = document.getElementById('obs-counter');
+        const heroCounter = document.getElementById('journal-hero-obs-count');
+        const exportPatchBtn = document.getElementById('btn-export-json-patch');
+        const uploadLanBtn = document.getElementById('btn-upload-lan');
+        const exportEmptyHint = document.getElementById('obs-export-empty-hint');
+
+        if (counter) counter.textContent = String(list.length);
+        if (heroCounter) heroCounter.textContent = String(list.length);
+
+        const hasRecords = list.length > 0;
+        if (exportPatchBtn) {
+          exportPatchBtn.disabled = !hasRecords;
+          exportPatchBtn.setAttribute('aria-disabled', hasRecords ? 'false' : 'true');
+          exportPatchBtn.title = hasRecords ? 'Скачать RFC 6902 JSON Patch' : 'Сначала сохраните хотя бы одно наблюдение';
+        }
+        if (uploadLanBtn) {
+          uploadLanBtn.disabled = !hasRecords;
+          uploadLanBtn.setAttribute('aria-disabled', hasRecords ? 'false' : 'true');
+          uploadLanBtn.title = hasRecords ? 'Отправить полевой журнал руководителю по Wi-Fi' : 'Сначала сохраните хотя бы одно наблюдение';
+        }
+        if (exportEmptyHint) {
+          exportEmptyHint.hidden = hasRecords;
+        }
+
+        if (!container) return;
+
+        if (!hasRecords) {
+          container.innerHTML = `
+            <div class="journal-empty-state">
+              <div class="journal-empty-icon" aria-hidden="true">
+                <svg class="ico ico-lg" viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <line x1="9" y1="15" x2="15" y2="15"></line>
+                </svg>
+              </div>
+              <div class="journal-empty-title">Наблюдений пока нет</div>
+              <p class="journal-empty-text">
+                Зафиксируйте первый объект на станции метро или при дистанционном OSINT-аудите, чтобы разблокировать экспорт RFC 6902 JSON Patch и Wi-Fi отправку руководителю.
+              </p>
+              <button type="button" class="journal-btn journal-btn-secondary" onclick="focusFirstObservationForm()">
+                Создать первое наблюдение
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = list.map((obs) => {
+          const timeShort = obs.timestamp ? obs.timestamp.replace('T', ' ').substring(0, 16) : '';
+          const accessClass = obs.access_checkpoint_status === 'open'
+            ? 'tone-open'
+            : (obs.access_checkpoint_status === 'restricted' ? 'tone-restricted' : 'tone-mixed');
+          const modeLabel = obs.verification_mode === 'onsite_field' ? 'FIELD' : 'OSINT';
+          const proto = obs.verification_protocol || {};
+          return `
+            <article class="journal-obs-card">
+              <div class="journal-obs-top">
+                <div class="journal-obs-head">
+                  <strong class="journal-obs-inst">${escapeObsHtml(obs.institution_name)}</strong>
+                  <span class="journal-obs-station">${escapeObsHtml(obs.station_name)}</span>
+                </div>
+                <div class="journal-obs-badges">
+                  <span class="journal-tag">${modeLabel}</span>
+                  <span class="journal-tag tone-accent tabular">TRL ${obs.trl_observed}</span>
+                  <span class="journal-tag ${accessClass}">${escapeObsHtml(obs.access_checkpoint_status).toUpperCase()}</span>
+                  <button type="button" class="journal-obs-del" onclick="deleteFieldObservation('${escapeObsHtml(obs.id)}')" aria-label="Удалить наблюдение" title="Удалить">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="journal-obs-meta">
+                Кластер: <code>${escapeObsHtml(obs.cluster_id)}</code> • Домен: <code>${escapeObsHtml(obs.domain_id)}</code> • <span class="tabular">${escapeObsHtml(timeShort)}</span>
+              </div>
+              ${obs.notes ? `<div class="journal-obs-notes">${escapeObsHtml(obs.notes)}</div>` : ''}
+              <div class="journal-obs-steps">
+                <span class="${proto.step1_showroom_filter ? 'step-done' : ''}">${proto.step1_showroom_filter ? '✓' : '○'} Витрина</span>
+                <span class="${proto.step2_subsidy_stress_test ? 'step-done' : ''}">${proto.step2_subsidy_stress_test ? '✓' : '○'} Субсидии</span>
+                <span class="${proto.step3_neijuan_test ? 'step-done' : ''}">${proto.step3_neijuan_test ? '✓' : '○'} Neijuan</span>
+                <span class="${proto.step4_hangzhou_benchmark ? 'step-done' : ''}">${proto.step4_hangzhou_benchmark ? '✓' : '○'} Ханчжоу</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function deleteFieldObservation(id) {
+        const logger = ensureLogger();
+        if (!logger) return;
+        logger.deleteObservation(id);
+        renderFieldObservations();
+        showToast('Заметка удалена');
+      }
+
+      function clearAllFieldObservations() {
+        const logger = ensureLogger();
+        if (!logger) return;
+        if (logger.getObservations().length === 0) {
+          showToast('Журнал уже пуст');
+          return;
+        }
+        if (confirm('Вы уверены, что хотите удалить все сохраненные полевые наблюдения?')) {
+          logger.clearObservations();
+          renderFieldObservations();
+          showToast('Журнал очищен');
+        }
+      }
+
+      function downloadBlob(content, filename, mime) {
+        const blob = new Blob([content], { type: `${mime};charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportFieldObservationsMarkdown() {
+        const logger = ensureLogger();
+        const md = logger ? logger.exportMarkdown() : '# Полевые наблюдения';
+        downloadBlob(md, `china_expedition_report_${new Date().toISOString().split('T')[0]}.md`, 'text/markdown');
+        showToast('Отчет Markdown сохранен');
+      }
+
+      function exportFieldObservationsJsonPatch() {
+        const logger = ensureLogger();
+        if (!logger || !logger.canExportJsonPatch()) {
+          showToast('Экспорт заблокирован: сначала сохраните хотя бы одно наблюдение');
+          return;
+        }
+        try {
+          const patch = logger.exportJsonPatch();
+          downloadBlob(JSON.stringify(patch, null, 2), `shanghai_matrix_patch_${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+          showToast('Патч RFC 6902 JSON сохранен');
+        } catch (err) {
+          showToast(err.message || 'Ошибка экспорта JSON-патча');
+        }
+      }
+
+      function exportFieldBackup() {
+        const logger = ensureLogger();
+        const backup = logger ? logger.exportBackupJson() : '{}';
+        downloadBlob(backup, `chinanav_field_backup_${new Date().toISOString().split('T')[0]}.json`, 'application/json');
+        showToast('Резервная копия JSON сохранена');
+      }
+
+      function triggerFieldBackupImport() {
+        const input = document.getElementById('backup-import-input');
+        if (input) {
+          input.value = '';
+          input.click();
+        }
+      }
+
+      function importFieldBackupFile(inputEl) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) return;
+        const logger = ensureLogger();
+        if (!logger) return;
+
+        const reader = new FileReader();
+        reader.onload = function () {
+          const res = logger.importBackupJson(String(reader.result || ''));
+          if (res && res.success) {
+            renderFieldObservations();
+            renderComplianceChecklist();
+            showToast(`Импортировано наблюдений: ${res.count}`);
+          } else {
+            showToast((res && res.error) || 'Ошибка импорта резервной копии');
+          }
+        };
+        reader.onerror = function () {
+          showToast('Не удалось прочитать файл резервной копии');
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      async function uploadFieldJournalToLan() {
+        const logger = ensureLogger();
+        const statusEl = document.getElementById('lan-upload-status');
+        const btn = document.getElementById('btn-upload-lan');
+
+        if (!logger || !logger.canExportJsonPatch()) {
+          showToast('Сначала сохраните хотя бы одно наблюдение');
+          return;
+        }
+
+        const runtime = window.__CHINANAV_RUNTIME__;
+        if (!runtime || typeof runtime.uploadFieldLog !== 'function') {
+          if (statusEl) {
+            statusEl.textContent = 'Адаптер LAN-сервера недоступен. Используйте локальный экспорт JSON Patch.';
+            statusEl.className = 'journal-lan-status is-error';
+          }
+          return;
+        }
+
+        const payload = {
+          format: 'chinanav_field_upload_v1',
+          exported_at: new Date().toISOString(),
+          observations: logger.getObservations(),
+          compliance_checklist: logger.getComplianceChecklist(),
+          rfc6902_patch: logger.exportJsonPatch()
+        };
+
+        if (btn) btn.disabled = true;
+        if (statusEl) {
+          statusEl.textContent = 'Отправка данных на сервер руководителя по Wi-Fi...';
+          statusEl.className = 'journal-lan-status is-pending';
+        }
+
+        try {
+          const resp = await runtime.uploadFieldLog(payload);
+          const savedFile = resp && resp.file ? resp.file : 'incoming_logs/';
+          if (statusEl) {
+            statusEl.textContent = `Успешно отправлено: ${savedFile}`;
+            statusEl.className = 'journal-lan-status is-success';
+          }
+          showToast(`Журнал передан руководителю (${savedFile})`);
+        } catch (err) {
+          if (statusEl) {
+            statusEl.textContent = err && err.message ? err.message : 'Ошибка связи с сервером руководителя';
+            statusEl.className = 'journal-lan-status is-error';
+          }
+          showToast('Ошибка отправки по Wi-Fi — данные сохранены локально');
+        } finally {
+          if (btn) btn.disabled = !logger.canExportJsonPatch();
+        }
+      }
+
+      function renderComplianceChecklist() {
+        const logger = ensureLogger();
+        if (!logger) return;
+
+        const cl = logger.getComplianceChecklist();
+        const setChk = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.checked = Boolean(val);
+        };
+
+        setChk('cl-no-hardware', cl.no_hardware_inspection);
+        setChk('cl-no-yield', cl.no_yield_inquiry);
+        setChk('cl-no-scraping', cl.no_scraping);
+        setChk('cl-no-cloud', cl.no_cloud_telemetry);
+        setChk('cl-offline-pwa', cl.offline_pwa_ready);
+        setChk('cl-data-hygiene', cl.data_hygiene_mode);
+        setChk('cl-taxi-ready', cl.taxi_bilingual_ready);
+        setChk('cl-checkpoint', cl.checkpoint_protocol);
+
+        const readiness = logger.calculateComplianceReadiness();
+        const badge = document.getElementById('compliance-percentage-badge');
+        const heroPct = document.getElementById('journal-hero-comp-pct');
+        const bar = document.getElementById('compliance-progress-bar');
+        if (badge) {
+          badge.textContent = `${readiness.percentage}% ГОТОВ (${readiness.passedCount}/${readiness.totalCount})`;
+          badge.classList.toggle('is-complete', readiness.percentage === 100);
+        }
+        if (heroPct) {
+          heroPct.textContent = `${readiness.percentage}%`;
+        }
+        if (bar) {
+          bar.style.width = `${readiness.percentage}%`;
+        }
+      }
+
+      function toggleComplianceCheck(key) {
+        const logger = ensureLogger();
+        if (!logger) return;
+        const cl = logger.getComplianceChecklist();
+        cl[key] = !cl[key];
+        logger.saveComplianceChecklist(cl);
+        renderComplianceChecklist();
+      }
+
+      function bootJournal() {
+        const warn = document.getElementById('ios-js-warning');
+        if (warn) warn.style.display = 'none';
+
+        ensureLogger();
+        bindObsFormValidation();
+
+        const params = new URLSearchParams(window.location.search);
+        const stParam = params.get('station');
+        const select = document.getElementById('obs-input-station');
+        if (stParam && select && Array.from(select.options).some((o) => o.value === stParam)) {
+          select.value = stParam;
+        }
+        onObsStationChange();
+        onVerificationModeChange();
+        renderFieldObservations();
+        renderComplianceChecklist();
+
+        if (window.location.hash === '#compliance') {
+          const compSection = document.getElementById('compliance');
+          if (compSection) {
+            setTimeout(() => compSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+          }
+        }
+
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      }
+
+      window.onObsStationChange = onObsStationChange;
+      window.onVerificationModeChange = onVerificationModeChange;
+      window.saveCurrentFieldObservation = saveCurrentFieldObservation;
+      window.deleteFieldObservation = deleteFieldObservation;
+      window.clearAllFieldObservations = clearAllFieldObservations;
+      window.exportFieldObservationsMarkdown = exportFieldObservationsMarkdown;
+      window.exportFieldObservationsJsonPatch = exportFieldObservationsJsonPatch;
+      window.exportFieldBackup = exportFieldBackup;
+      window.triggerFieldBackupImport = triggerFieldBackupImport;
+      window.importFieldBackupFile = importFieldBackupFile;
+      window.uploadFieldJournalToLan = uploadFieldJournalToLan;
+      window.toggleComplianceCheck = toggleComplianceCheck;
+      window.focusFirstObservationForm = focusFirstObservationForm;
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootJournal);
+      } else {
+        bootJournal();
+      }
+    })();
+  </script>
+</body>
+</html>

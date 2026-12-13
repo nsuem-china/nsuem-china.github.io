@@ -5,13 +5,16 @@
  * 0 внешних CDN, 0 аналитических трекеров, 0 внешних вызовов.
  */
 
-const CACHE_NAME = 'chinanav-offline-v5.2';
+const CACHE_NAME = 'chinanav-offline-v6.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './theme.css',
+  './app_shell.js',
+  './runtime_adapter.js',
   './shanghai_metro.html',
   './shanghai_navigator.html',
+  './field_journal.html',
   './user_guide.html',
   './ide_engine.js',
   './cross_region_engine.js',
@@ -54,10 +57,27 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Стратегия: Cache-First с отказоустойчивым оффлайн-фоллбэком
+// Маршруты полевого LAN-сервера, которые НИКОГДА не кэшируются (Network-Only bypass)
+const NETWORK_ONLY_EXACT_PATHS = ['/api', '/version.json', '/qr.svg', '/qr.html', '/qr'];
+
+function isNetworkOnlyRequest(requestUrl) {
+  try {
+    const pathname = new URL(requestUrl).pathname;
+    return pathname.startsWith('/api/') || NETWORK_ONLY_EXACT_PATHS.includes(pathname);
+  } catch (e) {
+    return false;
+  }
+}
+
+// Стратегия: Network-Only bypass для LAN API/QR + Cache-First с отказоустойчивым оффлайн-фоллбэком
 self.addEventListener('fetch', (event) => {
   // Игнорируем не-GET запросы и схемы отличные от http/https
   if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) {
+    return;
+  }
+
+  // Network-Only bypass: /api/*, /version.json, /qr.svg, /qr.html, /qr не перехватываются и не кэшируются
+  if (isNetworkOnlyRequest(event.request.url)) {
     return;
   }
 

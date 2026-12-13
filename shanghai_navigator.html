@@ -2,17 +2,18 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" id="meta-theme-color" content="#f4f6f8" />
   <link rel="manifest" href="manifest.json" />
-  <title>Полевой навигатор: Шанхай v5.2 (PWA & Field Logger)</title>
+  <title>Аналитика IDE, Дихотомия и 3 Макрорегиона — PRJ-CHINANAV</title>
   <script>
     (function () {
       try {
         var t = localStorage.getItem('shanghai_metro_theme');
-        var theme = t === 'dark' ? 'dark' : 'light';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = t === 'dark' || t === 'light' ? t : (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         var m = document.getElementById('meta-theme-color');
         if (m) m.setAttribute('content', theme === 'dark' ? '#0f1115' : '#f4f6f8');
@@ -20,249 +21,262 @@
     })();
   </script>
   <link rel="stylesheet" href="theme.css" />
+  <script src="app_shell.js" defer></script>
+  <script src="runtime_adapter.js" defer></script>
 </head>
 <body class="page-navigator">
 
   <!-- ДЕТЕКТОР БЛОКИРОВКИ JAVASCRIPT В iOS QUICKLOOK -->
-  <div id="ios-js-warning" style="background:#7f1d1d; color:#fecaca; padding:12px 14px; font-size:13px; border-bottom:2px solid #ef4444; line-height:1.45;">
-    <strong>⚠️ JavaScript заблокирован просмотрщиком iOS (QuickLook)!</strong><br/>
-    Стандартное приложение Apple «Файлы» и предпросмотр Telegram/WhatsApp отключают скрипты в локальных .html файлах. Откройте файл через <strong>Safari по HTTPS-ссылке</strong> (GitHub Pages / Netlify) или в приложении с WebView (<strong>Documents by Readdle</strong>, <strong>HTML Viewer Q</strong>, <strong>Koder</strong>).
+  <div id="ios-js-warning" class="ios-js-warning">
+    <strong>JavaScript заблокирован просмотрщиком iOS (QuickLook).</strong><br/>
+    Стандартное приложение Apple «Файлы» и предпросмотр Telegram/WhatsApp отключают скрипты в локальных .html файлах. Откройте файл через <strong>Safari по HTTPS-ссылке</strong> (GitHub Pages) или в приложении с WebView (<strong>Documents by Readdle</strong>, <strong>HTML Viewer Q</strong>, <strong>Koder</strong>).
   </div>
 
-  <!-- TOP HEADER -->
-  <header class="topbar">
-    <div class="topbar-main">
-      <div class="brand" style="display:flex;align-items:center;gap:8px;">
-        <a href="index.html" style="color:#94a3b8;text-decoration:none;font-size:12px;border:1px solid #334155;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);">← Хаб</a>
-        <a href="shanghai_metro.html" style="color:#38bdf8;text-decoration:none;font-size:12px;border:1px solid rgba(56,189,248,0.3);padding:3px 8px;border-radius:6px;background:rgba(56,189,248,0.1);">🚇 Метро</a>
-        <span class="brand-badge" id="build-version-badge" title="Версия сборки и калибровки матрицы">v5.2 • 2026-12-13</span>
-        <span id="pwa-status-badge" style="font-size:11px; padding:3px 8px; border-radius:12px; background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); font-weight:600;">🟢 PWA Ready</span>
-        <div>
-          <div class="brand-title">Навигатор разведки: Шанхай и Дельта Янцзы</div>
-          <div class="brand-sub">15-я пятилетка КНР (2026–2030) • Горизонт 2045+ • Деконструкция модели IDE (C×I×A)</div>
-        </div>
+  <!-- ЕДИНАЯ ШАПКА APP SHELL -->
+  <div id="app-header-slot" data-page="analytics" data-title="Аналитика IDE" data-subline="Деконструкция модели IDE (C × I × A) • 15-я пятилетка КНР (2026–2030)"></div>
+
+  <!-- ФИКСИРУЕМЫЙ SEGMENTED CONTROL (3 АНАЛИТИЧЕСКИХ РЕЖИМА) -->
+  <div class="analytics-segmented-bar">
+    <div class="analytics-segmented-inner">
+      <div class="segmented-control" role="tablist" aria-label="Режимы аналитики">
+        <button type="button" class="segmented-item active" id="seg-btn-ide" role="tab" aria-selected="true" aria-controls="segment-ide" data-segment="ide" onclick="setAnalyticsSegment('ide', true)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          <span>Симулятор IDE</span>
+        </button>
+        <button type="button" class="segmented-item" id="seg-btn-dichotomy" role="tab" aria-selected="false" aria-controls="segment-dichotomy" data-segment="dichotomy" onclick="setAnalyticsSegment('dichotomy', true)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"></path><path d="M3 7h18"></path><path d="M6 7l-3 7h6l-3-7z"></path><path d="M18 7l-3 7h6l-3-7z"></path></svg>
+          <span>Дихотомия (SH vs HZ)</span>
+        </button>
+        <button type="button" class="segmented-item" id="seg-btn-macro-regions" role="tab" aria-selected="false" aria-controls="segment-macro-regions" data-segment="macro-regions" onclick="setAnalyticsSegment('macro-regions', true)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon><line x1="12" y1="22" x2="12" y2="12"></line><line x1="22" y1="8.5" x2="12" y2="12"></line><line x1="2" y1="8.5" x2="12" y2="12"></line></svg>
+          <span>3 Макрорегиона</span>
+        </button>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-        <button class="btn" id="nav-theme-btn" type="button" onclick="toggleNavTheme()" title="Переключить тему" style="padding:5px 9px;">🌙 Тёмная</button>
-        <button class="btn btn-danger" onclick="openModal('modal-compliance')" style="padding:5px 9px;">🛡️ Шаг 0</button>
+      <div class="analytics-bar-meta">
+        <span class="build-pill tabular" id="build-version-badge" title="Версия сборки и калибровки матрицы">v6.0 • 2026-12-13</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       СЕГМЕНТ 1: СИМУЛЯТОР IDE (#ide)
+       ===================================================================== -->
+  <section id="segment-ide" class="analytics-segment is-active" role="tabpanel" aria-labelledby="seg-btn-ide">
+
+    <!-- ЛИПКИЙ МОБИЛЬНЫЙ МИНИ-ИТОГ v_eff ПРИ ПРОКРУТКЕ ПОЛЗУНКОВ -->
+    <div class="ide-sticky-summary" id="ide-sticky-summary" aria-live="polite">
+      <div class="ide-sticky-node" id="sticky-node-title">Активный узел</div>
+      <div class="ide-sticky-metrics tabular">
+        <span class="ide-sticky-pill"><i>v</i><sub>eff</sub>: <strong id="sticky-val-veff">4.25</strong></span>
+        <span class="ide-sticky-pill">Запас: <strong id="sticky-val-resilience">+240%</strong></span>
       </div>
     </div>
 
-    <!-- horizontally scrollable filter & action bar on mobile -->
-    <div class="controls">
-      <button class="btn active" id="btn-trl-all" onclick="setTrlFilter('all')">Все (TRL 1–9)</button>
-      <button class="btn" id="btn-trl-frontier" onclick="setTrlFilter('frontier')">🔥 Анти-Витрина (TRL 1–4)</button>
-      <button class="btn" id="btn-trl-valley" onclick="setTrlFilter('valley')">⚙️ Долина (TRL 3–6)</button>
-      <button class="btn btn-purple" onclick="openModal('modal-benchmark')">⚖️ Шанхай vs Ханчжоу</button>
-      <button class="btn" style="border-color:#38bdf8; color:#38bdf8; background:rgba(56, 189, 248, 0.1);" onclick="openModal('modal-macro-regions')">🇨🇳 3 Макрорегиона (GBA & BJ)</button>
-      <button class="btn" style="border-color:#06b6d4; color:#67e8f9; background:rgba(6, 182, 212, 0.18);" onclick="openModal('modal-field-logger')">📝 Полевой журнал & Комплаенс</button>
-      <button class="btn btn-green" onclick="shareOrCopyReport()">📲 Поделиться / Копия</button>
-      <button class="btn" onclick="exportFieldReport()">📥 .MD</button>
-      <button class="btn" onclick="exportJsonPatch()">💾 .JSON</button>
+    <!-- КОМПАКТНАЯ ПАНЕЛЬ ФИЛЬТРОВ TRL И ЭКСПОРТА -->
+    <div class="ide-subtoolbar">
+      <div class="controls" role="toolbar" aria-label="Фильтры TRL и отчёты">
+        <button type="button" class="btn active" id="btn-trl-all" onclick="setTrlFilter('all')">Все (TRL 1–9)</button>
+        <button type="button" class="btn" id="btn-trl-frontier" onclick="setTrlFilter('frontier')">Анти-Витрина (TRL 1–4)</button>
+        <button type="button" class="btn" id="btn-trl-valley" onclick="setTrlFilter('valley')">Долина (TRL 3–6)</button>
+        <button type="button" class="btn btn-danger" onclick="openModal('modal-compliance')">Шаг 0: Комплаенс</button>
+        <a href="field_journal.html" class="btn btn-journal-link">Полевой журнал</a>
+        <button type="button" class="btn btn-green" onclick="shareOrCopyReport()">Отчёт iOS / Share</button>
+        <button type="button" class="btn" onclick="exportFieldReport()">Экспорт .MD</button>
+        <button type="button" class="btn" onclick="exportJsonPatch()">Патч .JSON</button>
+      </div>
     </div>
-  </header>
 
-  <!-- HORIZONTAL SWIPEABLE QUICK-JUMP BAR -->
-  <nav class="quick-strip" id="quick-jump-strip"></nav>
+    <!-- HORIZONTAL SWIPEABLE QUICK-JUMP BAR -->
+    <nav class="quick-strip" id="quick-jump-strip" aria-label="Быстрый выбор узла"></nav>
 
-  <!-- 4-VIEWPORT MAIN GRID -->
-  <main class="dashboard-grid">
+    <!-- МОБИЛЬНЫЙ ПЕРЕКЛЮЧАТЕЛЬ 4 ПАНЕЛЕЙ ВНУТРИ #ide -->
+    <div class="ide-mobile-subtabs" role="tablist" aria-label="Разделы симулятора IDE">
+      <button type="button" class="m-nav-btn active" id="mnav-mission" onclick="switchMobilePanel('mission')">Планшет</button>
+      <button type="button" class="m-nav-btn" id="mnav-compass" onclick="switchMobilePanel('compass')">Компас IDE</button>
+      <button type="button" class="m-nav-btn" id="mnav-geo" onclick="switchMobilePanel('geo')">Гео-Радар</button>
+      <button type="button" class="m-nav-btn" id="mnav-graph" onclick="switchMobilePanel('graph')">Граф (20)</button>
+    </div>
 
-    <!-- VIEWPORT 4 (First on Mobile by default): MISSION CARD -->
-    <section class="panel" id="panel-mission">
-      <div class="panel-header">
-        <div class="panel-title">📋 Полевой планшет стажера (Mission Card)</div>
-        <span id="mission-node-type" class="brand-badge" style="background:var(--accent-blue); color:#fff;">DOMAIN</span>
-      </div>
-      <div class="panel-body">
-        <div class="mission-container" id="mission-card-body"></div>
-      </div>
-    </section>
+    <!-- 4-VIEWPORT MAIN GRID (2-КОЛОНОЧНЫЙ BENTO НА DESKTOP) -->
+    <main class="dashboard-grid">
 
-    <!-- VIEWPORT 3: ANALYTICAL COMPASS & SUBSIDY STRESS-TEST -->
-    <section class="panel mobile-hidden" id="panel-compass">
-      <div class="panel-header">
-        <div class="panel-title">🧭 Компас IDE (v_eff = C × I × A) и Стресс-тест</div>
-        <div style="display:flex; gap:4px;">
-          <button class="tab-btn" onclick="copyIdeProfile()" title="Скопировать аналитический профиль IDE в буфер обмена">📋 Экспорт</button>
-          <button class="tab-btn" onclick="resetCurrentCalibration()">↺ Сброс</button>
+      <!-- VIEWPORT 4 (First on Mobile by default): MISSION CARD -->
+      <section class="panel" id="panel-mission">
+        <div class="panel-header">
+          <div class="panel-title">Полевой планшет стажера (Mission Card)</div>
+          <span id="mission-node-type" class="brand-badge">DOMAIN</span>
         </div>
-      </div>
-      <div class="panel-body">
-        <div class="compass-layout">
-          <div class="radar-box">
-            <svg id="radar-svg" viewBox="0 0 380 330"></svg>
-            <div class="overlay-legend">
-              <div class="legend-item"><span class="dot" style="background:#06b6d4"></span>База v2.2</div>
-              <div class="legend-item"><span class="dot" style="background:#f59e0b"></span>Калибровка</div>
-              <div class="legend-item" id="legend-benchmark" style="display:none;"><span class="dot" style="background:#a855f7"></span><span id="legend-benchmark-name">Эталон</span></div>
-            </div>
-          </div>
+        <div class="panel-body">
+          <div class="mission-container" id="mission-card-body"></div>
+        </div>
+      </section>
 
-          <div class="simulator-box">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong id="compass-active-title" style="color:var(--accent-cyan); font-size:13px;">Активный узел</strong>
-              <span id="compass-trl-badge" class="heat-pill heat-neutral">TRL 1–3</span>
-            </div>
-
-            <!-- SCENARIO PRESETS -->
-            <div class="preset-toolbar">
-              <div class="preset-title">
-                <span>⚡ Сценарные стресс-тесты:</span>
-                <span style="font-size:9.5px; color:var(--text-muted);">1-Click Sim</span>
-              </div>
-              <div class="preset-pills" id="preset-pills-container">
-                <button class="preset-btn" data-preset-id="STATE_CHAMPION" onclick="applyScenarioPreset('STATE_CHAMPION')" title="Госчемпион: предельное сжатие и поглощение рисков">🏛️ Госчемпион</button>
-                <button class="preset-btn" data-preset-id="SANCTIONS_WALL" onclick="applyScenarioPreset('SANCTIONS_WALL')" title="Санкционный барьер TRL 1–3 по приборам/САПР">🚫 Санкции</button>
-                <button class="preset-btn" data-preset-id="SUBSIDY_CLIFF" onclick="applyScenarioPreset('SUBSIDY_CLIFF')" title="Обрыв субсидий при ценовом демпинге">📉 Срез субсидий</button>
-                <button class="preset-btn" data-preset-id="MARKET_DRIVE" onclick="applyScenarioPreset('MARKET_DRIVE')" title="Рыночный венчурный драйв (Контрольная группа Ханчжоу)">💡 Рынок</button>
-                <button class="preset-btn" data-preset-id="DEATH_VALLEY" onclick="applyScenarioPreset('DEATH_VALLEY')" title="Разрыв Долины смерти между лабораторией и заводом">💀 Долина смерти</button>
-              </div>
-            </div>
-
-            <!-- BENCHMARK OVERLAY SELECTOR -->
-            <div class="benchmark-row">
-              <span>⚖️ Сравнить с эталоном:</span>
-              <select id="sel-benchmark-node" class="benchmark-select" onchange="onBenchmarkNodeChange()">
-                <option value="">-- Без наложения --</option>
-              </select>
-              <span id="benchmark-delta-badge" class="heat-pill heat-neutral" style="display:none;"></span>
-            </div>
-
-            <!-- VELOCITY & RESILIENCE METRICS -->
-            <div class="metric-cards">
-              <div class="m-card">
-                <div class="m-card-label">v_eff (Скорость)</div>
-                <div class="m-card-val" id="val-veff" style="color:var(--accent-green);">4.25</div>
-              </div>
-              <div class="m-card">
-                <div class="m-card-label">v_raw (C×I×A)</div>
-                <div class="m-card-val" id="val-vraw" style="color:var(--accent-cyan);">6.30</div>
-              </div>
-              <div class="m-card">
-                <div class="m-card-label">Дисконт рисков</div>
-                <div class="m-card-val" id="val-dcounter" style="color:var(--accent-red);">1.48</div>
-              </div>
-              <div class="m-card">
-                <div class="m-card-label">Запас прочности</div>
-                <div class="m-card-val" id="val-resilience" style="color:var(--accent-amber);">+240%</div>
-              </div>
-            </div>
-            <!-- Скрытые маркеры обратной совместимости -->
-            <span id="val-composite-ide" style="display:none;">6.30</span>
-            <span id="val-avg-risk" style="display:none;">5.50</span>
-            <span id="val-net-index" style="display:none;">1.15</span>
-
-            <div style="font-size:11px; color:var(--accent-green); font-weight:700;">ДРАЙВЕРЫ ГОСЭКОСИСТЕМЫ (IDE):</div>
-            <div class="slider-row"><span>C (Сжатие):</span><input type="range" min="1" max="10" id="sl-c" oninput="onSliderChange()"/><span class="heat-pill heat-low" id="lbl-c">7</span></div>
-            <div class="slider-row"><span>I (Интеграция):</span><input type="range" min="1" max="10" id="sl-i" oninput="onSliderChange()"/><span class="heat-pill heat-low" id="lbl-i">9</span></div>
-            <div class="slider-row"><span>A (Субсидии):</span><input type="range" min="1" max="10" id="sl-a" oninput="onSliderChange()"/><span class="heat-pill heat-low" id="lbl-a">10</span></div>
-
-            <div style="font-size:11px; color:var(--accent-red); font-weight:700; margin-top:2px;">КОНТРФАКТОРЫ СРЕДЫ:</div>
-            <div class="slider-row risk-slider"><span>Neijuan (Демпинг):</span><input type="range" min="1" max="10" id="sl-neijuan" oninput="onSliderChange()"/><span class="heat-pill heat-high" id="lbl-neijuan">1</span></div>
-            <div class="slider-row risk-slider"><span>Chokepoint:</span><input type="range" min="1" max="10" id="sl-choke" oninput="onSliderChange()"/><span class="heat-pill heat-high" id="lbl-choke">10</span></div>
-            <div class="slider-row risk-slider"><span>Lock-in (Тупик):</span><input type="range" min="1" max="10" id="sl-lockin" oninput="onSliderChange()"/><span class="heat-pill heat-med" id="lbl-lockin">5</span></div>
-            <div class="slider-row risk-slider"><span>IP-Трение:</span><input type="range" min="1" max="10" id="sl-ip" oninput="onSliderChange()"/><span class="heat-pill heat-med" id="lbl-ip">6</span></div>
-
-            <div class="diag-banner" id="diag-output">Сдвиньте ползунок A влево для стресс-теста отмены субсидий.</div>
+      <!-- VIEWPORT 3: ANALYTICAL COMPASS & SUBSIDY STRESS-TEST -->
+      <section class="panel mobile-hidden" id="panel-compass">
+        <div class="panel-header">
+          <div class="panel-title">Компас IDE (<i>v</i><sub>eff</sub> = C × I × A) и Стресс-тест</div>
+          <div class="panel-tabs">
+            <button type="button" class="tab-btn" onclick="copyIdeProfile()" title="Скопировать аналитический профиль IDE в буфер обмена">Экспорт</button>
+            <button type="button" class="tab-btn" onclick="resetCurrentCalibration()">Сброс</button>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="panel-body">
+          <div class="compass-layout">
+            <div class="radar-box">
+              <svg id="radar-svg" viewBox="0 0 380 330"></svg>
+              <div class="overlay-legend">
+                <div class="legend-item"><span class="dot" style="background:#06b6d4"></span>База v2.2</div>
+                <div class="legend-item"><span class="dot" style="background:#f59e0b"></span>Калибровка</div>
+                <div class="legend-item" id="legend-benchmark" style="display:none;"><span class="dot" style="background:#a855f7"></span><span id="legend-benchmark-name">Эталон</span></div>
+              </div>
+            </div>
 
-    <!-- VIEWPORT 1: SPATIAL RADAR -->
-    <section class="panel mobile-hidden" id="panel-geo">
-      <div class="panel-header">
-        <div class="panel-title">📍 Пространственный радар Дельты (Signal-to-Noise)</div>
-        <div class="panel-tabs">
-          <button class="tab-btn active" id="tab-geo-map" onclick="switchGeoTab('map')">2.5D Карта</button>
-          <button class="tab-btn" id="tab-geo-table" onclick="switchGeoTab('table')">Таблица (9)</button>
-        </div>
-      </div>
-      <div class="panel-body">
-        <div id="geo-map-view" class="svg-container">
-          <div class="zoom-controls">
-            <button class="zoom-btn" onclick="zoomSvg('spatial', 1.25)">＋</button>
-            <button class="zoom-btn" onclick="zoomSvg('spatial', 0.8)">－</button>
-            <button class="zoom-btn" onclick="resetSvgView('spatial')">⟲</button>
-          </div>
-          <svg id="spatial-svg" viewBox="0 0 680 380"></svg>
-          <div class="overlay-legend">
-            <div class="legend-item"><span class="dot" style="background:#ef4444"></span>Tier 1: Фронтир</div>
-            <div class="legend-item"><span class="dot" style="background:#f59e0b"></span>Tier 2: Долина</div>
-            <div class="legend-item"><span class="dot" style="background:#64748b"></span>Tier 3: MRL</div>
-            <div class="legend-item"><span class="dot" style="background:#8b5cf6"></span>Кольцо Дельты</div>
-          </div>
-        </div>
-        <div id="geo-table-view" class="matrix-table-wrap" style="display:none;">
-          <table class="matrix-table" id="geo-heatmap-table">
-            <thead>
-              <tr><th>Локация</th><th>Tier</th><th>TRL</th><th>Фронтир</th><th>Конверсия</th><th>Шум</th><th>IDE</th><th>S/N</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+            <div class="simulator-box">
+              <div class="compass-active-head">
+                <strong id="compass-active-title">Активный узел</strong>
+                <span id="compass-trl-badge" class="heat-pill heat-neutral tabular">TRL 1–3</span>
+              </div>
 
-    <!-- VIEWPORT 2: NETWORK TOPOLOGY GRAPH -->
-    <section class="panel mobile-hidden" id="panel-graph">
-      <div class="panel-header">
-        <div class="panel-title">🕸️ Силовой граф конверсии (20 узлов • 26 ребер)</div>
-        <div class="panel-tabs">
-          <button class="tab-btn active" id="tab-graph-net" onclick="switchGraphTab('net')">Граф</button>
-          <button class="tab-btn" id="tab-graph-domains" onclick="switchGraphTab('domains')">Матрица (D01–07)</button>
+              <!-- SCENARIO PRESETS -->
+              <div class="preset-toolbar">
+                <div class="preset-title">
+                  <span>Сценарные стресс-тесты:</span>
+                  <span class="preset-hint">1-Click Sim</span>
+                </div>
+                <div class="preset-pills" id="preset-pills-container">
+                  <button type="button" class="preset-btn" data-preset-id="STATE_CHAMPION" onclick="applyScenarioPreset('STATE_CHAMPION')" title="Госчемпион: предельное сжатие и поглощение рисков">Госчемпион</button>
+                  <button type="button" class="preset-btn" data-preset-id="SANCTIONS_WALL" onclick="applyScenarioPreset('SANCTIONS_WALL')" title="Санкционный барьер TRL 1–3 по приборам/САПР">Санкции</button>
+                  <button type="button" class="preset-btn" data-preset-id="SUBSIDY_CLIFF" onclick="applyScenarioPreset('SUBSIDY_CLIFF')" title="Обрыв субсидий при ценовом демпинге">Срез субсидий</button>
+                  <button type="button" class="preset-btn" data-preset-id="MARKET_DRIVE" onclick="applyScenarioPreset('MARKET_DRIVE')" title="Рыночный венчурный драйв (Контрольная группа Ханчжоу)">Рынок</button>
+                  <button type="button" class="preset-btn" data-preset-id="DEATH_VALLEY" onclick="applyScenarioPreset('DEATH_VALLEY')" title="Разрыв Долины смерти между лабораторией и заводом">Долина смерти</button>
+                </div>
+              </div>
+
+              <!-- BENCHMARK OVERLAY SELECTOR -->
+              <div class="benchmark-row">
+                <span>Сравнить с эталоном:</span>
+                <select id="sel-benchmark-node" class="benchmark-select" onchange="onBenchmarkNodeChange()">
+                  <option value="">-- Без наложения --</option>
+                </select>
+                <span id="benchmark-delta-badge" class="heat-pill heat-neutral tabular" style="display:none;"></span>
+              </div>
+
+              <!-- VELOCITY & RESILIENCE METRICS -->
+              <div class="metric-cards">
+                <div class="m-card">
+                  <div class="m-card-label"><i>v</i><sub>eff</sub> (Скорость)</div>
+                  <div class="m-card-val tabular" id="val-veff" style="color:var(--accent-green);">4.25</div>
+                </div>
+                <div class="m-card">
+                  <div class="m-card-label"><i>v</i><sub>raw</sub> (C×I×A)</div>
+                  <div class="m-card-val tabular" id="val-vraw" style="color:var(--accent-cyan);">6.30</div>
+                </div>
+                <div class="m-card">
+                  <div class="m-card-label">Дисконт рисков</div>
+                  <div class="m-card-val tabular" id="val-dcounter" style="color:var(--accent-red);">1.48</div>
+                </div>
+                <div class="m-card">
+                  <div class="m-card-label">Запас прочности</div>
+                  <div class="m-card-val tabular" id="val-resilience" style="color:var(--accent-amber);">+240%</div>
+                </div>
+              </div>
+              <!-- Скрытые маркеры обратной совместимости -->
+              <span id="val-composite-ide" style="display:none;">6.30</span>
+              <span id="val-avg-risk" style="display:none;">5.50</span>
+              <span id="val-net-index" style="display:none;">1.15</span>
+
+              <div class="slider-group-title tone-green">ДРАЙВЕРЫ ГОСЭКОСИСТЕМЫ (IDE):</div>
+              <div class="slider-row"><span>C (Сжатие):</span><input type="range" min="1" max="10" id="sl-c" oninput="onSliderChange()"/><span class="heat-pill heat-low tabular" id="lbl-c">7</span></div>
+              <div class="slider-row"><span>I (Интеграция):</span><input type="range" min="1" max="10" id="sl-i" oninput="onSliderChange()"/><span class="heat-pill heat-low tabular" id="lbl-i">9</span></div>
+              <div class="slider-row"><span>A (Субсидии):</span><input type="range" min="1" max="10" id="sl-a" oninput="onSliderChange()"/><span class="heat-pill heat-low tabular" id="lbl-a">10</span></div>
+
+              <div class="slider-group-title tone-red">КОНТРФАКТОРЫ СРЕДЫ:</div>
+              <div class="slider-row risk-slider"><span>Neijuan (Демпинг):</span><input type="range" min="1" max="10" id="sl-neijuan" oninput="onSliderChange()"/><span class="heat-pill heat-high tabular" id="lbl-neijuan">1</span></div>
+              <div class="slider-row risk-slider"><span>Chokepoint:</span><input type="range" min="1" max="10" id="sl-choke" oninput="onSliderChange()"/><span class="heat-pill heat-high tabular" id="lbl-choke">10</span></div>
+              <div class="slider-row risk-slider"><span>Lock-in (Тупик):</span><input type="range" min="1" max="10" id="sl-lockin" oninput="onSliderChange()"/><span class="heat-pill heat-med tabular" id="lbl-lockin">5</span></div>
+              <div class="slider-row risk-slider"><span>IP-Трение:</span><input type="range" min="1" max="10" id="sl-ip" oninput="onSliderChange()"/><span class="heat-pill heat-med tabular" id="lbl-ip">6</span></div>
+
+              <div class="diag-banner" id="diag-output">Сдвиньте ползунок A влево для стресс-теста отмены субсидий.</div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="panel-body">
-        <div id="graph-net-view">
-          <div class="svg-container">
+      </section>
+
+      <!-- VIEWPORT 1: SPATIAL RADAR -->
+      <section class="panel mobile-hidden" id="panel-geo">
+        <div class="panel-header">
+          <div class="panel-title">Пространственный радар Дельты (Signal-to-Noise)</div>
+          <div class="panel-tabs">
+            <button type="button" class="tab-btn active" id="tab-geo-map" onclick="switchGeoTab('map')">2.5D Карта</button>
+            <button type="button" class="tab-btn" id="tab-geo-table" onclick="switchGeoTab('table')">Таблица (9)</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="geo-map-view" class="svg-container">
             <div class="zoom-controls">
-              <button class="zoom-btn" onclick="zoomSvg('network', 1.25)">＋</button>
-              <button class="zoom-btn" onclick="zoomSvg('network', 0.8)">－</button>
-              <button class="zoom-btn" onclick="resetSvgView('network')">⟲</button>
+              <button type="button" class="zoom-btn" onclick="zoomSvg('spatial', 1.25)" aria-label="Увеличить карту">+</button>
+              <button type="button" class="zoom-btn" onclick="zoomSvg('spatial', 0.8)" aria-label="Уменьшить карту">−</button>
+              <button type="button" class="zoom-btn" onclick="resetSvgView('spatial')" aria-label="Сбросить масштаб">⟲</button>
             </div>
-            <svg id="network-svg" viewBox="0 0 680 380"></svg>
+            <svg id="spatial-svg" viewBox="0 0 680 380"></svg>
             <div class="overlay-legend">
-              <div class="legend-item"><span class="dot" style="background:#3b82f6"></span>Гео (9)</div>
-              <div class="legend-item"><span class="dot" style="background:#10b981"></span>Домен (7)</div>
-              <div class="legend-item"><span class="dot" style="background:#f59e0b"></span>Механизм (4)</div>
+              <div class="legend-item"><span class="dot" style="background:#ef4444"></span>Tier 1: Фронтир</div>
+              <div class="legend-item"><span class="dot" style="background:#f59e0b"></span>Tier 2: Долина</div>
+              <div class="legend-item"><span class="dot" style="background:#64748b"></span>Tier 3: MRL</div>
+              <div class="legend-item"><span class="dot" style="background:#8b5cf6"></span>Кольцо Дельты</div>
             </div>
           </div>
-          <!-- Mobile-friendly touch list of connected edges for active node -->
-          <div class="mobile-connections" id="graph-connected-list"></div>
+          <div id="geo-table-view" class="matrix-table-wrap" style="display:none;">
+            <table class="matrix-table tabular" id="geo-heatmap-table">
+              <thead>
+                <tr><th>Локация</th><th>Tier</th><th>TRL</th><th>Фронтир</th><th>Конверсия</th><th>Шум</th><th>IDE</th><th>S/N</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
-        <div id="graph-domains-view" class="matrix-table-wrap" style="display:none;">
-          <table class="matrix-table" id="domain-heatmap-table">
-            <thead>
-              <tr><th>Домен</th><th>TRL</th><th>C</th><th>I</th><th>A</th><th>IDE</th><th>Neijuan</th><th>Choke</th><th>Lock</th><th>IP</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+      </section>
+
+      <!-- VIEWPORT 2: NETWORK TOPOLOGY GRAPH -->
+      <section class="panel mobile-hidden" id="panel-graph">
+        <div class="panel-header">
+          <div class="panel-title">Силовой граф конверсии (20 узлов • 26 ребер)</div>
+          <div class="panel-tabs">
+            <button type="button" class="tab-btn active" id="tab-graph-net" onclick="switchGraphTab('net')">Граф</button>
+            <button type="button" class="tab-btn" id="tab-graph-domains" onclick="switchGraphTab('domains')">Матрица (D01–07)</button>
+          </div>
         </div>
-      </div>
-    </section>
+        <div class="panel-body">
+          <div id="graph-net-view">
+            <div class="svg-container">
+              <div class="zoom-controls">
+                <button type="button" class="zoom-btn" onclick="zoomSvg('network', 1.25)" aria-label="Увеличить граф">+</button>
+                <button type="button" class="zoom-btn" onclick="zoomSvg('network', 0.8)" aria-label="Уменьшить граф">−</button>
+                <button type="button" class="zoom-btn" onclick="resetSvgView('network')" aria-label="Сбросить граф">⟲</button>
+              </div>
+              <svg id="network-svg" viewBox="0 0 680 380"></svg>
+              <div class="overlay-legend">
+                <div class="legend-item"><span class="dot" style="background:#3b82f6"></span>Гео (9)</div>
+                <div class="legend-item"><span class="dot" style="background:#10b981"></span>Домен (7)</div>
+                <div class="legend-item"><span class="dot" style="background:#f59e0b"></span>Механизм (4)</div>
+              </div>
+            </div>
+            <!-- Mobile-friendly touch list of connected edges for active node -->
+            <div class="mobile-connections" id="graph-connected-list"></div>
+          </div>
+          <div id="graph-domains-view" class="matrix-table-wrap" style="display:none;">
+            <table class="matrix-table tabular" id="domain-heatmap-table">
+              <thead>
+                <tr><th>Домен</th><th>TRL</th><th>C</th><th>I</th><th>A</th><th>IDE</th><th>Neijuan</th><th>Choke</th><th>Lock</th><th>IP</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-  </main>
-
-  <!-- MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="mobile-bottom-nav">
-    <button class="m-nav-btn active" id="mnav-mission" onclick="switchMobilePanel('mission')">
-      <span class="m-icon">📋</span><span>Планшет</span>
-    </button>
-    <button class="m-nav-btn" id="mnav-compass" onclick="switchMobilePanel('compass')">
-      <span class="m-icon">🧭</span><span>Компас IDE</span>
-    </button>
-    <button class="m-nav-btn" id="mnav-geo" onclick="switchMobilePanel('geo')">
-      <span class="m-icon">📍</span><span>Гео-Радар</span>
-    </button>
-    <button class="m-nav-btn" id="mnav-graph" onclick="switchMobilePanel('graph')">
-      <span class="m-icon">🕸️</span><span>Граф (20)</span>
-    </button>
-    <button class="m-nav-btn" id="mnav-dichotomy" onclick="openDichotomyModal()">
-      <span class="m-icon">⚖️</span><span>Дихотомия</span>
-    </button>
-  </nav>
+    </main>
+  </section>
 
   <!-- MODAL 1: STEP 0 COMPLIANCE -->
   <div class="modal-backdrop" id="modal-compliance" onclick="if(event.target===this)closeModal('modal-compliance')">
@@ -292,87 +306,232 @@
     </div>
   </div>
 
-  <!-- MODAL 2: ИНТЕРАКТИВНАЯ СТУДИЯ ДИХОТОМИИ ШАНХАЙ (IDE) VS ХАНЧЖОУ (ANTI-IDE) -->
-  <div class="modal-backdrop" id="modal-benchmark" onclick="if(event.target===this)closeModal('modal-benchmark')">
-    <div class="modal-content" style="max-width:960px;">
-      <div class="modal-header">
-        <div>
-          <h3 style="color:var(--accent-purple); font-size:16px;">⚖️ Студия дихотомии: Шанхай (IDE) vs Ханчжоу (Anti-IDE)</h3>
-          <div style="font-size:11.5px; color:var(--text-muted);">
-            Сравнительный бенчмарк Лю Лихуа &amp; Майка Даниловича (2026): Госсимбиоз (<strong>C × I × A</strong>) против Рыночного венчура
+  <!-- =====================================================================
+       СЕГМЕНТ 2: СТУДИЯ ДИХОТОМИИ ШАНХАЙ (IDE) VS ХАНЧЖОУ (ANTI-IDE) (#dichotomy)
+       ===================================================================== -->
+  <section id="segment-dichotomy" class="analytics-segment" role="tabpanel" aria-labelledby="seg-btn-dichotomy" hidden>
+    <div class="segment-bento-wrap">
+      <div class="bento-card segment-card">
+        <div class="segment-card-header">
+          <div>
+            <h2 class="segment-title">Студия дихотомии: Шанхай (IDE) vs Ханчжоу (Anti-IDE)</h2>
+            <p class="segment-subtitle">
+              Сравнительный бенчмарк Лю Лихуа &amp; Майка Даниловича (2026): Госсимбиоз (<strong>C × I × A</strong>) против Рыночного венчура
+            </p>
+          </div>
+          <div class="segment-header-actions">
+            <button type="button" class="btn btn-purple" onclick="exportActiveDichotomyToReport()">В отчет для iOS</button>
           </div>
         </div>
-        <button class="btn" onclick="closeModal('modal-benchmark')">✕</button>
-      </div>
 
-      <!-- DUEL SWITCHER STRIP -->
-      <div class="dichotomy-duel-strip" id="dichotomy-duel-strip">
-        <!-- Rendered dynamically via JS -->
-      </div>
+        <!-- DUEL SWITCHER STRIP -->
+        <div class="dichotomy-duel-strip" id="dichotomy-duel-strip">
+          <!-- Rendered dynamically via JS -->
+        </div>
 
-      <!-- SHOCK SCENARIOS -->
-      <div style="display:flex; align-items:center; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
-        <span style="font-size:11px; color:var(--text-muted); font-weight:600;">⚡ Симуляция стресс-шока:</span>
-        <button class="btn active" id="btn-shock-none" onclick="setDichotomyShock('none')">🛡️ Норма</button>
-        <button class="btn" id="btn-shock-sanction" onclick="setDichotomyShock('sanction')">⚠️ Санкционный шок (+2 Choke)</button>
-        <button class="btn" id="btn-shock-subsidy" onclick="setDichotomyShock('subsidy')">🚨 Обрыв субсидий (-4 A)</button>
-        <button class="btn" id="btn-shock-neijuan" onclick="setDichotomyShock('neijuan')">🔥 Демпинг Neijuan (+2 N)</button>
-      </div>
+        <!-- SHOCK SCENARIOS -->
+        <div class="shock-toolbar" role="group" aria-label="Симуляция стресс-шока">
+          <span class="shock-toolbar-label">Симуляция стресс-шока:</span>
+          <button type="button" class="btn active" id="btn-shock-none" onclick="setDichotomyShock('none')">Норма</button>
+          <button type="button" class="btn" id="btn-shock-sanction" onclick="setDichotomyShock('sanction')">Санкционный шок (+2 Choke)</button>
+          <button type="button" class="btn" id="btn-shock-subsidy" onclick="setDichotomyShock('subsidy')">Обрыв субсидий (-4 A)</button>
+          <button type="button" class="btn" id="btn-shock-neijuan" onclick="setDichotomyShock('neijuan')">Демпинг Neijuan (+2 N)</button>
+        </div>
 
-      <!-- MAIN SPLIT: RADAR & METRICS VS QUALITATIVE ANALYSIS -->
-      <div class="dichotomy-grid">
-        <!-- LEFT: SVG DUAL RADAR & DELTA CARDS -->
-        <div>
-          <div class="radar-box" style="margin-bottom:10px;">
-            <svg id="dichotomy-radar-svg" viewBox="0 0 360 300" style="width:100%; height:auto;"></svg>
-            <div style="display:flex; justify-content:center; gap:16px; margin-top:6px; font-size:11px;">
-              <span style="color:var(--accent-cyan); font-weight:700;">● Шанхай (IDE)</span>
-              <span style="color:var(--accent-purple); font-weight:700;">● Ханчжоу (Anti-IDE)</span>
+        <!-- MAIN SPLIT: RADAR & METRICS VS QUALITATIVE ANALYSIS -->
+        <div class="dichotomy-grid">
+          <!-- LEFT: SVG DUAL RADAR & DELTA CARDS -->
+          <div>
+            <div class="radar-box segment-radar-box">
+              <svg id="dichotomy-radar-svg" viewBox="0 0 360 300"></svg>
+              <div class="radar-legend-row">
+                <span class="radar-legend-sh">● Шанхай (IDE)</span>
+                <span class="radar-legend-hz">● Ханчжоу (Anti-IDE)</span>
+              </div>
+            </div>
+
+            <div class="metric-grid tabular" id="dichotomy-delta-grid">
+              <!-- Rendered dynamically -->
             </div>
           </div>
 
-          <div class="metric-grid" style="grid-template-columns:1fr 1fr; gap:6px;" id="dichotomy-delta-grid">
+          <!-- RIGHT: DEEP-DIVE CARDS -->
+          <div id="dichotomy-cards-container">
             <!-- Rendered dynamically -->
           </div>
         </div>
 
-        <!-- RIGHT: DEEP-DIVE CARDS -->
-        <div id="dichotomy-cards-container">
-          <!-- Rendered dynamically -->
-        </div>
-      </div>
-
-      <!-- FOOTER ACTIONS -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; pt-2; border-top:1px solid var(--border); flex-wrap:wrap; gap:8px;">
-        <div style="font-size:11px; color:var(--text-dim);">
-          Формула: <code>v<sub>eff</sub> = (C × I × A) / (100 × D<sub>counter</sub>)</code>. Safe-by-Design Offline First.
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-purple" onclick="exportActiveDichotomyToReport()">📲 В отчет для iOS</button>
-          <button class="btn" onclick="closeModal('modal-benchmark')">Закрыть</button>
+        <div class="segment-card-footer">
+          <div class="segment-formula-note">
+            Формула: <code>v<sub>eff</sub> = (C × I × A) / (100 × D<sub>counter</sub>)</code> • Safe-by-Design Offline-First.
+          </div>
+          <button type="button" class="btn btn-purple" onclick="exportActiveDichotomyToReport()">Открыть бриф / PDF</button>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- =====================================================================
+       СЕГМЕНТ 3: КРОСС-РЕГИОНАЛЬНЫЙ КОМПАРАТОР (YRD vs GBA vs JING-JIN-JI) (#macro-regions)
+       ===================================================================== -->
+  <section id="segment-macro-regions" class="analytics-segment" role="tabpanel" aria-labelledby="seg-btn-macro-regions" hidden>
+    <div class="segment-bento-wrap">
+      <div class="bento-card segment-card">
+        <div class="segment-card-header">
+          <div>
+            <h2 class="segment-title">Компаратор макрорегионов Китая: Дельта Янцзы vs Большой Залив vs Пекин</h2>
+            <p class="segment-subtitle">
+              Масштабирование онтологии на 15-ю пятилетку (2026–2030) • Монография Лю Лихуа и Майка Даниловича (2026)
+            </p>
+          </div>
+          <div class="segment-header-actions">
+            <button type="button" class="btn btn-blue" onclick="copyMacroRegionBrief()">Копировать бриф</button>
+            <button type="button" class="btn btn-green" onclick="downloadMacroRegionReport('markdown')">Отчет .MD</button>
+            <button type="button" class="btn" onclick="downloadMacroRegionReport('json')">.JSON</button>
+          </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <div class="ios-segmented macro-subtabs">
+          <button type="button" class="ios-segmented-btn active" id="tab-macro-radar" onclick="switchMacroTab('radar')">6-осевой Радар</button>
+          <button type="button" class="ios-segmented-btn" id="tab-macro-matcher" onclick="switchMacroTab('matcher')">Советник по локации</button>
+          <button type="button" class="ios-segmented-btn" id="tab-macro-synergy" onclick="switchMacroTab('synergy')">Золотой треугольник</button>
+          <button type="button" class="ios-segmented-btn" id="tab-macro-sandbox" onclick="switchMacroTab('sandbox')">Песочницы (Hetao / Lingang / BJ)</button>
+        </div>
+
+        <!-- TAB 1: 6-AXIS RADAR -->
+        <div id="macro-tab-content-radar">
+          <div class="macro-radar-toolbar">
+            <div class="macro-axes-note">
+              Оси: Институциональное сжатие (<strong>C</strong>), Интеграция (<strong>I</strong>), Поглощение рисков (<strong>A</strong>), Прототипирование (<strong>H<sub>proto</sub></strong>), Меганаука (<strong>F<sub>sc</sub></strong>), Трансграничность (<strong>X<sub>cross</sub></strong>).
+            </div>
+            <div class="macro-region-checks">
+              <label class="macro-chk-yrd"><input type="checkbox" id="chk-region-yrd" checked onchange="drawMacroRadar()"> Дельта Янцзы (Шанхай)</label>
+              <label class="macro-chk-gba"><input type="checkbox" id="chk-region-gba" checked onchange="drawMacroRadar()"> Большой Залив (Шэньчжэнь)</label>
+              <label class="macro-chk-bj"><input type="checkbox" id="chk-region-bj" checked onchange="drawMacroRadar()"> Пекин (Jing-Jin-Ji)</label>
+            </div>
+          </div>
+
+          <div class="dichotomy-grid">
+            <div>
+              <div class="radar-box segment-radar-box">
+                <svg id="macro-radar-svg" viewBox="0 0 380 320"></svg>
+              </div>
+            </div>
+            <div id="macro-velocity-cards" class="macro-velocity-stack tabular">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LOCATION MATCHER -->
+        <div id="macro-tab-content-matcher" style="display:none;">
+          <div class="matcher-controls-card">
+            <div class="matcher-controls-title">Параметры проекта DeepTech для подбора локации:</div>
+            <div class="matcher-select-grid">
+              <div>
+                <label for="matcher-select-trl" class="matcher-label">1. Уровень зрелости (TRL):</label>
+                <select id="matcher-select-trl" class="benchmark-select matcher-select" onchange="updateLocationMatcher()">
+                  <option value="trl_1_3">TRL 1–3: Фундаментальный фронтир / Лаборатория</option>
+                  <option value="trl_4_6" selected>TRL 4–6: Долина смерти / Опытный прототип</option>
+                  <option value="trl_7_9">TRL 7–9: Серийное производство / Гигафабрика</option>
+                </select>
+              </div>
+              <div>
+                <label for="matcher-select-domain" class="matcher-label">2. Технологический домен:</label>
+                <select id="matcher-select-domain" class="benchmark-select matcher-select" onchange="updateLocationMatcher()">
+                  <option value="hardware_robotics" selected>Аппаратная робототехника, дроны, электроника</option>
+                  <option value="ai_algorithms">Суверенный ИИ, фундамент. LLM, алгоритмы</option>
+                  <option value="megascience_physics">Синхротроны, кванты, термояд, фотоника</option>
+                  <option value="biomed_synthetic">Биосинтез, BCI, трансляционная медицина</option>
+                </select>
+              </div>
+              <div>
+                <label for="matcher-select-capital" class="matcher-label">3. Рынок и капитал:</label>
+                <select id="matcher-select-capital" class="benchmark-select matcher-select" onchange="updateLocationMatcher()">
+                  <option value="state_procurement">Госзаказ, суверенные субсидии КНР</option>
+                  <option value="global_export_venture" selected>Глобальный экспорт, венчур, IPO Гонконг</option>
+                  <option value="mixed_patient_capital">Смешанный терпеливый капитал + софинансирование</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="matcher-results-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 3: GOLDEN TRIANGLE SYNERGY -->
+        <div id="macro-tab-content-synergy" style="display:none;">
+          <div id="macro-synergy-container" class="macro-synergy-stack">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 4: REGULATORY SANDBOXES -->
+        <div id="macro-tab-content-sandbox" style="display:none;">
+          <div class="sandbox-grid">
+            <div class="sandbox-card tone-green">
+              <div class="sandbox-card-title">Песочница Хэтао (Hetao Shenzhen-HK)</div>
+              <div class="sandbox-card-sub">Шэньчжэнь – Гонконг • «Одна страна — две системы»</div>
+              <ul class="sandbox-list">
+                <li>Беспрепятственный трансграничный обмен исследовательскими данными без Великого Китайского Фаервола.</li>
+                <li>Специальный «зеленый коридор» таможенного декларирования биоматериалов и реагентов за 24 часа.</li>
+                <li>Арбитраж споров по английскому общему праву в юрисдикции Гонконга.</li>
+                <li>Прямой доступ к листингу на HKEX и оффшорным фондам в USD/HKD.</li>
+              </ul>
+            </div>
+            <div class="sandbox-card tone-blue">
+              <div class="sandbox-card-title">Спецзона Линьган (FTZ Lingang Data Sandbox)</div>
+              <div class="sandbox-card-sub">Шанхай • Замкнутый производственный цикл</div>
+              <ul class="sandbox-list">
+                <li>Беспошлинный ввоз передового полупроводникового и лабораторного оборудования для чистых комнат.</li>
+                <li>Субсидия «Первой партии» (First-Piece Subsidy) покрытия до 80% риска внедрения.</li>
+                <li>Оффшорные трансграничные банковские счета в свободных юанях (FTN accounts).</li>
+                <li>Прямая связка с глубоководным портом Яншань для экспортной логистики.</li>
+              </ul>
+            </div>
+            <div class="sandbox-card tone-red">
+              <div class="sandbox-card-title">Чжунгуаньцунь &amp; Хуайжоу (Beijing Sovereign Core)</div>
+              <div class="sandbox-card-sub">Пекин • Суверенный научный суверенитет</div>
+              <ul class="sandbox-list">
+                <li>Приоритетный пулинг вычислительных кластеров для обучения больших моделей BAAI.</li>
+                <li>Прямое включение в федеральные научно-технические нацпроекты MOST и MIIT.</li>
+                <li>Доступ к пучкам синхротрона 4-го поколения HEPS для наноструктурного анализа.</li>
+                <li>Институты CAS с гарантированным государственным заказом на 5–10 лет.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="segment-card-footer">
+          <div class="segment-formula-note">
+            Формула: <code>v<sub>eff</sub> = (C × I × A) / (100 × D<sub>counter</sub>)</code> • Safe-by-Design Offline-First.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- MODAL 3: МНОГОФОРМАТНЫЙ ГЕНЕРАТОР ОТЧЕТОВ ДЛЯ iOS -->
   <div class="modal-backdrop" id="modal-export" onclick="if(event.target===this)closeModal('modal-export')">
     <div class="modal-content" style="max-width:880px;">
       <div class="modal-header">
         <div>
-          <h3 style="color:var(--accent-green); font-size:16px;">📲 Полевой отчет разведки (генератор для iOS / macOS)</h3>
+          <h3 style="color:var(--accent-green); font-size:16px;">Полевой отчет разведки (генератор для iOS / macOS)</h3>
           <div style="font-size:11.5px; color:var(--text-muted);">
             Экспорт в Markdown, экранный бриф для iPhone, JSON-патч калибровки и печать в PDF
           </div>
         </div>
-        <button class="btn" onclick="closeModal('modal-export')">✕</button>
+        <button type="button" class="btn" onclick="closeModal('modal-export')" aria-label="Закрыть">✕</button>
       </div>
 
       <!-- iOS SEGMENTED CONTROL -->
       <div class="ios-segmented">
-        <button class="ios-segmented-btn active" id="tab-brief" onclick="switchReportTab('brief')">📱 Экранный бриф</button>
-        <button class="ios-segmented-btn" id="tab-markdown" onclick="switchReportTab('markdown')">📝 Markdown (.MD)</button>
-        <button class="ios-segmented-btn" id="tab-json" onclick="switchReportTab('json')">💾 JSON Патч</button>
+        <button type="button" class="ios-segmented-btn active" id="tab-brief" onclick="switchReportTab('brief')">Экранный бриф</button>
+        <button type="button" class="ios-segmented-btn" id="tab-markdown" onclick="switchReportTab('markdown')">Markdown (.MD)</button>
+        <button type="button" class="ios-segmented-btn" id="tab-json" onclick="switchReportTab('json')">JSON Патч</button>
       </div>
 
       <!-- TAB 1: EXECUTIVE BRIEF VIEW (HTML / iOS Cards) -->
@@ -393,427 +552,24 @@
       <!-- iOS NATIVE ACTIONS TOOLBAR -->
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:8px; flex-wrap:wrap;">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-green" onclick="shareActiveReport()">📲 Поделиться (AirDrop / Share)</button>
-          <button class="btn" onclick="copyActiveReport()">📋 Скопировать</button>
-          <button class="btn" onclick="printActiveReport()">🖨️ Печать / В PDF</button>
-          <button class="btn" onclick="downloadActiveReport()">📥 Скачать файл</button>
+          <button type="button" class="btn btn-green" onclick="shareActiveReport()">Поделиться (AirDrop / Share)</button>
+          <button type="button" class="btn" onclick="copyActiveReport()">Скопировать</button>
+          <button type="button" class="btn" onclick="printActiveReport()">Печать / В PDF</button>
+          <button type="button" class="btn" onclick="downloadActiveReport()">Скачать файл</button>
         </div>
-        <button class="btn" onclick="closeModal('modal-export')">Закрыть</button>
+        <button type="button" class="btn" onclick="closeModal('modal-export')">Закрыть</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 4: КРОСС-РЕГИОНАЛЬНЫЙ КОМПАРАТОР (YRD vs GBA vs JING-JIN-JI) -->
-  <div class="modal-backdrop" id="modal-macro-regions" onclick="if(event.target===this)closeModal('modal-macro-regions')">
-    <div class="modal-content" style="max-width:980px;">
-      <div class="modal-header">
-        <div>
-          <h3 style="color:#38bdf8; font-size:16px;">🇨🇳 Компаратор макрорегионов Китая: Дельта Янцзы vs Большой Залив vs Пекин</h3>
-          <div style="font-size:11.5px; color:var(--text-muted);">
-            Масштабирование онтологии на 15-ю пятилетку (2026–2030) | Монография Лю Лихуа и Майка Даниловича (2026)
-          </div>
-        </div>
-        <button class="btn" onclick="closeModal('modal-macro-regions')">✕</button>
-      </div>
-
-      <!-- NAVIGATION TABS -->
-      <div class="ios-segmented" style="margin-bottom:12px;">
-        <button class="ios-segmented-btn active" id="tab-macro-radar" onclick="switchMacroTab('radar')">📊 6-осевой Радар</button>
-        <button class="ios-segmented-btn" id="tab-macro-matcher" onclick="switchMacroTab('matcher')">🎯 Советник по локации (Matcher)</button>
-        <button class="ios-segmented-btn" id="tab-macro-synergy" onclick="switchMacroTab('synergy')">🔺 Золотой треугольник</button>
-        <button class="ios-segmented-btn" id="tab-macro-sandbox" onclick="switchMacroTab('sandbox')">🏛️ Песочницы (Hetao vs Lingang vs BJ)</button>
-      </div>
-
-      <!-- TAB 1: 6-AXIS RADAR -->
-      <div id="macro-tab-content-radar">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-          <div style="font-size:11.5px; color:var(--text-muted);">
-            Оси: Институциональное сжатие (<strong>C</strong>), Интеграция (<strong>I</strong>), Поглощение рисков (<strong>A</strong>), Прототипирование (<strong>H<sub>proto</sub></strong>), Меганаука (<strong>F<sub>sc</sub></strong>), Трансграничность (<strong>X<sub>cross</sub></strong>).
-          </div>
-          <div style="display:flex; gap:10px; font-size:12px; font-weight:600;">
-            <label style="color:#3b82f6; cursor:pointer;"><input type="checkbox" id="chk-region-yrd" checked onchange="drawMacroRadar()"> Дельта Янцзы (Шанхай)</label>
-            <label style="color:#10b981; cursor:pointer;"><input type="checkbox" id="chk-region-gba" checked onchange="drawMacroRadar()"> Большой Залив (Шэньчжэнь)</label>
-            <label style="color:#ef4444; cursor:pointer;"><input type="checkbox" id="chk-region-bj" checked onchange="drawMacroRadar()"> Пекин (Jing-Jin-Ji)</label>
-          </div>
-        </div>
-
-        <div class="dichotomy-grid">
-          <div>
-            <div class="radar-box" style="margin-bottom:10px;">
-              <svg id="macro-radar-svg" viewBox="0 0 380 320" style="width:100%; height:auto;"></svg>
-            </div>
-          </div>
-          <div id="macro-velocity-cards" style="display:flex; flex-direction:column; gap:8px;">
-            <!-- Rendered dynamically -->
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: LOCATION MATCHER -->
-      <div id="macro-tab-content-matcher" style="display:none;">
-        <div style="background:rgba(30, 41, 59, 0.5); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:700; color:var(--text-bright); font-size:13px; margin-bottom:8px;">🎯 Параметры проекта DeepTech для подбора локации:</div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-            <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">1. Уровень зрелости (TRL):</label>
-              <select id="matcher-select-trl" class="btn" style="width:100%; padding:6px 8px; text-align:left; background:var(--bg-card);" onchange="updateLocationMatcher()">
-                <option value="trl_1_3">TRL 1–3: Фундаментальный фронтир / Лаборатория</option>
-                <option value="trl_4_6" selected>TRL 4–6: Долина смерти / Опытный прототип</option>
-                <option value="trl_7_9">TRL 7–9: Серийное производство / Гигафабрика</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">2. Технологический домен:</label>
-              <select id="matcher-select-domain" class="btn" style="width:100%; padding:6px 8px; text-align:left; background:var(--bg-card);" onchange="updateLocationMatcher()">
-                <option value="hardware_robotics" selected>Аппаратная робототехника, дроны, электроника</option>
-                <option value="ai_algorithms">Суверенный ИИ, фундамент. LLM, алгоритмы</option>
-                <option value="megascience_physics">Синхротроны, кванты, термояд, фотоника</option>
-                <option value="biomed_synthetic">Биосинтез, BCI, трансляционная медицина</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">3. Рынок и капитал:</label>
-              <select id="matcher-select-capital" class="btn" style="width:100%; padding:6px 8px; text-align:left; background:var(--bg-card);" onchange="updateLocationMatcher()">
-                <option value="state_procurement">Госзаказ, суверенные субсидии КНР</option>
-                <option value="global_export_venture" selected>Глобальный экспорт, венчур, IPO Гонконг</option>
-                <option value="mixed_patient_capital">Смешанный терпеливый капитал + софинансирование</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div id="matcher-results-container">
-          <!-- Rendered dynamically -->
-        </div>
-      </div>
-
-      <!-- TAB 3: GOLDEN TRIANGLE SYNERGY -->
-      <div id="macro-tab-content-synergy" style="display:none;">
-        <div id="macro-synergy-container" style="display:flex; flex-direction:column; gap:12px;">
-          <!-- Rendered dynamically -->
-        </div>
-      </div>
-
-      <!-- TAB 4: REGULATORY SANDBOXES -->
-      <div id="macro-tab-content-sandbox" style="display:none;">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;">
-          <div style="background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.3); border-radius:8px; padding:12px;">
-            <div style="font-weight:700; color:#10b981; font-size:13px; margin-bottom:4px;">🌐 Песочница Хэтао (Hetao Shenzhen-HK)</div>
-            <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Шэньчжэнь – Гонконг | «Одна страна — две системы»</div>
-            <ul style="font-size:11.5px; color:var(--text-muted); padding-left:16px; line-height:1.5;">
-              <li>Беспрепятственный трансграничный обмен исследовательскими данными без Великого Китайского Фаервола.</li>
-              <li>Специальный «зеленый коридор» таможенного декларирования биоматериалов и реагентов за 24 часа.</li>
-              <li>Арбитраж споров по английскому общему праву в юрисдикции Гонконга.</li>
-              <li>Прямой доступ к листингу на HKEX и оффшорным фондам в USD/HKD.</li>
-            </ul>
-          </div>
-          <div style="background:rgba(59, 130, 246, 0.08); border:1px solid rgba(59, 130, 246, 0.3); border-radius:8px; padding:12px;">
-            <div style="font-weight:700; color:#3b82f6; font-size:13px; margin-bottom:4px;">⚓ Спецзона Линьган (FTZ Lingang Data Sandbox)</div>
-            <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Шанхай | Замкнутый производственный цикл</div>
-            <ul style="font-size:11.5px; color:var(--text-muted); padding-left:16px; line-height:1.5;">
-              <li>Беспошлинный ввоз передового полупроводникового и лабораторного оборудования для чистых комнат.</li>
-              <li>Субсидия «Первой партии» (First-Piece Subsidy) покрытия до 80% риска внедрения.</li>
-              <li>Оффшорные трансграничные банковские счета в свободных юанях (FTN accounts).</li>
-              <li>Прямая связка с глубоководным портом Яншань для экспортной логистики.</li>
-            </ul>
-          </div>
-          <div style="background:rgba(239, 68, 68, 0.08); border:1px solid rgba(239, 68, 68, 0.3); border-radius:8px; padding:12px;">
-            <div style="font-weight:700; color:#ef4444; font-size:13px; margin-bottom:4px;">🏛️ Чжунгуаньцунь & Хуайжоу (Beijing Sovereign Core)</div>
-            <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">Пекин | Суверенный научный суверенитет</div>
-            <ul style="font-size:11.5px; color:var(--text-muted); padding-left:16px; line-height:1.5;">
-              <li>Приоритетный пулинг вычислительных кластеров для обучения больших моделей BAAI.</li>
-              <li>Прямое включение в федеральные научно-технические нацпроекты MOST и MIIT.</li>
-              <li>Доступ к пучкам синхротрона 4-го поколения HEPS для наноструктурного анализа.</li>
-              <li>Институты CAS с гарантированным государственным заказом на 5–10 лет.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- FOOTER -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:10px; border-top:1px solid var(--border); flex-wrap:wrap; gap:8px;">
-        <div style="font-size:11px; color:var(--text-dim);">
-          Формула: <code>v<sub>eff</sub> = (C × I × A) / (100 × D<sub>counter</sub>)</code>. Safe-by-Design Offline First.
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-blue" onclick="copyMacroRegionBrief()">📋 Копировать бриф для iOS</button>
-          <button class="btn btn-green" onclick="downloadMacroRegionReport('markdown')">📥 Отчет .MD</button>
-          <button class="btn" onclick="downloadMacroRegionReport('json')">💾 .JSON</button>
-          <button class="btn" onclick="closeModal('modal-macro-regions')">Закрыть</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 5: ПОЛЕВОЙ БОРТОВОЙ ЖУРНАЛ И КОМПЛАЕНС (ВЕХА 5) -->
-  <div class="modal-backdrop" id="modal-field-logger" onclick="if(event.target===this)closeModal('modal-field-logger')">
-    <div class="modal-content" style="max-width:980px;">
-      <div class="modal-header">
-        <div>
-          <h3 style="color:#06b6d4; font-size:16px;">📝 Бортовой журнал экспедитора & Чек-лист комплаенса КНР 2026</h3>
-          <div style="font-size:11.5px; color:var(--text-muted);">
-            Экспедиционный оффлайн-комплекс (Веха 5) | Safe-by-Design Offline-First | Локальная фиксация в метро и лабораториях CAS
-          </div>
-        </div>
-        <button class="btn" onclick="closeModal('modal-field-logger')">✕</button>
-      </div>
-
-      <!-- NAVIGATION TABS -->
-      <div class="ios-segmented" style="margin-bottom:12px;">
-        <button class="ios-segmented-btn active" id="tab-field-observations" onclick="switchFieldTab('observations')">📝 Полевые наблюдения</button>
-        <button class="ios-segmented-btn" id="tab-field-compliance" onclick="switchFieldTab('compliance')">🛡️ Чек-лист комплаенса КНР</button>
-      </div>
-
-      <!-- TAB 1: FIELD OBSERVATIONS -->
-      <div id="field-tab-content-observations">
-        <!-- Observation entry form -->
-        <form id="obs-entry-form" novalidate onsubmit="event.preventDefault(); saveCurrentFieldObservation();" style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:14px;">
-          <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <span>➕ Новая полевая запись (на станции или объекте)</span>
-            <span id="field-station-indicator" style="font-size:11px; color:var(--text-muted);">Станция не выбрана</span>
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:10px;">
-            <div>
-              <label for="obs-input-station" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Станция метро (Транспортный шлюз):</label>
-              <select id="obs-input-station" name="station_id" class="benchmark-select" style="width:100%; max-width:none;" onchange="onObsStationChange()">
-                <option value="ST_ZHANGJIANG_HT">Zhangjiang Hi-Tech (张江高科, L2)</option>
-                <option value="ST_ZHONGKE">Zhongke Road / SHINE (中科路, L13)</option>
-                <option value="ST_JINKE">Jinke Road / Unisoc &amp; OmniVision (金科路, L2)</option>
-                <option value="ST_GUANGLAN">Guanglan Road / 895 Incubator (广兰路, L2)</option>
-                <option value="ST_LONGYANG">Longyang Road / Pudong Hub (龙阳路, L2/7/16/18)</option>
-                <option value="ST_DISHUI">Dishui Lake / Lingang (滴水湖, L16)</option>
-                <option value="ST_JIADING_XC">Jiading Xincheng / SINAP (嘉定新城, L11)</option>
-                <option value="ST_JIADING_N">Jiading North / SIOM (嘉定北, L11)</option>
-                <option value="ST_CHANGSHU">Changshu Road / Huashan (常熟路, L7)</option>
-                <option value="ST_JIAODA">Jiaotong Univ / SJTU Xuhui (交通大学, L10/L11)</option>
-                <option value="ST_XUJIAHUI">Xujiahui / Tech Hub (徐家汇, L1/9/11)</option>
-                <option value="ST_ZHAOJIABANG">Zhaojiabang Rd / CAS Yueyang 320 (肇嘉浜路, L7/L9)</option>
-                <option value="ST_ZHONGSHAN">Zhongshan Park / SIMIT CAS (中山公园, L2)</option>
-                <option value="ST_YUNJIN">Yunjin Road / West Bund AI (云锦路, L11)</option>
-                <option value="ST_JIANCHUAN">Jianchuan Road / NeoBay HH70 (剑川路, L5)</option>
-                <option value="ST_DONGCHUAN">Dongchuan Road / SJTU Minhang (东川路, L5)</option>
-                <option value="ST_KANGQIAO">Kangqiao / Robotics (康桥, L18)</option>
-                <option value="ST_KANGXIN">Kangxin Hwy / Gene Island (康新公路, L11)</option>
-                <option value="ST_TONGJI">Tongji University (同济大学, L10/L18)</option>
-                <option value="ST_FUDAN">Fudan University (复旦大学, L18)</option>
-                <option value="ST_HONGQIAO">Hongqiao Hub / HSR (虹桥火车站, L2/10)</option>
-                <option value="ST_HSR_HANGZHOU">Hangzhou East HSR (杭州东站)</option>
-                <option value="ST_HSR_HEFEI">Hefei South HSR (合肥南站)</option>
-                <option value="ST_HSR_SUZHOU">Suzhou Industrial Park HSR (苏州工业园区)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="obs-input-cluster" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Пространственный кластер:</label>
-              <select id="obs-input-cluster" name="cluster_id" class="benchmark-select" style="width:100%; max-width:none;">
-                <option value="GEO_TIER1_ZHANGJIANG">Чжанцзян (Zhangjiang, Tier 1)</option>
-                <option value="GEO_TIER1_XUHUI">Сюйхуэй / Янпу — Академический пояс (Xuhui &amp; Yangpu, Tier 1)</option>
-                <option value="GEO_TIER1_JIADING">Цзядин (Jiading, Tier 1)</option>
-                <option value="GEO_TIER2_MINHANG">Минхан (Minhang / NeoBay, Tier 2)</option>
-                <option value="GEO_TIER2_KANGQIAO">Канцяо (Kangqiao Robotics, Tier 2)</option>
-                <option value="GEO_TIER3_LINGANG">Линьган (Lingang Free Trade Zone, Tier 3)</option>
-                <option value="GEO_EXTERNAL_HANGZHOU">Ханчжоу (Hangzhou / Anti-IDE)</option>
-                <option value="GEO_EXTERNAL_HEFEI">Хэфэй (Hefei Quantum Cluster)</option>
-                <option value="GEO_EXTERNAL_SUZHOU">Сучжоу (Suzhou Nanotech Hub)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="obs-input-domain" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">DeepTech домен:</label>
-              <select id="obs-input-domain" name="domain_id" class="benchmark-select" style="width:100%; max-width:none;">
-                <option value="DOMAIN_01_PHOTONICS_MEGASCIENCE">D01: Фотонные мегаустановки (SSRF, SHINE, SEL)</option>
-                <option value="DOMAIN_02_SOVEREIGN_AI4S">D02: Суверенный AI4S и VLA-модели (Shanghai AI Lab)</option>
-                <option value="DOMAIN_03_EMBODIED_AI_ROBOTICS">D03: Воплощенный ИИ и андроиды (Канцяо / Zhiyuan)</option>
-                <option value="DOMAIN_04_NEXTGEN_DEEP_ENERGY">D04: Термояд и ядерная энергия (TMSR, Energy Singularity)</option>
-                <option value="DOMAIN_05_NEUROTECH_INVASIVE_BCI">D05: Инвазивные нейроинтерфейсы BCI (NeuroXess, Huashan)</option>
-                <option value="DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM">D06: Посткремниевые чипы и квант (SIMIT, SMIC, 895)</option>
-                <option value="DOMAIN_07_SYNTHETIC_BIOLOGY_BIOMANUFACTURING">D07: Синтетическая биология (Gene Island, BioBAY)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="obs-input-institution" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Организация / Лаборатория: <span style="color:#fca5a5;">*</span></label>
-              <input type="text" id="obs-input-institution" name="institution_name" class="benchmark-select" style="width:100%; max-width:none;" placeholder="напр. SMIC Advanced Fab Cluster (中芯国际)" required aria-invalid="false" data-error="obs-institution-error" />
-              <div id="obs-institution-error" class="field-error-msg">Укажите конкретное название организации или выберите якорную ниже (заглушка запрещена).</div>
-              <div id="obs-anchor-chips" class="obs-anchor-chips" aria-label="Быстрая вставка якорной организации"></div>
-            </div>
-
-            <div>
-              <label for="obs-input-trl" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Наблюдаемый TRL: <span id="obs-trl-val" style="color:#38bdf8; font-weight:700;">TRL 4</span></label>
-              <input type="range" id="obs-input-trl" name="trl_observed" min="1" max="9" value="4" style="width:100%;" oninput="document.getElementById('obs-trl-val').textContent = 'TRL ' + this.value;" />
-            </div>
-
-            <div>
-              <label for="obs-input-access" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Статус КПП / Допуск:</label>
-              <select id="obs-input-access" name="access_checkpoint_status" class="benchmark-select" style="width:100%; max-width:none;">
-                <option value="open">🟢 Открытый (open — свободный проход)</option>
-                <option value="mixed" selected>🟡 Смешанный (mixed — регистрация/бейдж)</option>
-                <option value="restricted">🔴 Закрытый (restricted — спецпропуск / CAS)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Verification mode switch (remote_osint vs onsite_field) -->
-          <fieldset class="obs-mode-fieldset">
-            <legend>Режим проверки объекта (Verification Mode):</legend>
-            <div class="obs-mode-options">
-              <label class="obs-mode-option" for="obs-mode-remote">
-                <input type="radio" id="obs-mode-remote" name="obs-verification-mode" value="remote_osint" checked onchange="onVerificationModeChange()" />
-                <span>🌐 Дистанционная проверка (remote_osint — кабинетный OSINT)</span>
-              </label>
-              <label class="obs-mode-option" for="obs-mode-onsite">
-                <input type="radio" id="obs-mode-onsite" name="obs-verification-mode" value="onsite_field" onchange="onVerificationModeChange()" />
-                <span>📍 Очный визит (onsite_field — КПП и полевое интервью)</span>
-              </label>
-            </div>
-            <div id="obs-mode-hint" style="font-size:10.5px; color:var(--text-muted); margin-top:5px;">
-              При дистанционной проверке (remote_osint) отмечайте шаги 1–4 ниже только по тем фактам, которые реально проверены по источникам.
-            </div>
-          </fieldset>
-
-          <!-- 4-step checklist (honest defaults: all false) -->
-          <div style="background:rgba(0,0,0,0.2); border:1px solid var(--border); border-radius:6px; padding:8px 10px; margin-bottom:10px;">
-            <div style="font-size:11px; font-weight:700; color:#cbd5e1; margin-bottom:6px;">
-              Алгоритм Лю Лихуа — Даниловича (2026) — отмечайте только выполненные шаги:
-            </div>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:6px; font-size:11.5px;">
-              <label for="obs-chk-step1" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="obs-chk-step1" name="step1_showroom_filter" /> Шаг 1: Фильтр витрины (Showroom)
-              </label>
-              <label for="obs-chk-step2" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="obs-chk-step2" name="step2_subsidy_stress_test" /> Шаг 2: Стресс-тест субсидий (IDE A)
-              </label>
-              <label for="obs-chk-step3" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="obs-chk-step3" name="step3_neijuan_test" /> Шаг 3: Тест на Neijuan / Lock-in
-              </label>
-              <label for="obs-chk-step4" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <input type="checkbox" id="obs-chk-step4" name="step4_hangzhou_benchmark" /> Шаг 4: Ханчжоу-бенчмарк (Anti-IDE)
-              </label>
-            </div>
-          </div>
-
-          <!-- Notes textarea -->
-          <div style="margin-bottom:10px;">
-            <label for="obs-input-notes" style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:4px;">Полевые заметки и фактологические наблюдения: <span style="color:#fca5a5;">*</span></label>
-            <textarea id="obs-input-notes" name="notes" class="benchmark-select" style="width:100%; max-width:none; height:64px; font-family:inherit; resize:vertical;" placeholder="Опишите наблюдаемые технологические факты, условия допуска КПП, ссылки на источники..." required aria-invalid="false" data-error="obs-notes-error"></textarea>
-            <div id="obs-notes-error" class="field-error-msg">Добавьте фактологическое описание наблюдения или проверки КПП (минимум 5 символов).</div>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <label for="obs-chk-compliance" style="font-size:11.5px; color:#fca5a5; display:flex; align-items:center; gap:6px; cursor:pointer;">
-              <input type="checkbox" id="obs-chk-compliance" name="compliance_confirmed" checked />
-              <span>🛡️ Подтверждаю соблюдение «Шаг 0» (0 шильдиков, 0 yield, 0 скрейпинга)</span>
-            </label>
-            <button type="submit" class="btn btn-green" style="padding:6px 14px;">💾 Сохранить наблюдение</button>
-          </div>
-        </form>
-
-        <!-- Saved observations list -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div style="font-size:13px; font-weight:700; color:#f1f5f9;">
-            📋 Сохраненные наблюдения (<span id="obs-counter">0</span>)
-          </div>
-          <button type="button" class="btn btn-danger" onclick="clearAllFieldObservations()" style="padding:3px 8px; font-size:11px;">Очистить все</button>
-        </div>
-
-        <div id="obs-list-container" style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto; padding-right:4px;">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-
-      <!-- TAB 2: COMPLIANCE CHECKLIST -->
-      <div id="field-tab-content-compliance" style="display:none;">
-        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <div style="font-size:13px; font-weight:700; color:#f87171;">
-              🛡️ Предрейсовый аудит готовности исследователя (КНР 2026)
-            </div>
-            <div style="font-size:13px; font-weight:800; color:#38bdf8;" id="compliance-percentage-badge">0% ГОТОВ</div>
-          </div>
-          <div style="width:100%; background:#1e293b; height:8px; border-radius:4px; overflow:hidden; margin-bottom:12px;">
-            <div id="compliance-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #ef4444, #f59e0b, #10b981); transition:width 0.3s;"></div>
-          </div>
-          <div style="font-size:11.5px; color:var(--text-muted); line-height:1.5; margin-bottom:12px;">
-            Перед выходом на линии метрополитена Шанхая (L2, L11, L13, L16, L18) и объектами CAS исследователь обязан пройти верификацию 4 категорических запретов и 4 эксплуатационных шагов.
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
-            <!-- Group 1: 4 Prohibitions -->
-            <div style="background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.3); border-radius:6px; padding:10px;">
-              <div style="font-size:12px; font-weight:700; color:#fca5a5; margin-bottom:8px;">
-                ⛔ «Шаг 0»: 4 категорических запрета
-              </div>
-              <div style="display:flex; flex-direction:column; gap:8px; font-size:11.5px;">
-                <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="cl-no-hardware" onchange="toggleComplianceCheck('no_hardware_inspection')" />
-                  <span><strong>Запрет 1:</strong> Никакой фото- и видеофиксации шильдиков оборудования, турбомолекулярных помп и серийных номеров в тоннелях SHINE/CAS.</span>
-                </label>
-                <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="cl-no-yield" onchange="toggleComplianceCheck('no_yield_inquiry')" />
-                  <span><strong>Запрет 2:</strong> Никаких вопросов о yield rate полупроводников, цепочках параллельного импорта и обходе санкций.</span>
-                </label>
-                <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="cl-no-scraping" onchange="toggleComplianceCheck('no_scraping')" />
-                  <span><strong>Запрет 3:</strong> Никакого автоматизированного парсинга и скрейпинга баз Qichacha/Tianyancha (Data Security Law).</span>
-                </label>
-                <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="cl-no-cloud" onchange="toggleComplianceCheck('no_cloud_telemetry')" />
-                  <span><strong>Запрет 4:</strong> Никакой передачи сырых полевых заметок в сторонние облачные телеметрии (режим Offline-First).</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Group 2: Operational readiness -->
-            <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:6px; padding:10px;">
-              <div style="font-size:12px; font-weight:700; color:#6ee7b7; margin-bottom:8px;">
-                ✅ 4 проверки операционной готовности
-              </div>
-              <div style="display:flex; flex-direction:column; gap:8px; font-size:11.5px;">
-                <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="cl-offline-pwa" onchange="toggleComplianceCheck('offline_pwa_ready')" />
-                  <span><strong>PWA готов:</strong> Service Worker и офлайн-кеш страниц и онтологии активны для подземных перегонов метро.</span>
-                </label>
-                <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="cl-data-hygiene" onchange="toggleComplianceCheck('data_hygiene_mode')" />
-                  <span><strong>Дата-гигиена:</strong> Устройство очищено от персональных данных, включен локальный безопасный режим.</span>
-                </label>
-                <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="cl-taxi-ready" onchange="toggleComplianceCheck('taxi_bilingual_ready')" />
-                  <span><strong>Такси-карточки:</strong> Подготовлены китайские адреса и иероглифы институтов для посадки у станций.</span>
-                </label>
-                <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
-                  <input type="checkbox" id="cl-checkpoint" onchange="toggleComplianceCheck('checkpoint_protocol')" />
-                  <span><strong>Режим КПП:</strong> Проверен статус объекта (паспорт, приглашение лаборатории, контакт куратора).</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FOOTER ACTIONS -->
-      <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div style="font-size:11.5px; color:var(--text-muted);" id="field-footer-status">
-          Автономное локальное хранение (Safe-by-Design Offline-First)
-          <div id="obs-export-empty-hint" style="color:#fbbf24; margin-top:2px;">⚠️ Для экспорта JSON-патча сначала сохраните хотя бы одно наблюдение.</div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-green" onclick="exportFieldObservationsMarkdown()">📄 Экспорт .MD</button>
-          <button type="button" id="btn-export-json-patch" class="btn" style="border-color:#06b6d4; color:#67e8f9;" onclick="exportFieldObservationsJsonPatch()" disabled aria-disabled="true" title="Сначала сохраните хотя бы одно наблюдение">🩹 Патч .JSON</button>
-          <button type="button" class="btn" onclick="exportFieldBackup()">💾 Бэкап</button>
-          <button type="button" class="btn" onclick="closeModal('modal-field-logger')">Закрыть</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- НИЖНЯЯ МОБИЛЬНАЯ ПАНЕЛЬ APP SHELL -->
+  <div id="app-tabbar-slot" data-page="analytics"></div>
 
   <!-- iOS TOAST NOTIFICATION -->
   <div id="ios-toast" class="ios-toast">Скопировано в буфер обмена iOS</div>
 
   <script src="ide_engine.js"></script>
   <script src="cross_region_engine.js"></script>
-  <script src="field_logger.js"></script>
   <script>
     // =========================================================================
     // ВШИТАЯ БАЗА ДАННЫХ v2.2.1-gold-master (100% ПОЛНЫЙ НАБОР)
@@ -1443,6 +1199,13 @@
       const elVeff = document.getElementById("val-veff");
       if (elVeff) elVeff.textContent = metrics.vEff.toFixed(2);
 
+      const elStickyVeff = document.getElementById("sticky-val-veff");
+      if (elStickyVeff) elStickyVeff.textContent = metrics.vEff.toFixed(2);
+
+      const elStickyNode = document.getElementById("sticky-node-title");
+      const activeNodeTitleEl = document.getElementById("compass-active-title");
+      if (elStickyNode && activeNodeTitleEl) elStickyNode.textContent = activeNodeTitleEl.textContent;
+
       const elVraw = document.getElementById("val-vraw");
       if (elVraw) elVraw.textContent = metrics.vRaw.toFixed(2);
 
@@ -1454,6 +1217,12 @@
         const sign = metrics.resilienceMarginPct >= 0 ? "+" : "";
         elResilience.textContent = `${sign}${metrics.resilienceMarginPct}%`;
         elResilience.style.color = metrics.resilienceMarginPct >= 0 ? "var(--accent-green)" : "var(--accent-red)";
+      }
+
+      const elStickyRes = document.getElementById("sticky-val-resilience");
+      if (elStickyRes) {
+        const sign = metrics.resilienceMarginPct >= 0 ? "+" : "";
+        elStickyRes.textContent = `${sign}${metrics.resilienceMarginPct}%`;
       }
 
       // Совместимость с legacy индикаторами
@@ -1504,13 +1273,13 @@
       if (!svg) return;
       const cx = 190, cy = 162, maxR = 105;
       const axes = [
-        { key: "c", label: "C: Сжатие", hemi: "IDE", color: "#10b981", desc: "Institutional Compression" },
-        { key: "i", label: "I: Интеграция", hemi: "IDE", color: "#10b981", desc: "Vertical Integration" },
-        { key: "a", label: "A: Субсидии", hemi: "IDE", color: "#10b981", desc: "Risk Absorption" },
-        { key: "neijuan", label: "Neijuan", hemi: "RISK", color: "#ef4444", desc: "Ценовая инволюция и демпинг" },
-        { key: "choke", label: "Chokepoint", hemi: "RISK", color: "#ef4444", desc: "Санкционные узкие места" },
-        { key: "lockin", label: "Lock-in", hemi: "RISK", color: "#ef4444", desc: "Преждевременная фиксация стандарта" },
-        { key: "ip", label: "IP-Трение", hemi: "RISK", color: "#ef4444", desc: "Административные барьеры передачи РИД" }
+        { key: "c", label: "C: Сжатие", hemi: "IDE", color: "var(--green, #10b981)", desc: "Institutional Compression" },
+        { key: "i", label: "I: Интеграция", hemi: "IDE", color: "var(--green, #10b981)", desc: "Vertical Integration" },
+        { key: "a", label: "A: Субсидии", hemi: "IDE", color: "var(--green, #10b981)", desc: "Risk Absorption" },
+        { key: "neijuan", label: "Neijuan", hemi: "RISK", color: "var(--red, #ef4444)", desc: "Ценовая инволюция и демпинг" },
+        { key: "choke", label: "Chokepoint", hemi: "RISK", color: "var(--red, #ef4444)", desc: "Санкционные узкие места" },
+        { key: "lockin", label: "Lock-in", hemi: "RISK", color: "var(--red, #ef4444)", desc: "Преждевременная фиксация стандарта" },
+        { key: "ip", label: "IP-Трение", hemi: "RISK", color: "var(--red, #ef4444)", desc: "Административные барьеры передачи РИД" }
       ];
 
       let html = "";
@@ -1522,8 +1291,8 @@
           const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
           return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
         }).join(" ");
-        html += `<polygon points="${pts}" fill="${level === 10 ? 'rgba(255,255,255,0.015)' : 'none'}" stroke="${level === 10 ? '#334155' : '#1e293b'}" stroke-width="${level === 10 ? '1.5' : '1'}"/>`;
-        html += `<text x="${cx + 3}" y="${cy - r + 3}" fill="#64748b" font-size="8.5" font-family="monospace">${level}</text>`;
+        html += `<polygon points="${pts}" fill="none" stroke="${level === 10 ? 'var(--border-strong)' : 'var(--border)'}" stroke-width="${level === 10 ? '1.5' : '1'}"/>`;
+        html += `<text x="${cx + 3}" y="${cy - r + 3}" fill="var(--text-secondary)" font-size="8.5" font-family="monospace">${level}</text>`;
       });
 
       // Оси и надписи двух полусфер
@@ -1533,7 +1302,7 @@
         const y2 = cy + maxR * Math.sin(a);
         const lx = cx + (maxR + 25) * Math.cos(a);
         const ly = cy + (maxR + 15) * Math.sin(a);
-        html += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${ax.hemi === 'RISK' ? '#475569' : '#334155'}" stroke-dasharray="${ax.hemi === 'RISK' ? '2 2' : 'none'}"/>`;
+        html += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--border-strong)" stroke-dasharray="${ax.hemi === 'RISK' ? '2 2' : 'none'}"/>`;
         html += `<text x="${lx}" y="${ly}" fill="${ax.color}" font-size="10.5" font-weight="700" text-anchor="middle">${ax.label}<title>${ax.desc} (текущее: ${cur[ax.key] || 0}/10)</title></text>`;
       });
 
@@ -1680,17 +1449,23 @@
     let activeReportData = null;
 
     function openModal(id) {
+      if (id === "modal-benchmark") {
+        setAnalyticsSegment("dichotomy", true);
+        return;
+      }
+      if (id === "modal-macro-regions") {
+        setAnalyticsSegment("macro-regions", true);
+        return;
+      }
+      if (id === "modal-field-logger") {
+        window.location.href = "field_journal.html";
+        return;
+      }
       const modal = document.getElementById(id);
       if (modal) {
         modal.classList.add("open");
-        if (id === "modal-benchmark") {
-          initDichotomyStudio();
-        } else if (id === "modal-export") {
+        if (id === "modal-export") {
           refreshIosReportModal();
-        } else if (id === "modal-macro-regions") {
-          initMacroRegionsModal();
-        } else if (id === "modal-field-logger") {
-          initFieldLoggerModal();
         }
       }
     }
@@ -1702,7 +1477,7 @@
 
     function openDichotomyModal(pairId) {
       if (pairId) currentDichotomyPairId = pairId;
-      openModal("modal-benchmark");
+      setAnalyticsSegment("dichotomy", true);
     }
 
     // -------------------------------------------------------------------------
@@ -1917,13 +1692,13 @@
       if (!svg) return;
       const cx = 180, cy = 150, maxR = 95;
       const axes = [
-        { key: "c", label: "C: Сжатие", color: "#10b981" },
-        { key: "i", label: "I: Интеграция", color: "#10b981" },
-        { key: "a", label: "A: Субсидии", color: "#10b981" },
-        { key: "neijuan", label: "Neijuan", color: "#ef4444" },
-        { key: "choke", label: "Choke", color: "#ef4444" },
-        { key: "lockin", label: "Lock-in", color: "#ef4444" },
-        { key: "ip", label: "IP", color: "#ef4444" }
+        { key: "c", label: "C: Сжатие", color: "var(--green, #10b981)" },
+        { key: "i", label: "I: Интеграция", color: "var(--green, #10b981)" },
+        { key: "a", label: "A: Субсидии", color: "var(--green, #10b981)" },
+        { key: "neijuan", label: "Neijuan", color: "var(--red, #ef4444)" },
+        { key: "choke", label: "Choke", color: "var(--red, #ef4444)" },
+        { key: "lockin", label: "Lock-in", color: "var(--red, #ef4444)" },
+        { key: "ip", label: "IP", color: "var(--red, #ef4444)" }
       ];
 
       let html = "";
@@ -1935,8 +1710,8 @@
           const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
           return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
         }).join(" ");
-        html += `<polygon points="${pts}" fill="${level === 10 ? 'rgba(255,255,255,0.015)' : 'none'}" stroke="${level === 10 ? '#334155' : '#1e293b'}" stroke-width="1"/>`;
-        html += `<text x="${cx + 3}" y="${cy - r + 3}" fill="#64748b" font-size="8" font-family="monospace">${level}</text>`;
+        html += `<polygon points="${pts}" fill="none" stroke="${level === 10 ? 'var(--border-strong)' : 'var(--border)'}" stroke-width="1"/>`;
+        html += `<text x="${cx + 3}" y="${cy - r + 3}" fill="var(--text-secondary)" font-size="8" font-family="monospace">${level}</text>`;
       });
 
       // Оси и надписи
@@ -1946,7 +1721,7 @@
         const y2 = cy + maxR * Math.sin(a);
         const lx = cx + (maxR + 18) * Math.cos(a);
         const ly = cy + (maxR + 10) * Math.sin(a);
-        html += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#334155"/>`;
+        html += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--border-strong)"/>`;
         html += `<text x="${lx}" y="${ly}" fill="${ax.color}" font-size="9.5" font-weight="700" text-anchor="middle">${ax.label}</text>`;
       });
 
@@ -2336,12 +2111,12 @@
 
       const cx = 190, cy = 160, maxR = 100;
       const axes = [
-        { key: "C", label: "C (Сжатие)", desc: "Институциональное сжатие", color: "#38bdf8" },
-        { key: "I", label: "I (Интеграция)", desc: "Вертикальная интеграция", color: "#38bdf8" },
-        { key: "A", label: "A (Субсидии)", desc: "Поглощение рисков", color: "#38bdf8" },
-        { key: "H_proto", label: "H_proto (48h)", desc: "Скорость сборки", color: "#10b981" },
-        { key: "F_sc", label: "F_sc (TRL 1-3)", desc: "Меганаука / Синхротроны", color: "#ef4444" },
-        { key: "X_cross", label: "X_cross (Шлюз)", desc: "Трансграничность / HKEX", color: "#a855f7" }
+        { key: "C", label: "C (Сжатие)", desc: "Институциональное сжатие", color: "var(--accent, #38bdf8)" },
+        { key: "I", label: "I (Интеграция)", desc: "Вертикальная интеграция", color: "var(--accent, #38bdf8)" },
+        { key: "A", label: "A (Субсидии)", desc: "Поглощение рисков", color: "var(--accent, #38bdf8)" },
+        { key: "H_proto", label: "H_proto (48h)", desc: "Скорость сборки", color: "var(--green, #10b981)" },
+        { key: "F_sc", label: "F_sc (TRL 1-3)", desc: "Меганаука / Синхротроны", color: "var(--red, #ef4444)" },
+        { key: "X_cross", label: "X_cross (Шлюз)", desc: "Трансграничность / HKEX", color: "var(--purple, #a855f7)" }
       ];
 
       let html = "";
@@ -2353,8 +2128,8 @@
           const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
           return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
         }).join(" ");
-        html += `<polygon points="${pts}" fill="${level === 10 ? 'rgba(255,255,255,0.015)' : 'none'}" stroke="${level === 10 ? '#334155' : '#1e293b'}" stroke-width="1"/>`;
-        html += `<text x="${cx + 3}" y="${cy - r + 3}" fill="#64748b" font-size="8" font-family="monospace">${level}</text>`;
+        html += `<polygon points="${pts}" fill="none" stroke="${level === 10 ? 'var(--border-strong)' : 'var(--border)'}" stroke-width="1"/>`;
+        html += `<text x="${cx + 3}" y="${cy - r + 3}" fill="var(--text-secondary)" font-size="8" font-family="monospace">${level}</text>`;
       });
 
       // Оси и надписи
@@ -2364,7 +2139,7 @@
         const y2 = cy + maxR * Math.sin(a);
         const lx = cx + (maxR + 24) * Math.cos(a);
         const ly = cy + (maxR + 12) * Math.sin(a);
-        html += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#334155"/>`;
+        html += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="var(--border-strong)"/>`;
         html += `<text x="${lx}" y="${ly}" fill="${ax.color}" font-size="9" font-weight="700" text-anchor="middle">${ax.label}</text>`;
       });
 
@@ -2590,522 +2365,117 @@
     }
 
     // =========================================================================
-    // FIELD OBSERVATION LOGGER & COMPLIANCE LOGIC (MILESTONE 5 / HOTFIX 05-2)
+    // SEGMENTED CONTROL ROUTER (#ide | #dichotomy | #macro-regions)
     // =========================================================================
-    let currentFieldTab = "observations";
+    const ANALYTICS_SEGMENTS = ["ide", "dichotomy", "macro-regions"];
+    let activeAnalyticsSegment = "ide";
+    let dichotomyInitialized = false;
+    let macroRegionsInitialized = false;
 
-    function escapeObsHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+    function setAnalyticsSegment(segmentId, updateHash) {
+      const target = ANALYTICS_SEGMENTS.includes(segmentId) ? segmentId : "ide";
+      activeAnalyticsSegment = target;
 
-    function setObsFieldValidation(el, isValid, customMsg) {
-      if (!el) return;
-      el.setAttribute("aria-invalid", isValid ? "false" : "true");
-      el.classList.toggle("field-control-invalid", !isValid);
-      const errId = el.dataset?.error;
-      const errEl = errId ? document.getElementById(errId) : null;
-      if (errEl && customMsg) errEl.textContent = customMsg;
-      if (errId) {
-        if (isValid) el.removeAttribute("aria-describedby");
-        else el.setAttribute("aria-describedby", errId);
-      }
-    }
-
-    function bindObsFormValidation() {
-      const form = document.getElementById("obs-entry-form");
-      if (!form || form.dataset.bound === "1") return;
-      form.dataset.bound = "1";
-
-      const instEl = document.getElementById("obs-input-institution");
-      const notesEl = document.getElementById("obs-input-notes");
-
-      if (instEl) {
-        instEl.addEventListener("input", () => {
-          const val = instEl.value.trim();
-          if (val && val !== "CAS Lab / High-Tech Entity") {
-            setObsFieldValidation(instEl, true);
-          }
-        });
-        instEl.addEventListener("blur", () => {
-          const val = instEl.value.trim();
-          if (val === "CAS Lab / High-Tech Entity") {
-            setObsFieldValidation(instEl, false, "Заглушка «CAS Lab / High-Tech Entity» запрещена — укажите реальное название организации.");
-          }
-        });
-      }
-
-      if (notesEl) {
-        notesEl.addEventListener("input", () => {
-          if (notesEl.value.trim().length >= 5) {
-            setObsFieldValidation(notesEl, true);
-          }
-        });
-      }
-    }
-
-    function initFieldLoggerModal() {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-      bindObsFormValidation();
-
-      const params = new URLSearchParams(window.location.search);
-      const stParam = params.get("station");
-      const select = document.getElementById("obs-input-station");
-      if (stParam && select && Array.from(select.options).some(o => o.value === stParam)) {
-        select.value = stParam;
-      }
-      onObsStationChange();
-      onVerificationModeChange();
-
-      switchFieldTab(currentFieldTab);
-      renderFieldObservations();
-      renderComplianceChecklist();
-    }
-
-    function switchFieldTab(tab) {
-      currentFieldTab = tab;
-      const btnObs = document.getElementById("tab-field-observations");
-      const btnComp = document.getElementById("tab-field-compliance");
-      const contentObs = document.getElementById("field-tab-content-observations");
-      const contentComp = document.getElementById("field-tab-content-compliance");
-
-      if (tab === "observations") {
-        if (btnObs) btnObs.classList.add("active");
-        if (btnComp) btnComp.classList.remove("active");
-        if (contentObs) contentObs.style.display = "block";
-        if (contentComp) contentComp.style.display = "none";
-        renderFieldObservations();
-      } else {
-        if (btnObs) btnObs.classList.remove("active");
-        if (btnComp) btnComp.classList.add("active");
-        if (contentObs) contentObs.style.display = "none";
-        if (contentComp) contentComp.style.display = "block";
-        renderComplianceChecklist();
-      }
-    }
-
-    function selectAnchorInstitution(anchorName) {
-      const instEl = document.getElementById("obs-input-institution");
-      if (!instEl) return;
-      instEl.value = anchorName;
-      setObsFieldValidation(instEl, true);
-      instEl.focus();
-    }
-
-    function onObsStationChange() {
-      const select = document.getElementById("obs-input-station");
-      const indicator = document.getElementById("field-station-indicator");
-      if (!select) return;
-      const val = select.value;
-      const text = select.options[select.selectedIndex]?.text || val;
-
-      const meta = (typeof FieldObservationLogger !== "undefined" && typeof FieldObservationLogger.getStationMetadata === "function")
-        ? FieldObservationLogger.getStationMetadata(val)
-        : null;
-
-      if (indicator) {
-        indicator.textContent = meta?.actual_district ? `${text} • ${meta.actual_district}` : text;
-      }
-
-      const clusterSelect = document.getElementById("obs-input-cluster");
-      if (clusterSelect && meta?.cluster_id) {
-        clusterSelect.value = meta.cluster_id;
-      }
-
-      const domainSelect = document.getElementById("obs-input-domain");
-      if (domainSelect && meta?.domain_id) {
-        domainSelect.value = meta.domain_id;
-      }
-
-      const accessSelect = document.getElementById("obs-input-access");
-      if (accessSelect && meta?.access_checkpoint_status) {
-        accessSelect.value = meta.access_checkpoint_status;
-      }
-
-      const instInput = document.getElementById("obs-input-institution");
-      const chipsWrap = document.getElementById("obs-anchor-chips");
-      if (instInput && meta?.anchor_institutions?.length) {
-        instInput.placeholder = `напр. ${meta.anchor_institutions[0]}`;
-      }
-      if (chipsWrap) {
-        chipsWrap.innerHTML = "";
-        (meta?.anchor_institutions || []).forEach((anchorName) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "obs-anchor-chip";
-          btn.textContent = `+ ${anchorName}`;
-          btn.title = "Подставить название организации";
-          btn.addEventListener("click", () => selectAnchorInstitution(anchorName));
-          chipsWrap.appendChild(btn);
-        });
-      }
-    }
-
-    function getSelectedVerificationMode() {
-      const checkedRadio = document.querySelector('input[name="obs-verification-mode"]:checked');
-      return checkedRadio && checkedRadio.value === "onsite_field" ? "onsite_field" : "remote_osint";
-    }
-
-    function onVerificationModeChange() {
-      const mode = getSelectedVerificationMode();
-      const hint = document.getElementById("obs-mode-hint");
-      if (!hint) return;
-      if (mode === "onsite_field") {
-        hint.textContent = "Режим очного визита (onsite_field): отметьте шаги 1–4, проверенные непосредственно на объекте или в интервью.";
-      } else {
-        hint.textContent = "При дистанционной проверке (remote_osint) отмечайте шаги 1–4 ниже только по тем фактам, которые реально проверены по источникам.";
-      }
-    }
-
-    function saveCurrentFieldObservation() {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-      const stationSel = document.getElementById("obs-input-station");
-      const stationId = stationSel ? stationSel.value : "ST_ZHANGJIANG_HT";
-      const stationName = stationSel ? stationSel.options[stationSel.selectedIndex]?.text : "Zhangjiang Hi-Tech";
-
-      const clusterId = document.getElementById("obs-input-cluster")?.value || "GEO_TIER1_ZHANGJIANG";
-      const domainId = document.getElementById("obs-input-domain")?.value || "DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM";
-      const instEl = document.getElementById("obs-input-institution");
-      const notesEl = document.getElementById("obs-input-notes");
-
-      const institution = instEl ? instEl.value.trim() : "";
-      const notes = notesEl ? notesEl.value.trim() : "";
-
-      let firstInvalid = null;
-      if (!institution || institution === "CAS Lab / High-Tech Entity") {
-        setObsFieldValidation(
-          instEl,
-          false,
-          institution === "CAS Lab / High-Tech Entity"
-            ? "Заглушка «CAS Lab / High-Tech Entity» запрещена — укажите реальное название организации."
-            : "Укажите конкретное название организации или выберите якорную выше (заглушка запрещена)."
-        );
-        firstInvalid = firstInvalid || instEl;
-      } else {
-        setObsFieldValidation(instEl, true);
-      }
-
-      if (notes.length < 5) {
-        setObsFieldValidation(notesEl, false, "Добавьте фактологическое описание наблюдения или проверки КПП (минимум 5 символов).");
-        firstInvalid = firstInvalid || notesEl;
-      } else {
-        setObsFieldValidation(notesEl, true);
-      }
-
-      if (firstInvalid) {
-        firstInvalid.focus();
-        showIosToast("Заполните обязательные поля организации и заметок");
-        return;
-      }
-
-      const trl = parseInt(document.getElementById("obs-input-trl")?.value || "4", 10);
-      const accessStatus = document.getElementById("obs-input-access")?.value || "mixed";
-      const verificationMode = getSelectedVerificationMode();
-
-      const step1 = Boolean(document.getElementById("obs-chk-step1")?.checked);
-      const step2 = Boolean(document.getElementById("obs-chk-step2")?.checked);
-      const step3 = Boolean(document.getElementById("obs-chk-step3")?.checked);
-      const step4 = Boolean(document.getElementById("obs-chk-step4")?.checked);
-      const compliance = Boolean(document.getElementById("obs-chk-compliance")?.checked);
-
-      const record = {
-        station_id: stationId,
-        station_name: stationName,
-        cluster_id: clusterId,
-        domain_id: domainId,
-        institution_name: institution,
-        trl_observed: trl,
-        access_checkpoint_status: accessStatus,
-        verification_mode: verificationMode,
-        notes: notes,
-        verification_protocol: {
-          step1_showroom_filter: step1,
-          step2_subsidy_stress_test: step2,
-          step3_neijuan_test: step3,
-          step4_hangzhou_benchmark: step4
-        },
-        compliance_confirmed: compliance
-      };
-
-      try {
-        window.fieldLogger.saveObservation(record);
-      } catch (err) {
-        showIosToast(err.message || "Ошибка сохранения наблюдения");
-        return;
-      }
-
-      if (notesEl) {
-        notesEl.value = "";
-        setObsFieldValidation(notesEl, true);
-      }
-      if (instEl) {
-        instEl.value = "";
-        setObsFieldValidation(instEl, true);
-      }
-      ["obs-chk-step1", "obs-chk-step2", "obs-chk-step3", "obs-chk-step4"].forEach((chkId) => {
-        const chk = document.getElementById(chkId);
-        if (chk) chk.checked = false;
+      ANALYTICS_SEGMENTS.forEach((seg) => {
+        const panel = document.getElementById("segment-" + seg);
+        const btn = document.getElementById("seg-btn-" + seg);
+        const isActive = seg === target;
+        if (panel) {
+          panel.classList.toggle("is-active", isActive);
+          panel.hidden = !isActive;
+          panel.setAttribute("aria-hidden", isActive ? "false" : "true");
+        }
+        if (btn) {
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        }
       });
 
-      showIosToast("Полевая заметка успешно сохранена");
-      renderFieldObservations();
-    }
-
-    function renderFieldObservations() {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-      const list = window.fieldLogger ? window.fieldLogger.getObservations() : [];
-      const container = document.getElementById("obs-list-container");
-      const counter = document.getElementById("obs-counter");
-      const exportPatchBtn = document.getElementById("btn-export-json-patch");
-      const exportEmptyHint = document.getElementById("obs-export-empty-hint");
-
-      if (counter) counter.textContent = list.length;
-
-      const hasRecords = list.length > 0;
-      if (exportPatchBtn) {
-        exportPatchBtn.disabled = !hasRecords;
-        exportPatchBtn.setAttribute("aria-disabled", hasRecords ? "false" : "true");
-        exportPatchBtn.title = hasRecords ? "Скачать RFC 6902 JSON Patch" : "Сначала сохраните хотя бы одно наблюдение";
-      }
-      if (exportEmptyHint) {
-        exportEmptyHint.style.display = hasRecords ? "none" : "block";
-      }
-
-      if (!container) return;
-
-      if (!hasRecords) {
-        container.innerHTML = `
-          <div style="text-align:center; padding:24px; color:var(--text-muted); font-size:12px; background:rgba(255,255,255,0.02); border-radius:6px; border:1px dashed var(--border);">
-            Заметок пока нет. Заполните форму выше при посещении станции или дистанционном OSINT-аудите.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = list.map((obs) => {
-        const timeShort = obs.timestamp ? obs.timestamp.replace("T", " ").substring(0, 16) : "";
-        const badgeColor = obs.access_checkpoint_status === "open" ? "#10b981" : (obs.access_checkpoint_status === "restricted" ? "#ef4444" : "#f59e0b");
-        const modeBadge = obs.verification_mode === "onsite_field" ? "📍 FIELD" : "🌐 OSINT";
-        return `
-          <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:6px; padding:10px 12px; position:relative;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px; gap:8px;">
-              <div>
-                <span style="font-weight:700; color:#38bdf8; font-size:13px;">${escapeObsHtml(obs.institution_name)}</span>
-                <span style="font-size:11px; color:var(--text-muted); margin-left:6px;">(${escapeObsHtml(obs.station_name)})</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                <span style="font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; background:rgba(148,163,184,0.15); color:#cbd5e1;">${modeBadge}</span>
-                <span style="font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; background:rgba(56,189,248,0.15); color:#38bdf8;">TRL ${obs.trl_observed}</span>
-                <span style="font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; border:1px solid ${badgeColor}; color:${badgeColor};">${escapeObsHtml(obs.access_checkpoint_status).toUpperCase()}</span>
-                <button type="button" onclick="deleteFieldObservation('${escapeObsHtml(obs.id)}')" style="background:none; border:none; color:#ef4444; font-size:14px; cursor:pointer; padding:0 4px;" title="Удалить">✕</button>
-              </div>
-            </div>
-            <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">
-              Кластер: <code>${escapeObsHtml(obs.cluster_id)}</code> • Домен: <code>${escapeObsHtml(obs.domain_id)}</code> • ${escapeObsHtml(timeShort)}
-            </div>
-            ${obs.notes ? `<div style="font-size:12px; color:#e2e8f0; background:rgba(255,255,255,0.03); padding:6px 8px; border-radius:4px; border-left:3px solid #06b6d4; margin-bottom:6px; white-space:pre-wrap;">${escapeObsHtml(obs.notes)}</div>` : ''}
-            <div style="display:flex; gap:6px; font-size:10.5px; color:var(--text-muted); flex-wrap:wrap;">
-              <span style="color:${obs.verification_protocol?.step1_showroom_filter ? '#6ee7b7' : '#94a3b8'}">${obs.verification_protocol?.step1_showroom_filter ? '✓' : '○'} Витрина</span>
-              <span style="color:${obs.verification_protocol?.step2_subsidy_stress_test ? '#6ee7b7' : '#94a3b8'}">${obs.verification_protocol?.step2_subsidy_stress_test ? '✓' : '○'} Субсидии</span>
-              <span style="color:${obs.verification_protocol?.step3_neijuan_test ? '#6ee7b7' : '#94a3b8'}">${obs.verification_protocol?.step3_neijuan_test ? '✓' : '○'} Neijuan</span>
-              <span style="color:${obs.verification_protocol?.step4_hangzhou_benchmark ? '#6ee7b7' : '#94a3b8'}">${obs.verification_protocol?.step4_hangzhou_benchmark ? '✓' : '○'} Ханчжоу</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function deleteFieldObservation(id) {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-      if (window.fieldLogger) {
-        window.fieldLogger.deleteObservation(id);
-        renderFieldObservations();
-        showIosToast("Заметка удалена");
-      }
-    }
-
-    function clearAllFieldObservations() {
-      if (confirm("Вы уверены, что хотите удалить все сохраненные полевые наблюдения?")) {
-        if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-          window.fieldLogger = new FieldObservationLogger();
+      if (target === "dichotomy") {
+        if (!dichotomyInitialized) {
+          initDichotomyStudio();
+          dichotomyInitialized = true;
+        } else {
+          renderDichotomyStudioContent();
         }
-        if (window.fieldLogger) {
-          window.fieldLogger.clearObservations();
-          renderFieldObservations();
-          showIosToast("Журнал очищен");
+      } else if (target === "macro-regions") {
+        if (!macroRegionsInitialized) {
+          initMacroRegionsModal();
+          macroRegionsInitialized = true;
+        } else {
+          drawMacroRadar();
+        }
+      }
+
+      if (updateHash) {
+        const desiredHash = "#" + target;
+        if (window.location.hash !== desiredHash) {
+          try {
+            window.history.replaceState(null, "", desiredHash);
+          } catch (e) {
+            window.location.hash = desiredHash;
+          }
         }
       }
     }
 
-    function exportFieldObservationsMarkdown() {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-      const md = window.fieldLogger ? window.fieldLogger.exportMarkdown() : "# Полевые наблюдения";
-      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `china_expedition_report_${new Date().toISOString().split("T")[0]}.md`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showIosToast("Отчет Markdown сохранен");
-    }
+    function resolveSegmentFromUrl() {
+      const rawHash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
 
-    function exportFieldObservationsJsonPatch() {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
+      // Legacy redirect for old #field-logger or ?station= links -> dedicated field_journal.html
+      if (rawHash === "field-logger" || window.location.search.includes("station=")) {
+        const qs = window.location.search || "";
+        window.location.replace("field_journal.html" + qs);
+        return true;
       }
-      if (!window.fieldLogger || !window.fieldLogger.canExportJsonPatch()) {
-        showIosToast("Экспорт заблокирован: сначала сохраните хотя бы одно наблюдение");
-        return;
-      }
+
+      // Legacy fallback: open_macro_modal from v5.2 Hub
+      let legacyMacro = false;
       try {
-        const patch = window.fieldLogger.exportJsonPatch();
-        const blob = new Blob([JSON.stringify(patch, null, 2)], { type: "application/json;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `shanghai_matrix_patch_${new Date().toISOString().split("T")[0]}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showIosToast("Патч JSON сохранен");
-      } catch (err) {
-        showIosToast(err.message || "Ошибка экспорта JSON-патча");
-      }
-    }
-
-    function exportFieldBackup() {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-      const backup = window.fieldLogger ? window.fieldLogger.exportBackupJson() : "{}";
-      const blob = new Blob([backup], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `chinanav_field_backup_${new Date().toISOString().split("T")[0]}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showIosToast("Резервная копия сохранена");
-    }
-
-    function renderComplianceChecklist() {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-      if (!window.fieldLogger) return;
-
-      const cl = window.fieldLogger.getComplianceChecklist();
-      const setChk = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.checked = Boolean(val);
-      };
-
-      setChk("cl-no-hardware", cl.no_hardware_inspection);
-      setChk("cl-no-yield", cl.no_yield_inquiry);
-      setChk("cl-no-scraping", cl.no_scraping);
-      setChk("cl-no-cloud", cl.no_cloud_telemetry);
-      setChk("cl-offline-pwa", cl.offline_pwa_ready);
-      setChk("cl-data-hygiene", cl.data_hygiene_mode);
-      setChk("cl-taxi-ready", cl.taxi_bilingual_ready);
-      setChk("cl-checkpoint", cl.checkpoint_protocol);
-
-      const readiness = window.fieldLogger.calculateComplianceReadiness();
-      const badge = document.getElementById("compliance-percentage-badge");
-      const bar = document.getElementById("compliance-progress-bar");
-      if (badge) {
-        badge.textContent = `${readiness.percentage}% ГОТОВ (${readiness.passedCount}/${readiness.totalCount})`;
-        badge.style.color = readiness.percentage === 100 ? "#10b981" : (readiness.percentage >= 50 ? "#38bdf8" : "#f87171");
-      }
-      if (bar) {
-        bar.style.width = `${readiness.percentage}%`;
-      }
-    }
-
-    function toggleComplianceCheck(key) {
-      if (!window.fieldLogger && typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-      if (!window.fieldLogger) return;
-      const cl = window.fieldLogger.getComplianceChecklist();
-      cl[key] = !cl[key];
-      window.fieldLogger.saveComplianceChecklist(cl);
-      renderComplianceChecklist();
-    }
-
-    // Синхронизация светлой (Daylight) и тёмной (Metro) темы через localStorage
-    function syncNavThemeUI() {
-      const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      const btn = document.getElementById("nav-theme-btn");
-      if (btn) {
-        btn.textContent = theme === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
-        btn.setAttribute("title", theme === "dark" ? "Переключить на дневную светлую тему" : "Переключить на тёмную тему метро");
-      }
-      const meta = document.getElementById("meta-theme-color");
-      if (meta) {
-        meta.setAttribute("content", theme === "dark" ? "#0f1115" : "#f4f6f8");
-      }
-    }
-
-    function toggleNavTheme() {
-      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try {
-        if (window.localStorage) {
-          window.localStorage.setItem("shanghai_metro_theme", next);
+        if (localStorage.getItem("open_macro_modal") === "true") {
+          legacyMacro = true;
+          localStorage.removeItem("open_macro_modal");
         }
       } catch (e) {}
-      syncNavThemeUI();
+
+      if (legacyMacro || rawHash === "macro-regions") {
+        setAnalyticsSegment("macro-regions", false);
+      } else if (rawHash === "dichotomy") {
+        setAnalyticsSegment("dichotomy", false);
+      } else {
+        setAnalyticsSegment("ide", false);
+      }
+      return false;
     }
+
+    window.addEventListener("hashchange", () => {
+      resolveSegmentFromUrl();
+    });
+
+    window.addEventListener("chinanav:theme-changed", () => {
+      updateCompassCalculations(false);
+      if (dichotomyInitialized) renderDichotomyStudioContent();
+      if (macroRegionsInitialized) drawMacroRadar();
+    });
 
     // Надежный запуск (совместим с iOS WebView и Safari)
     function bootApp() {
-      syncNavThemeUI();
       const warn = document.getElementById("ios-js-warning");
       if (warn) warn.style.display = "none";
+
+      if (resolveSegmentFromUrl()) {
+        return;
+      }
+
       initBenchmarkSelector();
       enableTouchAndMouseInteractions();
       selectNode(currentSelectedId);
 
-      if (typeof FieldObservationLogger !== "undefined") {
-        window.fieldLogger = new FieldObservationLogger();
-      }
-
       // Safe-by-Design Offline-First PWA Service Worker
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').then((reg) => {
-          const badge = document.getElementById('pwa-status-badge');
-          if (badge) badge.innerHTML = '🟢 PWA Ready';
-        }).catch((err) => {
-          console.log('SW offline note:', err);
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.log("SW offline note:", err);
         });
-      }
-
-      if (window.location.hash === "#macro-regions" || localStorage.getItem("open_macro_modal") === "true") {
-        try { localStorage.removeItem("open_macro_modal"); } catch(e){}
-        setTimeout(() => openModal("modal-macro-regions"), 150);
-      } else if (window.location.hash === "#field-logger" || window.location.search.includes("station=")) {
-        setTimeout(() => openModal("modal-field-logger"), 150);
       }
     }
 
