@@ -5,10 +5,11 @@
  * 0 внешних CDN, 0 аналитических трекеров, 0 внешних вызовов.
  */
 
-const CACHE_NAME = 'chinanav-offline-v5.1.4';
+const CACHE_NAME = 'chinanav-offline-v5.2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './theme.css',
   './shanghai_metro.html',
   './shanghai_navigator.html',
   './user_guide.html',
