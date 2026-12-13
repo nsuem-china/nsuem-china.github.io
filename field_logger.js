@@ -12,11 +12,11 @@ const STATION_METADATA = {
     station_name: 'Zhangjiang Hi-Tech (张江高科, L2)',
     cluster_id: 'GEO_TIER1_ZHANGJIANG',
     domain_id: 'DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM',
-    access_checkpoint_status: 'open',
+    access_checkpoint_status: 'restricted',
     anchor_institutions: [
-      'SMIC Advanced Fab Cluster (中芯国际, No. 18 Zhangjiang Rd)',
-      'ICRD (Наццентр R&D интегральных микросхем)',
-      'Shanghai Zhangjiang Hi-Tech Park Development Co., Ltd. (张江高科, 600895.SH)'
+      'SMIC Advanced Fab Cluster (中芯国际, No. 18 Zhangjiang Rd, restricted)',
+      'ICRD (Наццентр R&D интегральных микросхем, 497 Gaosi Rd, restricted)',
+      'Shanghai Zhangjiang Hi-Tech Park Development Co., Ltd. (张江高科, 600895.SH, 669 Shengxia Rd Bldg 1, mixed)'
     ]
   },
   ST_ZHONGKE: {
@@ -27,18 +27,20 @@ const STATION_METADATA = {
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
       'SHINE XFEL & ShanghaiTech University (上海科技大学)',
-      'SSRF Phase II & SARI CAS (上海光源)'
+      'SSRF Phase II & SARI CAS (上海光源, 239 Zhangheng Rd)',
+      'OmniVision / Will Semi R&D (豪威科技园区, 88 Shangke Rd, restricted)',
+      'National Humanoid Robotics Innovation Center & Kylin (835/937 Dangui Rd / 张江模力社区, mixed)'
     ]
   },
   ST_JINKE: {
     station_id: 'ST_JINKE',
-    station_name: 'Jinke Road / Unisoc & OmniVision (金科路, L2)',
+    station_name: 'Jinke Road / Zhangjiang Business Gateway (金科路, L2)',
     cluster_id: 'GEO_TIER1_ZHANGJIANG',
     domain_id: 'DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM',
     access_checkpoint_status: 'open',
     anchor_institutions: [
-      'Unisoc Global HQ (紫光展锐)',
-      'OmniVision / Will Semi R&D (韦尔半导体)'
+      '[INFRA/LOGISTICS] Jinke Road & Changtai Plaza Semiconductor Business Zone',
+      '[NOTE] UNISOC HQ перенесен на ST_GUANGLAN (2288 Zuchongzhi Rd), OmniVision — на ST_ZHONGKE (88 Shangke Rd)'
     ]
   },
   ST_GUANGLAN: {
@@ -49,7 +51,8 @@ const STATION_METADATA = {
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
       'Zhangjiang Hi-Tech 895 Incubator (张江高科895孵化器, 祖冲之路2305号B幢)',
-      'Lightelligence / Silicon Photonics & AI Chips'
+      'UNISOC Global HQ (紫光展锐, Lane 2288 Zuchongzhi Rd / 展讯中心, mixed)',
+      'Lightelligence Global R&D (曦智科技, 111/125/139 Boxia Rd, restricted)'
     ]
   },
   ST_LONGYANG: {
@@ -69,8 +72,9 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_04_NEXTGEN_DEEP_ENERGY',
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'Lingang Special Area (临港新片区)',
-      'SMIC 12-inch Fab / COMAC / Tesla Gigafactory 3'
+      'Lingang Special Area — Tesla Gigafactory 3 / COMAC (临港新片区)',
+      'SMIC FAB9 / SMIC Oriental (中芯东方, 3001 Dongda Hwy, Shuyuan Town, restricted)',
+      'Energy Singularity HH70 Tokamak Testbed (能量奇点, 66 Cenglin Rd, restricted)'
     ]
   },
   ST_JIADING_XC: {
@@ -100,8 +104,9 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_05_NEUROTECH_INVASIVE_BCI',
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'Huashan Hospital Main — Neurosurgery & BCI (复旦大学附属华山医院)',
-      'NeuroXess (脑虎科技)'
+      'Huashan Hospital Main — Neurosurgery & BCI (复旦大学附属华山医院, 12 Wulumuqi Middle Rd)',
+      'Fudan State Key Lab of Medical Neurobiology (кампус Фэнлинь, 131 Dong\'an Rd, restricted)',
+      'NeuroXess (脑虎科技, HQ в Миньхане — 联友路118弄虹桥成信中心A座7层)'
     ]
   },
   ST_XUJIAHUI: {
@@ -111,7 +116,7 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_02_SOVEREIGN_AI4S',
     access_checkpoint_status: 'open',
     anchor_institutions: [
-      '[INFRA/LOGISTICS] Xujiahui Tech & Metro Hub (徐家汇枢纽)'
+      '[INFRA/LOGISTICS] Xujiahui Tech & Metro Hub / Grand Gateway 66 (1 Hongqiao Rd / 虹桥路1号)'
     ]
   },
   ST_JIAODA: {
@@ -141,7 +146,7 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_06_POST_SILICON_PHOTONICS_QUANTUM',
     access_checkpoint_status: 'restricted',
     anchor_institutions: [
-      'SIMIT CAS (中国科学院上海微系统与信息技术研究所)'
+      'SIMIT CAS (中国科学院上海微系统与信息技术研究所, 865 Changning Rd, restricted)'
     ]
   },
   ST_YUNJIN: {
@@ -149,20 +154,20 @@ const STATION_METADATA = {
     station_name: 'Yunjin Road / West Bund AI (云锦路, L11)',
     cluster_id: 'GEO_TIER1_XUHUI',
     domain_id: 'DOMAIN_02_SOVEREIGN_AI4S',
-    access_checkpoint_status: 'open',
+    access_checkpoint_status: 'mixed',
     anchor_institutions: [
       'Shanghai AI Laboratory — AI Tower West Bund (上海人工智能实验室)',
-      'West Bund International AI Center & MOSU Space (西岸智塔 / 模速空间)'
+      'West Bund International AI Center & MOSU Space (西岸智塔 / 模速空间 1/1 House, 云绣路29号103室)'
     ]
   },
   ST_JIANCHUAN: {
     station_id: 'ST_JIANCHUAN',
-    station_name: 'Jianchuan Road / NeoBay HH70 (剑川路, L5)',
+    station_name: 'Jianchuan Road / NeoBay R&D (剑川路, L5)',
     cluster_id: 'GEO_TIER2_MINHANG',
     domain_id: 'DOMAIN_04_NEXTGEN_DEEP_ENERGY',
     access_checkpoint_status: 'restricted',
     anchor_institutions: [
-      'Energy Singularity HQ & HH70 Tokamak (能量奇点)'
+      'Energy Singularity R&D Office (能量奇点, 953 Jianchuan Rd; площадка HH70 — 66 Cenglin Rd, Линьган)'
     ]
   },
   ST_DONGCHUAN: {
@@ -170,10 +175,10 @@ const STATION_METADATA = {
     station_name: 'Dongchuan Road / SJTU Minhang (东川路, L5)',
     cluster_id: 'GEO_TIER2_MINHANG',
     domain_id: 'DOMAIN_03_EMBODIED_AI_ROBOTICS',
-    access_checkpoint_status: 'open',
+    access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'SJTU Institute of Medical Robotics (上海交通大学医疗机器人研究院, 800 Dongchuan Rd)',
-      'Grand NeoBay (大零号湾)'
+      'Grand NeoBay (大零号湾, www.grandneobay.com, mixed)',
+      'SJTU Institute of Medical Robotics (上海交通大学医疗机器人研究院, 800 Dongchuan Rd, restricted)'
     ]
   },
   ST_KANGQIAO: {
@@ -183,8 +188,8 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_03_EMBODIED_AI_ROBOTICS',
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'National Humanoid Robotics Innovation Center (国家地方共建人形机器人创新中心)',
-      'Fourier Intelligence / AgiBot'
+      'Fourier Intelligence Global HQ (傅利叶智能, 2388 Xiupu Rd Bldg 12)',
+      'AgiBot R&D Base (智元机器人, 2555 Xiupu Rd Bldg 29)'
     ]
   },
   ST_KANGXIN: {
@@ -218,8 +223,8 @@ const STATION_METADATA = {
     domain_id: 'DOMAIN_02_SOVEREIGN_AI4S',
     access_checkpoint_status: 'mixed',
     anchor_institutions: [
-      'Fudan University Handan Campus — AI, Quantum Materials & Microelectronics (复旦大学邯郸校区)',
-      '[NOTE] State Key Lab of Medical Neurobiology находится на кампусе Фэнлинь (Xuhui)'
+      'Fudan University Handan Campus — Выход 2 L18 для внешних гостей, запись 复旦信息办 (复旦大学邯郸校区)',
+      '[NOTE] State Key Lab of Medical Neurobiology находится на кампусе Фэнлинь (131 Dong\'an Rd, Xuhui)'
     ]
   },
   ST_HONGQIAO: {

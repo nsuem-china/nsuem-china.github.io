@@ -589,7 +589,7 @@
         <div class="title">Инновационное метро Шанхая и Дельты Янцзы</div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span class="build-pill" id="build-version-badge" title="Версия сборки и калибровки матрицы">v5.1.3 • 2026-12-11</span>
+        <span class="build-pill" id="build-version-badge" title="Версия сборки и калибровки матрицы">v5.1.4 • 2026-12-13</span>
         <button class="pill-btn" id="theme-toggle" onclick="toggleTheme()" title="Переключить тему">☀️ Светлая</button>
         <div class="passport-pill" id="passport-counter">✓ Пройдено: 0 / 21</div>
       </div>
@@ -830,7 +830,7 @@
         trl: [2, 4], neijuan: 2, access: "restricted", lastMile: "🚕 Такси 10 мин / Bus 58",
         domain: "D04",
         sites: [
-          { num: 10, name: "SINAP CAS (Головной институт прикладной физики)", zh: "上海市嘉定区嘉罗公路2019号", en: "2019 Jialuo Highway, Jiading District, Shanghai", desc: "Головной НИИ программы ториевых жидкосолевых реакторов (TMSR) и химии расплавов солей. Важно: сам экспериментальный реактор TMSR-LF1 расположен в г. Увэй (провинция Ганьсу), а в Цзядине находятся R&D-лаборатории (не смешивать с токамаком HH70 в Миньхане)." }
+          { num: 10, name: "SINAP CAS (Головной институт прикладной физики)", zh: "上海市嘉定区嘉罗公路2019号", en: "2019 Jialuo Highway, Jiading District, Shanghai", desc: "Головной НИИ программы ториевых жидкосолевых реакторов (TMSR) и химии расплавов солей. Важно: сам экспериментальный реактор TMSR-LF1 расположен в уезде Миньцинь г. Увэй (провинция Ганьсу, не Цзюцюань), а в Цзядине находятся R&D-лаборатории (не смешивать с токамаком HH70 в Линьгане)." }
         ]
       },
       {
@@ -840,7 +840,7 @@
         domain: "D05",
         accessNote: "Вокзал HSR и холл кампуса открыты свободно (open), однако сам Huashan Hospital Hongqiao (район Миньхан, кластер GEO_TIER2_MINHANG) — действующий медкампус (статус mixed): доступ в клинические и BCI-блоки только по согласованию и СКУД, запрещена съемка пациентов и медкарт.",
         sites: [
-          { num: 3, name: "Huashan Hospital Hongqiao (Нац. центр неврологии, Миньхан)", zh: "上海市闵行区金光路958号", en: "958 Jinguang Road, Minhang District, Shanghai", desc: "Западный кампус Хуашань (958 Jinguang Rd, Миньхан) и главный хаб HSR. Клиническая база инвазивного нейроинтерфейса NEO (Neuracle — одобрение NMPA Class III 13.03.2026) и отдельных испытаний с CAS/CEBSIT (не смешивать программы)." }
+          { num: 3, name: "Huashan Hospital Hongqiao (Нац. центр неврологии, Миньхан)", zh: "上海市闵行区金光路958号", en: "958 Jinguang Road, Minhang District, Shanghai", desc: "Западный кампус Хуашань (958 Jinguang Rd, Миньхан) и главный хаб HSR. Клиническая база инвазивного нейроинтерфейса NEO (Neuracle — одобрение NMPA Class III 13.03.2026, рег. № 国械注准20263120537 / 20263120536) и отдельных испытаний с CAS/CEBSIT (не смешивать с треком NeuroXess)." }
         ]
       },
       {
@@ -848,8 +848,9 @@
         en: "Zhongshan Park", zh: "中山公园", lines: ["L2"],
         trl: [2, 5], neijuan: 4, access: "restricted", lastMile: "🚶 Выход 5 (5 мин)",
         domain: "D06",
+        accessNote: "Основной кампус SIMIT CAS (865 Changning Rd) — закрытый режимный периметр (restricted, только по приглашению). Не путать с открытым городским парком Zhongshan Park и деловой зоной Changning Multimedia Valley.",
         sites: [
-          { num: 4, name: "SIMIT CAS (Институт микросистем и информтехнологий)", zh: "上海市长宁区长宁路865号", en: "865 Changning Road, Changning District, Shanghai", desc: "Подложки SOI, сверхпроводниковые однофотонные квантовые детекторы SNSPD, гибкие микроэлектроды для нейроинтерфейсов BCI." }
+          { num: 4, name: "SIMIT CAS (Институт микросистем и информтехнологий)", zh: "上海市长宁区长宁路865号", en: "865 Changning Road, Changning District, Shanghai", desc: "Подложки SOI, сверхпроводниковые однофотонные квантовые детекторы SNSPD, гибкие микроэлектроды для нейроинтерфейсов BCI. Цзядинский кампус SIMIT расположен на 235 Chengbei Rd / 1455 Pingcheng Rd." }
         ]
       },
       {
@@ -857,8 +858,10 @@
         en: "Changshu Rd", zh: "常熟路", lines: ["L7"],
         trl: [2, 4], neijuan: 3, access: "mixed", lastMile: "🚶 Выход 8 (7 мин)",
         domain: "D05",
+        accessNote: "Клинические корпуса Хуашань и нейролаборатория Фудань в кампусе Фэнлинь (131 Dong'an Rd) работают в пропускном режиме: регистрация 复旦信息办 открывает доступ на территорию кампуса, но не в лаборатории.",
         sites: [
-          { num: 3, name: "Huashan Hospital Main (Нейрохирургия / BCI)", zh: "上海市静安区乌鲁木齐中路12号", en: "12 Wulumuqi Middle Road, Jing'an District, Shanghai", desc: "Главный корпус госпиталя Хуашань: клиническая валидация инвазивных 256-канальных BCI-матриц NeuroXess и декодирование путунхуа." }
+          { num: 3, name: "Huashan Hospital Main (Нейрохирургия / BCI)", zh: "上海市静安区乌鲁木齐中路12号", en: "12 Wulumuqi Middle Road, Jing'an District, Shanghai", desc: "Главный корпус госпиталя Хуашань: клиническая валидация инвазивных BCI-матриц NeuroXess (головной офис NeuroXess расположен в Миньхане — 联友路118弄虹桥成信中心A座7层; не смешивать с треком NEO в кампусе Хунцяо)." },
+          { num: 31, name: "Fudan State Key Lab of Medical Neurobiology (Кампус Фэнлинь)", zh: "上海市徐汇区东安路131号复旦大学枫林校区", en: "131 Dong'an Road, Fenglin Campus, Xuhui District, Shanghai", desc: "Государственная ключевая лаборатория медицинской нейробиологии Фудань (медкорпус №2 кампуса Фэнлинь). Доступ в лаборатории строго по научному согласованию (restricted)." }
         ]
       },
       {
@@ -877,7 +880,7 @@
         trl: [3, 5], neijuan: 5, access: "open", lastMile: "🔄 Главная пересадка",
         domain: "D08",
         sites: [
-          { num: 11, name: "Xujiahui Tech & Metro Hub (Шлюз Сюйхуэя)", zh: "上海市徐汇区漕溪北路111号徐家汇商业与科创枢纽", en: "111 Caoxi North Road / Grand Gateway 66, Xuhui, Shanghai", desc: "Ключевой пересадочный узел Линий 1/9/11, связывающий академический Сюйхуэй, северо-западную ось Цзядина и южную ось Миньхана (Grand NeoBay)." }
+          { num: 11, name: "Xujiahui Tech & Metro Hub / Grand Gateway 66 (Шлюз Сюйхуэя)", zh: "上海市徐汇区虹桥路1号港汇恒隆广场 / 徐家汇枢纽", en: "1 Hongqiao Road (Grand Gateway 66), Xuhui District, Shanghai", desc: "Ключевой открытый пересадочный и деловой узел Линий 1/9/11 (режим open), связывающий академический Сюйхуэй, северо-западную ось Цзядина и южную ось Миньхана (Grand NeoBay)." }
         ]
       },
       {
@@ -892,11 +895,11 @@
       {
         id: "ST_YUNJIN", x: 370, y: 425, lx: 16, ly: 5, anchor: "start",
         en: "Yunjin Rd", zh: "云锦路", lines: ["L11"],
-        trl: [2, 4], neijuan: 6, access: "open", lastMile: "🚶 Выход 2 (2 мин)",
+        trl: [2, 4], neijuan: 6, access: "mixed", lastMile: "🚶 Выходы 1/2 (открыты после реконструкции 10.02.2026, 2 мин)",
         domain: "D02",
-        accessNote: "Свободно открыты ТЦ AI Plaza, парк West Bund и публичная выставка на 5–6 этажах подиума; офисные и R&D-башни (Shanghai AI Lab, корпоративные центры) и коворкинги MOSU Space работают строго по пропуску или регистрации. Прототипы роботов размещены в соседнем инкубаторе MOSU Space.",
+        accessNote: "Режим mixed: Выходы 1 и 2 метро открыты после реконструкции с 10.02.2026. Свободно открыты ТЦ AI Plaza, парк West Bund, публичная выставка на 5–6 этажах подиума и точка MOSU Space 1/1 House (云绣路29号103室); башни R&D (Shanghai AI Lab) и рабочие зоны коворкингов — строго по пропуску или регистрации.",
         sites: [
-          { num: 1, name: "Shanghai AI Laboratory & MOSU Space (AI Tower West Bund)", zh: "上海市徐汇区龙腾大道与云锦路交叉口西岸智塔", en: "AI Tower & MOSU Space, West Bund, Longteng Ave & Yunjin Rd, Xuhui", desc: "Модели InternLM / InternVL / Intern-S1, открытая платформа InternScience (Intern-Discovery), бенчмарк OpenCompass и соседний инкубатор LLM/роботов MOSU Space. Выставочный подиум открыт; этажи R&D — по приглашению." }
+          { num: 1, name: "Shanghai AI Laboratory & MOSU Space (AI Tower West Bund)", zh: "上海市徐汇区龙腾大道与云锦路交叉口西岸智塔 / 云绣路29号103室", en: "AI Tower & MOSU Space (1/1 House, 29 Yunxiu Rd), West Bund, Xuhui", desc: "Модели InternLM / InternVL / Intern-S1, открытая платформа InternScience (Intern-Discovery), бенчмарк OpenCompass и инкубатор LLM/роботов MOSU Space (публичная точка 1/1 House на 云绣路29号103室). Выставочный подиум открыт; этажи R&D — по приглашению." }
         ]
       },
       {
@@ -905,17 +908,18 @@
         trl: [2, 5], neijuan: 2, access: "restricted", lastMile: "🚶 Выход 1 (400 м)",
         domain: "D04",
         sites: [
-          { num: 12, name: "Energy Singularity HQ (ВТСП-токамак HH70)", zh: "上海市闵行区剑川路953弄大零号湾科技大厦", en: "Grand NeoBay Innovation Mansion, 953 Jianchuan Rd, Minhang", desc: "Первый коммерческий полностью высокотемпературный сверхпроводящий токамак Honghuang-70 (стационарный импульс плазмы >1300 с)." }
+          { num: 12, name: "Energy Singularity R&D Office (Офис разработки ВТСП-токамака HH70)", zh: "上海市闵行区剑川路953弄大零号湾科技大厦", en: "Grand NeoBay Innovation Mansion, 953 Jianchuan Rd, Minhang", desc: "R&D-офис стартапа Energy Singularity в Миньхане. Важно: сама экспериментальная установка ВТСП-токамака Honghuang-70 (HH70; рекорды 1337 с [02.2026], 11 339 с [08.12.2026] и 19 835 с [11.12.2026]) расположена в Линьгане (66 Cenglin Rd, ст. Dishui Lake)." }
         ]
       },
       {
         id: "ST_DONGCHUAN", x: 295, y: 545, lx: 16, ly: 4, anchor: "start",
         en: "Dongchuan Rd", zh: "东川路", lines: ["L5"],
-        trl: [3, 6], neijuan: 5, access: "open", lastMile: "🚶 Выход 4 (прямо в парк)",
+        trl: [3, 6], neijuan: 5, access: "mixed", lastMile: "🚶 Выход 4 (прямо в парк)",
         domain: "D08",
+        accessNote: "Режим mixed: уличный периметр технопарка Grand NeoBay (https://www.grandneobay.com) открыт (open), но вход в корпуса резидентов — по пропускам; лаборатории SJTU Institute of Medical Robotics (800 Dongchuan Rd) работают в закрытом режиме restricted.",
         sites: [
-          { num: 11, name: "Grand NeoBay (Кластер трансфера SJTU / ECNU)", zh: "上海市闵行区东川路1451号大零号湾", en: "1451 Dongchuan Road / 951 Jianchuan Road, Minhang", desc: "Открытая инновационная зона университетских спин-оффов SJTU/ECNU, пилотная реформа 100% прав на РИД ученым и терпеливый капитал." },
-          { num: 111, name: "SJTU Institute of Medical Robotics (Кампус Миньхан)", zh: "上海市闵行区东川路800号上海交通大学闵行校区转化医学大楼", en: "Translational Medicine Building, 800 Dongchuan Road, Minhang District, Shanghai (SJTU Minhang Campus)", desc: "Институт медицинской робототехники SJTU (корпус S225 Трансляционного медицинского здания, хирургические и реабилитационные роботы). Фактически расположен в кампусе Миньхан." }
+          { num: 11, name: "Grand NeoBay (Кластер трансфера SJTU / ECNU)", zh: "上海市闵行区东川路1451号大零号湾", en: "1451 Dongchuan Road / 951 Jianchuan Road, Minhang (www.grandneobay.com)", desc: "Инновационная зона университетских спин-оффов SJTU/ECNU (режим mixed: открытый уличный периметр, пропускной доступ в здания резидентов), пилотная реформа 100% прав на РИД ученым и терпеливый капитал." },
+          { num: 111, name: "SJTU Institute of Medical Robotics (Кампус Миньхан)", zh: "上海市闵行区东川路800号上海交通大学闵行校区转化医学大楼", en: "Translational Medicine Building, 800 Dongchuan Road, Minhang District, Shanghai (SJTU Minhang Campus)", desc: "Институт медицинской робототехники SJTU (корпус S225 Трансляционного медицинского здания, хирургические и реабилитационные роботы). Закрытый режим лабораторий (restricted)." }
         ]
       },
       {
@@ -931,11 +935,11 @@
       {
         id: "ST_FUDAN", x: 440, y: 75, lx: -15, ly: 4, anchor: "end",
         en: "Fudan Univ", zh: "复旦大学", lines: ["L18"],
-        trl: [1, 3], neijuan: 3, access: "mixed", lastMile: "🚶 Выход 1 (ближе к кампусу Ханьдань, Линия 18)",
+        trl: [1, 3], neijuan: 3, access: "mixed", lastMile: "🚶 Выход 2 (для внешних гостей; Выход 1 — только по кампусной карте, L18)",
         domain: "D02",
-        accessNote: "Кампус Ханьдань требует обязательной предварительной записи через официальный WeChat-аккаунт Fudan / мини-приложение и предъявления оригинала паспорта (не свободный вход). Приоритетный выход метро Линии 18 — Выход 1.",
+        accessNote: "Для внешних гостей кампуса Ханьдань предписан Выход 2 ст. Fudan University (L18) — Выход 1 с 17.05.2025 открыт только по кампусной карте студентов/сотрудников/выпускников. Требуется предзапись в WeChat «复旦信息办» за 1 день и оригинал паспорта.",
         sites: [
-          { num: 18, name: "Fudan Handan Campus (ИИ, Квантовые материалы и Микроэлектроника)", zh: "上海市杨浦区邯郸路220号复旦大学邯郸校区", en: "220 Handan Road, Yangpu District, Shanghai (Fudan Handan Campus)", desc: "Кампус Ханьдань — центры квантовых материалов, полупроводниковой микроэлектроники и фундаментального ИИ. Примечание — профильная гослаборатория State Key Lab of Medical Neurobiology расположена в кампусе Фэнлинь (Xuhui), а Key Lab of Brain Functional Genomics относится к ECNU." }
+          { num: 18, name: "Fudan Handan Campus (ИИ, Квантовые материалы и Микроэлектроника)", zh: "上海市杨浦区邯郸路220号复旦大学邯郸校区", en: "220 Handan Road, Yangpu District, Shanghai (Fudan Handan Campus)", desc: "Кампус Ханьдань — центры квантовых материалов, полупроводниковой микроэлектроники и фундаментального ИИ. Примечание — профильная гослаборатория State Key Lab of Medical Neurobiology расположена в кампусе Фэнлинь (131 Dong'an Rd, Xuhui), а Key Lab of Brain Functional Genomics относится к ECNU." }
         ]
       },
       {
@@ -950,41 +954,47 @@
       {
         id: "ST_ZHANGJIANG_HT", x: 660, y: 270, lx: 0, ly: -18, anchor: "middle",
         en: "Zhangjiang Hi-Tech", zh: "张江高科", lines: ["L2"],
-        trl: [4, 7], neijuan: 7, access: "open", lastMile: "🚶 Выход 1/2 (в парк) | 🚌 Zhangjiang 1",
+        trl: [4, 7], neijuan: 7, access: "restricted", lastMile: "🚶 Выход 1/2 (в парк) | 🚌 Zhangjiang 1",
         domain: "D06",
+        accessNote: "Фабы SMIC (18 Zhangjiang Rd) и ICRD (497 Gaosi Rd) работают в строго закрытом режиме (restricted). Офис публичного девелопера Zhangjiang Hi-Tech (600895.SH, 669 Shengxia Rd Bldg 1) — офисный режим mixed.",
         sites: [
-          { num: 71, name: "SMIC Advanced Fab Cluster (Штаб-квартира SMIC и фабы)", zh: "上海市浦东新区张江路18号中芯国际", en: "No. 18 Zhangjiang Road, Pudong New Area, Shanghai", desc: "Главный суверенный производитель микроэлектроники КНР (28нм / 14нм FinFET), пилотные линии DUV-литографии и чиплетов." },
-          { num: 72, name: "ICRD (Наццентр R&D интегральных микросхем)", zh: "上海市浦东新区张江高科技园区高斯路497号国家集成电路创新中心", en: "497 Gaosi Road, Zhangjiang Hi-Tech Park, Pudong", desc: "Открытая национальная платформа разработки полупроводниковых процессов следующего поколения, валидация и САПР." }
+          { num: 71, name: "SMIC Advanced Fab Cluster (Штаб-квартира SMIC и фабы)", zh: "上海市浦东新区张江路18号中芯国际", en: "No. 18 Zhangjiang Road, Pudong New Area, Shanghai", desc: "Главный суверенный производитель микроэлектроники КНР (28нм / 14нм FinFET), пилотные линии DUV-литографии и чиплетов. Режим КПП — restricted." },
+          { num: 72, name: "ICRD (Наццентр R&D интегральных микросхем)", zh: "上海市浦东新区张江高科技园区高斯路497号国家集成电路创新中心", en: "497 Gaosi Road, Zhangjiang Hi-Tech Park, Pudong", desc: "Открытая национальная платформа разработки полупроводниковых процессов следующего поколения, валидация и САПР. Режим КПП — restricted." },
+          { num: 75, name: "Zhangjiang Hi-Tech HQ (张江高科, 600895.SH)", zh: "上海市浦东新区盛夏路669号1号楼张江高科", en: "Building 1, 669 Shengxia Road, Pudong New Area, Shanghai", desc: "Публичный оператор и девелопер технопарка Чжанцзян (600895.SH; актуализированный адрес взамен исторического 200 Longdong Ave). Офисный режим mixed." }
         ]
       },
       {
         id: "ST_JINKE", x: 725, y: 270, lx: 0, ly: 18, anchor: "middle",
         en: "Jinke Rd", zh: "金科路", lines: ["L2"],
-        trl: [4, 6], neijuan: 8, access: "open", lastMile: "🚶 Выход 1 (ТЦ Changtai / офисы)",
+        trl: [4, 6], neijuan: 8, access: "open", lastMile: "🚶 Выход 1 (ТЦ Changtai / деловой квартал)",
         domain: "D06",
+        accessNote: "Узел Jinke Rd (ТЦ Changtai Plaza, бизнес-квартал) открыт (open). Важно: фактические кампусы UNISOC (2288 Zuchongzhi Rd) ближе к ст. Guanglan Rd (L2), а OmniVision / Will Semi (88 Shangke Rd) — к ст. Zhongke Rd (L13).",
         sites: [
-          { num: 73, name: "Unisoc Global HQ (Цзыгуан Чжаньжуй — 5G SoC)", zh: "上海市浦东新区张江高科技园区科苑路399号张江创新园", en: "399 Keyuan Road, Zhangjiang Innovation Park, Pudong", desc: "Китайский лидер в разработке бесфабричных мобильных 5G-процессоров, модемов интернета вещей (IoT) и авточипов." },
-          { num: 74, name: "OmniVision / Will Semi R&D (Вэйэр Баньдаоти)", zh: "上海市浦东新区张江高科技园区金科路2555号", en: "2555 Jinke Road, Zhangjiang Hi-Tech Park, Pudong", desc: "Мировой лидер в области CMOS-датчиков изображения (CIS), автомобильной оптики для автопилотов и сенсоров." }
+          { num: 73, name: "Zhangjiang Fabless & Business Gateway (ТЦ Changtai / Jinke Rd)", zh: "上海市浦东新区金科路长泰广场 / 张江芯片商务区", en: "Jinke Road & Changtai Plaza Semiconductor Business Zone, Pudong", desc: "Деловой и сервисный центр Чжанцзяна на Линии 2. Примечание (калибровка Волны 3): штаб-квартира UNISOC находится на Lane 2288 Zuchongzhi Rd (ст. Guanglan Rd), а R&D-кампус OmniVision / Will Semi — на 88 Shangke Rd (ст. Zhongke Rd, L13)." }
         ]
       },
       {
         id: "ST_GUANGLAN", x: 790, y: 270, lx: 0, ly: -18, anchor: "middle",
         en: "Guanglan Rd", zh: "广兰路", lines: ["L2"],
-        trl: [3, 5], neijuan: 4, access: "mixed", lastMile: "🚶 Выходы 1/2/4/5 (проверить малый круг до Guanglan Rd)",
+        trl: [3, 6], neijuan: 4, access: "mixed", lastMile: "🚶 Выход 2 (к UNISOC) / Выходы 1,4,5 (к 895 и Boxia Rd)",
         domain: "D06",
-        accessNote: "Офисный кампус резидентов инкубатора под синим логотипом «895» (вход по заявке принимающей стороны; уточнять в Amap перед выходом). Линия 21 ожидается в 2027 г., старый трамвай Чжанцзяна закрыт 01.06.2023 г.",
+        accessNote: "Инкубатор 895 и кампус UNISOC (展讯中心) работают по заявке принимающей стороны (mixed, без открытого шоурума); R&D-площадка Lightelligence (111/125/139 Boxia Rd) — режим restricted. Линия 21 ожидается в 2027 г., старый трамвай Чжанцзяна закрыт 01.06.2023 г.",
         sites: [
-          { num: 7, name: "Zhangjiang Hi-Tech 895 Incubator (张江高科895孵化器, 600895.SH)", zh: "上海市浦东新区祖冲之路2305号B幢", en: "Block B, 2305 Zuchongzhi Road / 560–570 Shengxia Road, Pudong", desc: "Бизнес-инкубатор госоператора 600895.SH (интегральные микросхемы, ИИ-чипы и кремниевая фотоника; публичная платформа электронного тестирования CP/FT; резидент Lightelligence, выпускник MetaX; оптическая тест-платформа фотонных чипов в планах)." }
+          { num: 7, name: "Zhangjiang Hi-Tech 895 Incubator (张江高科895孵化器, 600895.SH)", zh: "上海市浦东新区祖冲之路2305号B幢", en: "Block B, 2305 Zuchongzhi Road / 560–570 Shengxia Road, Pudong", desc: "Бизнес-инкубатор госоператора 600895.SH (интегральные микросхемы, ИИ-чипы и кремниевая фотоника; публичная платформа электронного тестирования CP/FT; выпускник инкубатора — разработчик GPU MetaX / 688802.SH)." },
+          { num: 76, name: "UNISOC Global HQ (紫光展锐 — 展讯中心)", zh: "上海市浦东新区祖冲之路2288弄展讯中心", en: "Lane 2288 Zuchongzhi Road (Spreadtrum Center), Pudong", desc: "Штаб-квартира бесфабричного разработчика 5G SoC, IoT-модемов и авточипов (ближайший выход — Выход 2 ст. Guanglan Rd; режим mixed, открытого шоурума нет)." },
+          { num: 77, name: "Lightelligence Global R&D (曦智科技 — 1879.HK)", zh: "上海市浦东新区博霞路111、125及139号", en: "111, 125 & 139 Boxia Road, Pudong New Area, Shanghai", desc: "Разработчик оптических процессоров и фотонных интерконнектов (TRL 6, режим restricted). Независимая компания (не является выпускником MetaX)." }
         ]
       },
       {
         id: "ST_ZHONGKE", x: 775, y: 335, lx: 16, ly: 4, anchor: "start",
         en: "Zhongke Rd", zh: "中科路", lines: ["L13"],
-        trl: [1, 3], neijuan: 1, access: "mixed", lastMile: "🚶 Выходы 4/5 (к ShanghaiTech / ТЦ Luyue Tiandi) | 🚌 Pudong 112",
+        trl: [1, 6], neijuan: 3, access: "mixed", lastMile: "🚶 Выходы 4/5 (к ShanghaiTech / ТЦ Luyue Tiandi) | 🚌 Pudong 112",
         domain: "D01",
         sites: [
           { num: 6, name: "SHINE XFEL & ShanghaiTech University (Кампус + SEL 100ПВт)", zh: "上海市浦东新区华夏中路393号上海科技大学", en: "393 Middle Huaxia Road / 99 Haike Road, Zhangjiang", desc: "Сверхпроводящий XFEL (проектная энергия 8 ГэВ к концу 2027 г., текущий этап — 4 ГэВ) и станция экстремального света SEL (100 ПВт). Выходы 4/5 метро ведут напрямую к кампусу и соединены переходом с новым ТЦ Luyue Tiandi (открыт в декабре 2025 г.). Вход в кампус по паспорту и QR-коду WeChat; тоннели закрыты." },
-          { num: 5, name: "SSRF & SARI CAS (Шанхайский синхротрон Phase II)", zh: "上海市浦东新区张江高科技园区张衡路239号上海光源", en: "239 Zhangheng Road, Zhangjiang, Pudong (Bus Pudong 112)", desc: "Синхротрон 3,5 ГэВ (38 линий и 55 экспериментальных станций после Phase II). Примечание: старый трамвай Чжанцзяна закрыт с 01.06.2023 г. — езжайте от Zhongke Rd (выходы 4/5) или на автобусе Pudong 112." }
+          { num: 5, name: "SSRF & SARI CAS (Шанхайский синхротрон Phase II)", zh: "上海市浦东新区张江高科技园区张衡路239号上海光源", en: "239 Zhangheng Road, Zhangjiang, Pudong (Bus Pudong 112)", desc: "Синхротрон 3,5 ГэВ (38 линий и 55 экспериментальных станций после Phase II). Доступ пешком от Выхода 2 ст. Zhongke Rd (~500 м) или на автобусе Pudong 112; старый трамвай Чжанцзяна закрыт с 01.06.2023 г." },
+          { num: 74, name: "OmniVision / Will Semi R&D (豪威科技园区)", zh: "上海市浦东新区上科路88号豪威科技园区", en: "88 Shangke Road (OmniVision / Will Semi Campus), Zhangjiang, Pudong", desc: "Мировой лидер в области CMOS-датчиков изображения (CIS) и автомобильной оптики. Актуальный кампус у ст. Zhongke Rd (L13; взамен устаревшего адреса 2555 Jinke Rd). Режим КПП — restricted." },
+          { num: 130, name: "Наццентр гуманоидов и полигон «Цилинь» (张江模力社区)", zh: "上海市浦东新区丹桂路835、937号 / 张江模力社区", en: "835 & 937 Dangui Road / Zhangjiang Moli Community, Pudong", desc: "Национальный центр инноваций гуманоидной робототехники (人形机器人（上海）有限公司) и полигон «Цилинь» (открыт 21.01.2025 в 张江模力社区). Режим mixed: публичный шоурум по записи, полигон — закрытый." }
         ]
       },
       {
@@ -992,8 +1002,10 @@
         en: "Kangqiao / Yuqiao", zh: "康桥・御桥", lines: ["L18", "L11"],
         trl: [4, 6], neijuan: 10, access: "mixed", lastMile: "🚕 Такси 8 мин / Bus 572",
         domain: "D03",
+        accessNote: "Корпоративный пропускной режим (mixed/restricted) для штаб-квартир Fourier и AgiBot. Примечание: Национальный центр гуманоидов и полигон «Цилинь» расположены в Чжанцзяне (835/937 Dangui Rd / 张江模力社区, ст. Zhongke Rd).",
         sites: [
-          { num: 13, name: "Наццентр гуманоидов и полигон «Цилинь» (Kylin / OpenLoong)", zh: "上海市浦东新区康桥东路1188号张江机器人谷", en: "1188 East Kangqiao Road, Zhangjiang Robot Valley, Pudong", desc: "Полигон гетерогенных роботов «Цилинь» (>5000 кв. м), платформа SafeVerse, штаб-квартиры Fourier и AgiBot. Внимание: максимальный риск Neijuan (10/10)!" }
+          { num: 13, name: "Fourier Intelligence Global HQ (傅利叶智能)", zh: "上海市浦东新区秀浦路2388号12幢", en: "Building 12, 2388 Xiupu Road, Pudong New Area, Shanghai", desc: "Штаб-квартира разработчика антропоморфных роботов GR-1/GR-2 и реабилитационной робототехники (взамен обобщенного адреса 1188 East Kangqiao Rd). Максимальный риск Neijuan (10/10)!" },
+          { num: 131, name: "AgiBot R&D Base (智元机器人)", zh: "上海市浦东新区秀浦路2555号29幢", en: "Building 29, 2555 Xiupu Road, Pudong New Area, Shanghai", desc: "R&D-база и производственная площадка гуманоидных роботов серии Yuanzheng (Чжихуэй Цзюнь). Корпоративный режим КПП (mixed/restricted)." }
         ]
       },
       {
@@ -1008,10 +1020,13 @@
       {
         id: "ST_DISHUI", x: 855, y: 395, lx: 0, ly: -18, anchor: "middle",
         en: "Dishui Lake (Lingang)", zh: "滴水湖・临港", lines: ["L16"],
-        trl: [7, 9], neijuan: 8, access: "mixed", lastMile: "🚇 Экспресс 37 мин",
+        trl: [5, 9], neijuan: 8, access: "mixed", lastMile: "🚇 Экспресс 37 мин + 🚕 15–25 мин",
         domain: "D04",
+        accessNote: "Общественная зона озера Dishui Lake открыта (open), но промышленные и научные площадки — SMIC FAB9 (3001 Dongda Hwy), Tesla Gigafactory 3 и токамак Energy Singularity HH70 (66 Cenglin Rd) — имеют строго закрытый периметр (restricted).",
         sites: [
-          { num: 0, name: "Lingang Special Area (Зона масштабирования MRL TRL 7–9)", zh: "上海市浦东新区临港新片区滴水湖", en: "Lingang Special Area, Dishui Lake, Pudong", desc: "Витрина серийной сборки (Tesla, COMAC, 12-дюймовые фабы SMIC, сборка токамаков). Приоритет для горизонта 2045+ низкий — гасится фильтром «Анти-Витрина»." }
+          { num: 0, name: "Lingang Special Area (Tesla Gigafactory 3 / COMAC — MRL TRL 7–9)", zh: "上海市浦东新区临港新片区滴水湖", en: "Lingang Special Area, Dishui Lake, Pudong", desc: "Витрина серийной сборки (Tesla Gigafactory 3, Shanghai Megafactory, финальная сборка COMAC C919). Приоритет для горизонта 2045+ низкий — гасится фильтром «Анти-Витрина»." },
+          { num: 141, name: "SMIC FAB9 / SMIC Oriental (中芯东方 12-дюймовый фаб)", zh: "上海市浦东新区书院镇东大公路3001号中芯东方", en: "3001 Dongda Highway, Shuyuan Town, Pudong New Area, Shanghai", desc: "12-дюймовая полупроводниковая фабрика SMIC FAB9 (中芯东方集成电路制造有限公司, TRL 8, режим restricted; расположена в 10–15 км от ст. Dishui Lake, отделена от кампусов Tesla/COMAC)." },
+          { num: 142, name: "Energy Singularity HH70 Tokamak Testbed (Площадка токамака HH70)", zh: "上海市浦东新区临港新片区层林路66号2幢128室", en: "Room 128, Building 2, 66 Cenglin Road, Lingang Special Area, Pudong", desc: "Экспериментальная площадка полностью высокотемпературного сверхпроводящего токамака Honghuang-70 (HH70): рекорды стационарной плазмы 1337 с (02.2026), 11 339 с (08.12.2026) и 19 835 с (11.12.2026). Режим КПП — restricted." }
         ]
       },
       // 4 ИНТЕРАКТИВНЫЕ СТАНЦИИ ПЕРЕСАДОК РОЗОВОЙ ЛИНИИ 13
