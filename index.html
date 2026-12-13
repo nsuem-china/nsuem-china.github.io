@@ -22,6 +22,7 @@
     })();
   </script>
   <link rel="stylesheet" href="theme.css" />
+  <script src="data_bundle.js"></script>
   <script src="app_shell.js" defer></script>
   <script src="runtime_adapter.js" defer></script>
 </head>
@@ -31,7 +32,7 @@
   <div id="app-header-slot"
        data-page="hub"
        data-title="Навигатор по инновационному Китаю"
-       data-subline="SHANGHAI CORE • 15-Я ПЯТИЛЕТКА (2026–2030) • v6.0 PWA"></div>
+       data-subline="SHANGHAI CORE • 15-Я ПЯТИЛЕТКА (2026–2030) • v6.1 PWA"></div>
 
   <main class="bento-shell-main">
     <div class="bento-grid">
@@ -39,7 +40,7 @@
       <!-- Ряд 1 (левая колонка): Статус-карточка комплекса -->
       <section class="bento-card bento-hero-card bento-span-5" aria-label="Статус исследовательского комплекса">
         <div class="bento-hero-meta">
-          <span class="bento-pill tabular" id="build-version-badge" title="Версия PWA-кеша и калибровки">v6.0 • 2026-12-13</span>
+          <span class="bento-pill tabular" id="build-version-badge" title="Версия PWA-кеша и калибровки">v6.1 • 2026-12-13</span>
           <span class="bento-pill bento-pill-neutral">15-я пятилетка (2026–2030)</span>
         </div>
         <div>
@@ -99,8 +100,8 @@
                 <svg class="ico ico-sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
               </span>
             </div>
-            <div class="bento-metric-val tabular">221</div>
-            <div class="bento-metric-sub">3 макрорегиона • 6 осей • 48ч HQB</div>
+            <div class="bento-metric-val tabular" id="metric-matrix-observations">221</div>
+            <div class="bento-metric-sub" id="metric-matrix-sub">3 макрорегиона • 6 осей • 48ч HQB</div>
           </a>
         </div>
       </section>
@@ -168,7 +169,7 @@
           <div class="launch-icon" aria-hidden="true">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
           </div>
-          <span class="launch-ver tabular">v6.0 PWA</span>
+          <span class="launch-ver tabular">v6.1 PWA</span>
         </div>
         <div>
           <div class="launch-title">Полевой навигатор и IDE-калькулятор</div>
@@ -232,7 +233,7 @@
           <div class="launch-icon" aria-hidden="true">
             <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
           </div>
-          <span class="launch-ver tabular">v6.0 • Веха 5</span>
+          <span class="launch-ver tabular">v6.1 • Веха 5</span>
         </div>
         <div>
           <div class="launch-title">Полевой журнал и оффлайн-комплекс</div>
@@ -331,7 +332,7 @@
   </main>
 
   <footer class="app-footer">
-    Проект «Навигатор по инновационному Китаю» • v6.0 (2026-12-13 • 221 запись матрицы) • Safe-by-Design Offline-First •
+    Проект «Навигатор по инновационному Китаю» • <span id="footer-version-meta">v6.1 (2026-12-13 • 221 запись матрицы)</span> • Safe-by-Design Offline-First •
     <button type="button" class="footer-about-btn" command="show-modal" commandfor="about-project-dialog">О проекте</button>
   </footer>
 
@@ -339,7 +340,7 @@
   <div id="app-tabbar-slot" data-page="hub"></div>
 
   <script>
-    // 1. Живые виджеты прогресса экспедиции из localStorage (read-only)
+    // 1. Живые виджеты прогресса экспедиции из localStorage (read-only) + SSOT-метрики
     function hydrateHubMetrics() {
       var TOTAL_STATIONS = 21;
       var COMPLIANCE_KEYS = [
@@ -399,6 +400,27 @@
       } catch (e) {}
       var obsVal = document.getElementById('metric-observations-val');
       if (obsVal) obsVal.textContent = String(obsCount);
+
+      // SSOT-метрики матрицы и версии из window.__CHINANAV_DATA__
+      var ssot = window.__CHINANAV_DATA__;
+      if (ssot && ssot.stats) {
+        var matObsEl = document.getElementById('metric-matrix-observations');
+        var matSubEl = document.getElementById('metric-matrix-sub');
+        var badgeEl = document.getElementById('build-version-badge');
+        var footerMetaEl = document.getElementById('footer-version-meta');
+        if (matObsEl && typeof ssot.stats.matrixObservations === 'number') {
+          matObsEl.textContent = String(ssot.stats.matrixObservations);
+        }
+        if (matSubEl && typeof ssot.stats.macroRegionsCount === 'number') {
+          matSubEl.textContent = ssot.stats.macroRegionsCount + ' макрорегиона • 6 осей • 48ч HQB';
+        }
+        if (badgeEl && ssot.buildVersion && ssot.buildDate) {
+          badgeEl.textContent = ssot.buildVersion + ' • ' + ssot.buildDate;
+        }
+        if (footerMetaEl && ssot.buildVersion && ssot.buildDate && typeof ssot.stats.matrixObservations === 'number') {
+          footerMetaEl.textContent = ssot.buildVersion + ' (' + ssot.buildDate + ' • ' + ssot.stats.matrixObservations + ' запись матрицы)';
+        }
+      }
     }
 
     // 2. Интерактивный инспектор макрорегионов (нативные URL-хэши)

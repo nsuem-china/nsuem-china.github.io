@@ -173,9 +173,101 @@
     ]
   };
 
+  /**
+   * Безопасная гидратация данных макрорегионов из SSOT-бандла window.__CHINANAV_DATA__.macroRegions
+   * поверх встроенного оффлайн-фоллбэка (сохраняет UI-поля colorRgb/strengths/bottlenecks/axisLabels).
+   */
+  function hydrateMacroRegionsFromBundle(bundleMacroRegions, fallbackData) {
+    const base = fallbackData || MACRO_REGIONS_DATA;
+    if (!bundleMacroRegions || !bundleMacroRegions.macro_regions || typeof bundleMacroRegions.macro_regions !== 'object') {
+      return base;
+    }
+
+    const hydratedRegions = {};
+    const bundleRegions = bundleMacroRegions.macro_regions;
+
+    for (const [code, fallbackRegion] of Object.entries(base.regions)) {
+      const src = bundleRegions[code];
+      if (!src || typeof src !== 'object') {
+        hydratedRegions[code] = fallbackRegion;
+        continue;
+      }
+
+      const srcIde = src.ide_vector || {};
+      const srcCf = src.counter_factors || {};
+      const srcW = src.counter_factor_weights || {};
+      const srcCap = src.capabilities_6axis || {};
+
+      hydratedRegions[code] = {
+        ...fallbackRegion,
+        id: src.id || fallbackRegion.id,
+        code: src.code || fallbackRegion.code,
+        nameZh: src.name_zh || fallbackRegion.nameZh,
+        nameEn: src.name_en || fallbackRegion.nameEn,
+        tagline: src.tagline || fallbackRegion.tagline,
+        badge: src.badge || fallbackRegion.badge,
+        color: src.color || fallbackRegion.color,
+        ideVector: {
+          C: typeof srcIde.C === 'number' ? srcIde.C : fallbackRegion.ideVector.C,
+          I: typeof srcIde.I === 'number' ? srcIde.I : fallbackRegion.ideVector.I,
+          A: typeof srcIde.A === 'number' ? srcIde.A : fallbackRegion.ideVector.A
+        },
+        counterFactors: {
+          neijuan: typeof srcCf.neijuan === 'number' ? srcCf.neijuan : fallbackRegion.counterFactors.neijuan,
+          prematureLockin: typeof srcCf.premature_lockin === 'number' ? srcCf.premature_lockin : fallbackRegion.counterFactors.prematureLockin,
+          chokepoints: typeof srcCf.chokepoints === 'number' ? srcCf.chokepoints : fallbackRegion.counterFactors.chokepoints,
+          ipFrictions: typeof srcCf.ip_frictions === 'number' ? srcCf.ip_frictions : fallbackRegion.counterFactors.ipFrictions
+        },
+        weights: {
+          neijuan: typeof srcW.neijuan === 'number' ? srcW.neijuan : fallbackRegion.weights.neijuan,
+          prematureLockin: typeof srcW.premature_lockin === 'number' ? srcW.premature_lockin : fallbackRegion.weights.prematureLockin,
+          chokepoints: typeof srcW.chokepoints === 'number' ? srcW.chokepoints : fallbackRegion.weights.chokepoints,
+          ipFrictions: typeof srcW.ip_frictions === 'number' ? srcW.ip_frictions : fallbackRegion.weights.ipFrictions
+        },
+        radar6Axis: {
+          C: typeof srcCap.C_institutional_compression === 'number' ? srcCap.C_institutional_compression : fallbackRegion.radar6Axis.C,
+          I: typeof srcCap.I_vertical_integration === 'number' ? srcCap.I_vertical_integration : fallbackRegion.radar6Axis.I,
+          A: typeof srcCap.A_risk_absorption === 'number' ? srcCap.A_risk_absorption : fallbackRegion.radar6Axis.A,
+          H_proto: typeof srcCap.H_proto_velocity === 'number' ? srcCap.H_proto_velocity : fallbackRegion.radar6Axis.H_proto,
+          F_sc: typeof srcCap.F_fundamental_science === 'number' ? srcCap.F_fundamental_science : fallbackRegion.radar6Axis.F_sc,
+          X_cross: typeof srcCap.X_cross_border_flex === 'number' ? srcCap.X_cross_border_flex : fallbackRegion.radar6Axis.X_cross
+        },
+        prototypingSpeedDays: typeof src.prototyping_speed_days === 'number' ? src.prototyping_speed_days : fallbackRegion.prototypingSpeedDays,
+        sandbox: src.cross_border_sandbox || fallbackRegion.sandbox,
+        champions: Array.isArray(src.champions) && src.champions.length ? src.champions.slice() : fallbackRegion.champions,
+        strategicSummary: src.strategic_summary || fallbackRegion.strategicSummary,
+        keyNodes: Array.isArray(src.key_nodes) && src.key_nodes.length
+          ? src.key_nodes.map((n) => ({
+              id: n.node_id || n.id || '',
+              nameZh: n.name_zh || n.nameZh || '',
+              nameEn: n.name_en || n.nameEn || '',
+              city: n.city || '',
+              focus: n.focus || ''
+            }))
+          : fallbackRegion.keyNodes
+      };
+    }
+
+    return {
+      ...base,
+      metadata: {
+        ...base.metadata,
+        version: (bundleMacroRegions.metadata && bundleMacroRegions.metadata.version) || base.metadata.version,
+        horizon: (bundleMacroRegions.metadata && bundleMacroRegions.metadata.horizon) || base.metadata.horizon
+      },
+      regions: hydratedRegions
+    };
+  }
+
   class ChinaMacroRegionEngine {
     constructor(customData) {
-      this.data = customData || MACRO_REGIONS_DATA;
+      if (customData) {
+        this.data = customData;
+      } else if (global && global.__CHINANAV_DATA__ && global.__CHINANAV_DATA__.macroRegions) {
+        this.data = hydrateMacroRegionsFromBundle(global.__CHINANAV_DATA__.macroRegions, MACRO_REGIONS_DATA);
+      } else {
+        this.data = MACRO_REGIONS_DATA;
+      }
     }
 
     /**
@@ -421,10 +513,11 @@ ${this.data.synergyPatterns.map(p => `### 🔺 ${p.nameEn} (Мультиплик
 
   // Экспорт для Node.js/CommonJS и глобального браузерного окружения
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { ChinaMacroRegionEngine, MACRO_REGIONS_DATA };
+    module.exports = { ChinaMacroRegionEngine, MACRO_REGIONS_DATA, hydrateMacroRegionsFromBundle };
   }
   if (typeof global !== 'undefined') {
     global.ChinaMacroRegionEngine = ChinaMacroRegionEngine;
     global.MACRO_REGIONS_DATA = MACRO_REGIONS_DATA;
+    global.hydrateMacroRegionsFromBundle = hydrateMacroRegionsFromBundle;
   }
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

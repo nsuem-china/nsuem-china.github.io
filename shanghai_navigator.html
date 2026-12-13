@@ -21,6 +21,7 @@
     })();
   </script>
   <link rel="stylesheet" href="theme.css" />
+  <script src="data_bundle.js"></script>
   <script src="app_shell.js" defer></script>
   <script src="runtime_adapter.js" defer></script>
 </head>
@@ -53,7 +54,7 @@
         </button>
       </div>
       <div class="analytics-bar-meta">
-        <span class="build-pill tabular" id="build-version-badge" title="Версия сборки и калибровки матрицы">v6.0 • 2026-12-13</span>
+        <span class="build-pill tabular" id="build-version-badge" title="Версия сборки и калибровки матрицы">v6.1 • 2026-12-13</span>
       </div>
     </div>
   </div>
@@ -708,6 +709,80 @@
         { edge_id: "EDGE_26", source_id: "GEO_TIER2_MINHANG", target_id: "GEO_TIER3_LINGANG", relationship: "TRANSFERS_PROTOTYPE_TO_MASS_MRL" }
       ]
     };
+
+    // Balanced SSOT гидратация MATRIX_DATA из window.__CHINANAV_DATA__.shanghaiMatrix
+    // (сохраняет UI-координаты x, y, short_name, tier_code и работает с оффлайн-фоллбэком)
+    (function hydrateMatrixDataFromBundle(targetMatrix) {
+      const ssot = window.__CHINANAV_DATA__;
+      if (!ssot || !ssot.shanghaiMatrix) return;
+
+      const canonical = ssot.shanghaiMatrix;
+      if (canonical.matrix_metadata && canonical.matrix_metadata.version) {
+        targetMatrix.matrix_metadata.version = canonical.matrix_metadata.version;
+      }
+
+      const canonicalNodes = (canonical.spatial_architecture_yangtze_delta && canonical.spatial_architecture_yangtze_delta.nodes) || [];
+      if (Array.isArray(canonicalNodes) && canonicalNodes.length) {
+        const nodeById = {};
+        canonicalNodes.forEach(function (n) {
+          if (n && n.node_id) nodeById[n.node_id] = n;
+        });
+        targetMatrix.spatial_nodes.forEach(function (uiNode) {
+          const src = nodeById[uiNode.node_id];
+          if (!src) return;
+          if (src.tier) uiNode.tier = src.tier;
+          if (src.district) uiNode.district = src.district;
+          if (src.city) uiNode.city = src.city;
+          if (src.functional_role) uiNode.functional_role = src.functional_role;
+          if (Array.isArray(src.anchor_institutions) && src.anchor_institutions.length) {
+            uiNode.anchor_institutions = src.anchor_institutions.slice();
+          }
+          if (src.score_profile && typeof src.score_profile === "object") {
+            uiNode.score_profile = Object.assign({}, uiNode.score_profile, src.score_profile);
+          }
+        });
+      }
+
+      const canonicalDomains = canonical.deeptech_thematic_domains || [];
+      if (Array.isArray(canonicalDomains) && canonicalDomains.length) {
+        const domById = {};
+        canonicalDomains.forEach(function (d) {
+          if (d && d.domain_id) domById[d.domain_id] = d;
+        });
+        targetMatrix.domains.forEach(function (uiDom) {
+          const src = domById[uiDom.domain_id];
+          if (!src) return;
+          if (src.name) uiDom.name = src.name;
+          if (src.strategic_importance) uiDom.strategic_importance = src.strategic_importance;
+          if (Array.isArray(src.geographic_anchors) && src.geographic_anchors.length) {
+            uiDom.geographic_anchors = src.geographic_anchors.slice();
+          }
+          if (Array.isArray(src.key_facilities_and_actors) && src.key_facilities_and_actors.length) {
+            uiDom.key_facilities_and_actors = src.key_facilities_and_actors.slice();
+          }
+          if (src.scores && typeof src.scores === "object") {
+            uiDom.scores = Object.assign({}, uiDom.scores, src.scores);
+          }
+          if (src.ide_driver_manifestation && typeof src.ide_driver_manifestation === "object") {
+            uiDom.ide_driver_manifestation = Object.assign({}, uiDom.ide_driver_manifestation, src.ide_driver_manifestation);
+          }
+          if (src.hidden_counter_factors && typeof src.hidden_counter_factors === "object") {
+            uiDom.hidden_counter_factors = Object.assign({}, uiDom.hidden_counter_factors, src.hidden_counter_factors);
+          }
+          if (Array.isArray(src.open_proxy_metrics) && src.open_proxy_metrics.length) {
+            uiDom.open_proxy_metrics = src.open_proxy_metrics.slice();
+          }
+          if (Array.isArray(src.field_interview_questions) && src.field_interview_questions.length) {
+            uiDom.field_interview_questions = src.field_interview_questions.slice();
+          }
+        });
+      }
+
+      const badge = document.getElementById("build-version-badge");
+      if (badge && ssot.buildVersion && ssot.buildDate) {
+        badge.textContent = ssot.buildVersion + " • " + ssot.buildDate;
+      }
+    })(MATRIX_DATA);
 
     // =========================================================================
     // STATE, QUICK-JUMP BAR & MOBILE TAB SWITCHER

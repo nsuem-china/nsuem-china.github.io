@@ -12,9 +12,13 @@
   'use strict';
 
   var THEME_KEY = 'shanghai_metro_theme';
-  var BUILD_VERSION = 'v6.0';
-  var BUILD_DATE_ISO = '2026-12-13';
-  var BUILD_DATE_RU = '13.12.2026';
+  var SSOT_META = (global && global.__CHINANAV_DATA__) || {};
+  var BUILD_VERSION = SSOT_META.buildVersion || 'v6.1';
+  var BUILD_DATE_ISO = SSOT_META.buildDate || '2026-12-13';
+  var BUILD_DATE_RU = (function (iso) {
+    var parts = String(iso || '').split('-');
+    return parts.length === 3 ? (parts[2] + '.' + parts[1] + '.' + parts[0]) : '13.12.2026';
+  })(BUILD_DATE_ISO);
 
   var NAV_ITEMS = [
     {
